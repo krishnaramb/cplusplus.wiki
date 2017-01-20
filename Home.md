@@ -27,6 +27,32 @@ prog.cpp: In function 'int main()':
 prog.cpp:8:11: error: lvalue required as left operand of assignment
 ```
 
+what happens in the following code snippet
+```C++
+#include <iostream>
+using namespace std;
+
+int& foo()
+{
+    return 2;
+}
+
+int main()
+{
+    foo() = 2;
+
+    return 0;
+}
+
+```
+The compiler will complain with rvalue as
+```
+prog.cpp: In function 'int& foo()':
+prog.cpp:6:12: error: invalid initialization of non-const reference of type 'int&' from an rvalue of type 'int'
+```
+
+
+
  ```C++   
  int arr[] = {1, 2};
  int* p = &arr[0];
