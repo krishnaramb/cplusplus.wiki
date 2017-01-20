@@ -15,4 +15,4 @@ An lvalue (locator value) represents an object that occupies some identifiable l
 
 
 The more details can be found in the following important links.
-[1]:(http://eli.thegreenplace.net/2011/12/15/understanding-lvalues-and-rvalues-in-c-and-c)
+[exmaple]:(http://eli.thegreenplace.net/2011/12/15/understanding-lvalues-and-rvalues-in-c-and-c)
