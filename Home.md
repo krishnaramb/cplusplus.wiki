@@ -27,7 +27,7 @@ prog.cpp: In function 'int main()':
 prog.cpp:8:11: error: lvalue required as left operand of assignment
 ```
 
-what happens in the following code snippet
+what happens in the following code snippet?
 ```C++
 #include <iostream>
 using namespace std;
@@ -50,6 +50,52 @@ The compiler will complain with rvalue as
 prog.cpp: In function 'int& foo()':
 prog.cpp:6:12: error: invalid initialization of non-const reference of type 'int&' from an rvalue of type 'int'
 ```
+###more examples
+Let's assume we have an integer variable defined and assigned to:
+```C++
+int var;
+var = 4;
+```
+An assignment expects an lvalue as its left operand, and var is an lvalue, because it is an object with an identifiable memory location. On the other hand, the following are invalid:
+
+```C++
+4 = var;       // ERROR!
+(var + 1) = 4; // ERROR!
+```
+Neither the constant `4`, nor the expression `var + 1` are lvalues (which makes them rvalues). They're not lvalues because both are temporary results of expressions, which don't have an identifiable memory location (i.e. they can just reside in some temporary register for the duration of the computation). Therefore, assigning to them makes no semantic sense - there's nowhere to assign to.
+
+So it should now be clear what the error message in the first code snippet means. foo returns a temporary value which is an rvalue. Attempting to assign to it is an error, so when seeing foo() = 2; the compiler complains that it expected to see an lvalue on the left-hand-side of the assignment statement.
+
+Not all assignments to results of function calls are invalid, however. For example, C++ references make this possible:
+
+```C++
+int globalvar = 20;
+
+int& foo()
+{
+    return globalvar;
+}
+
+int main()
+{
+    foo() = 10;
+    return 0;
+}
+```
+
+Here foo returns a reference, which is an lvalue, so it can be assigned to. Actually, the ability of C++ to return lvalues from functions is important for implementing some overloaded operators. One common example is overloading the brackets operator `[] `in classes that implement some kind of lookup access. `std::map` does this:
+
+
+
+
+```C++
+```
+
+
+
+
+
+
 
 
 
