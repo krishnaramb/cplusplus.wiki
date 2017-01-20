@@ -7,6 +7,6 @@ An lvalue (locator value) represents an object that occupies some identifiable l
 -  l-values: can be on the lhs of assignment
 - l-value:  do have an address
 
-    int arr[] = {1, 2};
-    int* p = &arr[0];
-    *(p + 1) = 10;   // OK: p + 1 is an rvalue, but *(p + 1) is an lvalue
+      int arr[] = {1, 2};
+      int* p = &arr[0];
+      *(p + 1) = 10;   // OK: p + 1 is an rvalue, but *(p + 1) is an lvalue
