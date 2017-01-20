@@ -10,7 +10,8 @@ An lvalue (locator value) represents an object that occupies some identifiable l
  ```C++   
  int arr[] = {1, 2};
  int* p = &arr[0];
- *(p + 1) = 10;   // OK: p + 1 is an rvalue, but *(p + 1) is an lvalue```
+ *(p + 1) = 10;   // OK: p + 1 is an rvalue, but *(p + 1) is an lvalue
+```
 
 
 The more details can be found in the following important links.
