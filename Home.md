@@ -10,7 +10,7 @@ rvalue are defined by exclusion which means every expression is either an lvalue
 - l-values: can be on the lhs of assignment
 - l-value:  do have an address
 
-lets see one expale
+lets see one example
 ```C++
 int foo() {return 2;}
 
@@ -87,7 +87,7 @@ Here foo returns a reference, which is an lvalue, so it can be assigned to. Actu
 
 
 ##Modifiable lvalues
-nitially when lvalues were defined for C, it literally meant "values suitable for left-hand-side of assignment". Later, however, when ISO C added the `const` keyword, this definition had to be refined. After all:
+Initially when lvalues were defined for C, it literally meant "values suitable for left-hand-side of assignment". Later, however, when ISO C added the `const` keyword, this definition had to be refined. After all:
 
 ```C++
 const int a = 10; // 'a' is an lvalue
@@ -148,5 +148,6 @@ Constant lvalue references can be assigned rvalues. Since they're constant, the 
 ```
 
 
-The more details can be found in the following important links.
-[example](http://eli.thegreenplace.net/2011/12/15/understanding-lvalues-and-rvalues-in-c-and-c)
+This note has been extracted from [1](http://eli.thegreenplace.net/2011/12/15/understanding-lvalues-and-rvalues-in-c-and-c)
+
+
