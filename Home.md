@@ -86,13 +86,55 @@ int main()
 Here foo returns a reference, which is an lvalue, so it can be assigned to. Actually, the ability of C++ to return lvalues from functions is important for implementing some overloaded operators. One common example is overloading the brackets operator `[] `in classes that implement some kind of lookup access. `std::map` does this:
 
 
-
+##Modifiable lvalues
+nitially when lvalues were defined for C, it literally meant "values suitable for left-hand-side of assignment". Later, however, when ISO C added the `const` keyword, this definition had to be refined. After all:
 
 ```C++
+const int a = 10; // 'a' is an lvalue
+a = 10;           // but it can't be assigned!
+```
+So a further refinement had to be added. Not all lvalues can be assigned to. Those that can are called modifiable lvalues.
+
+##Conversions between lvalues and rvalues
+Generally speaking, language constructs operating on object values require rvalues as arguments. For example, the binary addition operator '+' takes two rvalues as arguments and returns an rvalue
+
+```C++
+int a = 1;     // a is an lvalue
+int b = 2;     // b is an lvalue
+int c = a + b; // + needs rvalues, so a and b are converted to rvalues
+               // and an rvalue is returned
 ```
 
+As we've seen earlier, a and b are both lvalues. Therefore, in the third line, they undergo an implicit lvalue-to-rvalue conversion. All lvalues that aren't arrays, functions or of incomplete types can be converted thus to rvalues
 
+What about the other direction? **Can rvalues be converted to lvalues?** Of course not! This would violate the very nature of an lvalue according to its definition
 
+This doesn't mean that lvalues can't be produced from rvalues by more explicit means. For example, the unary '*' (dereference) operator takes an rvalue argument but produces an lvalue as a result. Consider this valid code:
+
+```C++
+int arr[] = {1, 2};
+int* p = &arr[0];
+*(p + 1) = 10;   // OK: p + 1 is an rvalue, but *(p + 1) is an lvalue
+```
+Conversely, the unary address-of operator '&' takes an lvalue argument and produces an rvalue:
+
+```C++
+int var = 10;
+int* bad_addr = &(var + 1); // ERROR: lvalue required as unary '&' operand
+int* addr = &var;           // OK: var is an lvalue
+&var = 40;                  // ERROR: lvalue required as left operand
+                            // of assignment
+```
+**The ampersand plays another role in C++. It allows to define reference types. These are called "lvalue references". Non-const lvalue references cannot be assigned rvalues, since that would require an invalid rvalue-to-lvalue conversion:**
+
+```C++
+std::string& sref = std::string();  // ERROR: invalid initialization of
+                                    // non-const reference of type
+                                    // 'std::string&' from an rvalue of
+                                    // type 'std::string'
+```
+
+Constant lvalue references can be assigned rvalues. Since they're constant, the value can't be modified through the reference and hence there's no problem of modifying an rvalue. This makes possible the very common C++ idiom of accepting values by constant references into functions, which avoids unnecessary copying and construction of temporary objects.
 
 
 
