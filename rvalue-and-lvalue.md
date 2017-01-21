@@ -1,8 +1,8 @@
 #Contents
-* [Definition](#Definition)
+* [Definition](#definition)
 * [More example](#more-examples)
-* [Modifiable lvalues](#Modifiable-lvalues)
-* [Conversions between lvalues and rvalues](#Conversions-between-lvalues-and-rvalues)
+* [Modifiable lvalues](#modifiable-lvalues)
+* [Conversions between lvalues and rvalues](#conversions-between-lvalues-and-rvalues)
 
 ##Definition
 An lvalue (locator value) represents an object that occupies some identifiable location in memory (i.e. has an address).
