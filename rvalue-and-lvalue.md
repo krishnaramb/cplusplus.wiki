@@ -152,6 +152,6 @@ Constant lvalue references can be assigned rvalues. Since they're constant, the 
 ```
 
 
-This note has been extracted from [1](http://eli.thegreenplace.net/2011/12/15/understanding-lvalues-and-rvalues-in-c-and-c)
+This note has been extracted from [ref1](http://eli.thegreenplace.net/2011/12/15/understanding-lvalues-and-rvalues-in-c-and-c)
 
 
