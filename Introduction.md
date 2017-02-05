@@ -25,4 +25,4 @@ int main()
 ```
 
 * Note that a _**constant cannot be left uninitialized.**_ A variable should only be  left uninitialized in extremely rare condition.
-* **user defind types (such as string, vector, Matrix, Motor controller) can be defined to be implicitly initialized?  HOW??** :punch:
+* **user defind types (such as string, vector, Matrix, Motor controller) can be defined to be implicitly initialized?  How??** :punch: ---> wait for **constructor**
