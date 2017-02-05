@@ -16,7 +16,7 @@ int main()
 }
 ```
 
-* The = form is traditional and dates back in C, but if in doubt, use the general {}-list form. If nothing else, it saves you from the conversions tha lose information( narrowing conversion).
+* The = form is traditional and dates back in C, but if in doubt, use the general {}-list form. If nothing else, it saves you from the conversions that lose information( narrowing conversion).
 
 ```C++
   int i1 = 7.2; // i1 becomes 7 (surpr ise?)
@@ -24,5 +24,5 @@ int main()
   int i3 = {7.2}; // error : floating-point to integer conversion (the = is redundant)
 ```
 
-* Note that a cosntant cannot be left uninitialized. A variable should only be  left uninitialized in extremely rare condition.
+* Note that a _**constant cannot be left uninitialized.**_ A variable should only be  left uninitialized in extremely rare condition.
 * **user defind types (such as string, vector, Matrix, Motor controller) can be defined to be implicitly initialized? HOW:punch**:
