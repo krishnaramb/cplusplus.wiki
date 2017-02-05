@@ -92,7 +92,8 @@ int v2[10]; // to become a copy of v1
 for (auto i=0; i!=10; ++i) // copy elements
 v2[i]=v1[i];
 // ...
-}```
+}
+```
 
 
 ```C++
@@ -105,12 +106,14 @@ cout << x << '\n';
 for (auto x : {10,21,32,43,54,65})
 cout << x << '\n';
 // ...
-}```
+}
+```
 Note that we don’t have to specify an array bound when we initialize it
 with a list. The range-`for`-statement can be used for any sequence of elements
 
 If we didn’t want to copy the values from v into the variable x, but rather just have x refer to an
 element, we could write:
+
 
 ```C++
 void increment()
@@ -137,7 +140,8 @@ When we don’t want to modify an argument, but still don’t want the cost of c
 `const` reference. For example:
 
 ```C++
-double sum(const vector<double>&)```
+double sum(const vector<double>&)
+```
 
 * Functions taking const references are very common.
 * When used in declarations, operators (such as &, ∗, and [ ]) are called declarator operators:
