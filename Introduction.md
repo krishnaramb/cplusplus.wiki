@@ -45,5 +45,5 @@ reasons’’ include:
   * The definition is in a large scope where we want to make the type clearly visible to readers
 of our code.
   * We want to be explicit about a variable’s range or precision (e.g., double rather than float).
-  *
+  
 The important point is, Using auto, we avoid redundancy and writing long type names. This is especially important in generic programming where the exact type of an object can be hard for the programmer to know and the type names can be quite long. (_more on iterators_)
