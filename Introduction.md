@@ -58,3 +58,93 @@ The compiler enforces the promise made by `const`
 * `constexpr`: meaning roughly ‘‘to be evaluated at compile time.’’ This is used primarily to
 specify constants, to allow placement of data in **read-only memory** (where it is unlikely to
 be corrupted) and for performance.
+const int dmv = 17; // dmv is a named constant
+```C++
+const int dmv = 17; // dmv is a named constant
+int var = 17; // var is not a constant
+constexpr double max1 = 1.4∗square(dmv); // OK if square(17) is a constant expression
+constexpr double max2 = 1.4∗square(var); // error : var is not a constant expression
+const double max3 = 1.4∗square(var); //OK, may be evaluated at run time
+double sum(const vector<double>&); // sum will not modify its argument (§1.8)
+vector<double> v {1.2, 3.4, 4.5}; // v is not a constant
+const double s1 = sum(v); // OK: evaluated at run time
+constexpr double s2 = sum(v); // error : sum(v) not constant expression
+```
+
+## Pointers, Arrays, and Loops
+
+```C++
+char v[6];  // array of 6 characters
+char∗p;    //pointer to character
+char∗ p = &v[3]; // p points to v’s four th element
+char x = ∗p; //*p is the object that p points to
+```
+![pointer](images/1_pointer.PNG)
+
+Consider copying ten elements from one array to another:
+
+```C++
+//program 1
+void copy_fct()
+{
+int v1[10] = {0,1,2,3,4,5,6,7,8,9};
+int v2[10]; // to become a copy of v1
+for (auto i=0; i!=10; ++i) // copy elements
+v2[i]=v1[i];
+// ...
+}```
+
+
+```C++
+//program 2
+void print()
+{
+int v[] = {0,1,2,3,4,5,6,7,8,9};
+for (auto x : v) // for each x in v
+cout << x << '\n';
+for (auto x : {10,21,32,43,54,65})
+cout << x << '\n';
+// ...
+}```
+Note that we don’t have to specify an array bound when we initialize it
+with a list. The range-`for`-statement can be used for any sequence of elements
+
+If we didn’t want to copy the values from v into the variable x, but rather just have x refer to an
+element, we could write:
+
+```C++
+void increment()
+{
+int v[] = {0,1,2,3,4,5,6,7,8,9};
+for (auto& x : v)
+    ++x;
+// ...
+}
+
+```
+In a declaration, the unary suffix` &` means ‘‘**reference to.**’’ A reference is similar to a pointer,
+except that **you don’t need to use a prefix** `∗ `to access the value referred to by the reference. Also, a reference **cannot be made to refer to a different object after its initialization**.
+
+### Important uses of reference:
+* References are particularly useful for specifying function arguments. For example
+```C++
+void sort(vector<double>& v); // sort v
+```
+By using a reference, we ensure that for a call `sort(my_vec)`, we do not copy `my_vec` and that it
+really is `my_vec` that is sorted and not a copy of it.
+
+When we don’t want to modify an argument, but still don’t want the cost of copying, we use a
+`const` reference. For example:
+
+```C++
+double sum(const vector<double>&)```
+
+* Functions taking const references are very common.
+* When used in declarations, operators (such as &, ∗, and [ ]) are called declarator operators:
+
+```C++
+T a[n]; // T[n]: array of n Ts
+T∗ p; // T*: pointer to T
+T& r; // T&: reference to T
+T f(A); // T(A): function taking an argument of type A returning a result of type T
+```
