@@ -1,3 +1,11 @@
+## Contents
+* [The Basic](#the-basic)
+* [Constants](#constants)
+* [Pointers, Arrays, and Loops](#pointers-arrays-and-loops)
+* [Important uses of reference](important-uses-of-reference)
+* [exception and assertion](#exception-and-assertion)
+
+
 ### The Basic
 * C++ offers variety of notations for expressing initialization, such as =
 * Other universal form based on curly-brace-delimited initilier list:
@@ -128,7 +136,7 @@ for (auto& x : v)
 In a declaration, the unary suffix` &` means ‘‘**reference to.**’’ A reference is similar to a pointer,
 except that **you don’t need to use a prefix** `∗ `to access the value referred to by the reference. Also, a reference **cannot be made to refer to a different object after its initialization**.
 
-### Important uses of reference:
+### Important uses of reference
 * References are particularly useful for specifying function arguments. For example
 ```C++
 void sort(vector<double>& v); // sort v
@@ -152,3 +160,7 @@ T∗ p; // T*: pointer to T
 T& r; // T&: reference to T
 T f(A); // T(A): function taking an argument of type A returning a result of type T
 ```
+
+
+### Exception and Assertion
+Exception reports errors found at the run time. If an error can be found at compile time, it is usually prefable to do so. Assertion will help you catch the error at compile time thus saving time
