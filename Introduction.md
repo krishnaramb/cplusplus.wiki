@@ -2,7 +2,7 @@
 * [The Basic](#the-basic)
 * [Constants](#constants)
 * [Pointers, Arrays, and Loops](#pointers-arrays-and-loops)
-* [Important uses of reference](#mportant-uses-of-reference)
+* [Important uses of reference](#important-uses-of-reference)
 * [exception and assertion](#exception-and-assertion)
 
 
