@@ -29,10 +29,13 @@ target:dependencies
 5. We are creating `user.o` file whenever `user.c++` file changes. The line `g++ -c user.c++` means go ahead and compile file `user.c++` and `-c` flag here means create the object file with the same name .i.e `user.o` file
 6. Once you create a `Makefile`, just type `make` in the command prompt and it does work for you and create the executable.
 7. `make clean` command will clear all the obj files. In linux you `rm *.o` instead.
+8. you should remember that we can run any of the command below starting with `make`. This will invoke the command below it. example, `make run` command will execute `output.exe`.
+9. In atom, you can directly right click the file Makefile and click `make run`
 
 ```
 output:user.o Vector.o
 	g++ user.o Vector.o -o output
+
 
 user.o: user.c++
 	g++ -c user.c++
@@ -41,5 +44,9 @@ Vector.o: Vector.c++ Vector.h
 	g++ -c Vector.c++
 
 clean:
-	del /f *.o
+	del /f *.o output.exe
+
+run:
+	output
+
 ```
