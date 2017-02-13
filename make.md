@@ -3,9 +3,9 @@
 2. [cmake]()
 
 
-### make
+### General way of compiling bundle of c++ files:
 * to compile all the cpp or c++  files: g++ \*.cpp  or g++ \*.c++
-* This will generate a.exe. This process might take long time since it compilers all the files irrespective of whether it is changed or not.
+* This will generate `a.exe`. This process might take long time since it compilers all the files irrespective of whether it is changed or not.
 
 
 ### make file
@@ -13,8 +13,6 @@
 
 
 ###  how to make make file
-make a file named make without any extension and save it with the following contents. Type make and hit
-enter, then it will compile all user.c++, Vector.c++ and samples Simple.exe file
 
 1. create a file and name it as Makefile without any extension. The general syntax for the command is as below. The second line `action` should be at the sapce one tab.
 
@@ -30,7 +28,7 @@ target:dependencies
 6. Once you create a `Makefile`, just type `make` in the command prompt and it does work for you and create the executable.
 7. `make clean` command will clear all the obj files. In linux you `rm *.o` instead.
 8. you should remember that we can run any of the command below starting with `make`. This will invoke the command below it. example, `make run` command will execute `output.exe`.
-9. In atom, you can directly right click the file Makefile and click `make run`
+9. In atom editor, you can directly right click the file Makefile and click `make run`
 
 ```
 output:user.o Vector.o
