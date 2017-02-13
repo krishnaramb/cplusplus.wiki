@@ -1,0 +1,44 @@
+## Contents
+1. [make](#make)
+2. [cmake]()
+
+
+### make
+* to compile all the cpp or c++  files: g++ \*.cpp  or g++ \*.c++
+* This will generate a.exe. This process might take long time since it compilers all the files irrespective of whether it is changed or not.
+
+
+### make file
+* with this process, we can ask compiler to compile only those files that are changed. This implementation will reduce the comilation time.
+
+
+###  how to make make file
+make a file named make without any extension and save it with the following contents. Type make and hit
+enter, then it will compile all user.c++, Vector.c++ and samples Simple.exe file
+
+1. create a file and name it as Makefile without any extension. The general syntax for the command is as below. The second line `action` should be at the sapce one tab.
+
+```
+target:dependencies
+	action
+```
+
+2. output is the executable. I am going to recreate my executable file output whenever my object files user.o and Vector.o changes
+3. `g++ user.o Vector.o -o output` means whenever either of these obj files `Vector.o` and `user.o` changes, recompile `user.o`, `Vector.o` into executable `output`. `-o` means create an executable.
+4. Now lets instruct our make file how to create the obj files
+5. We are creating `user.o` file whenever `user.c++` file changes. The line `g++ -c user.c++` means go ahead and compile file `user.c++` and `-c` flag here means create the object file with the same name .i.e `user.o` file
+6. Once you create a `Makefile`, just type `make` in the command prompt and it does work for you and create the executable.
+
+```
+output:user.o Vector.o
+	g++ user.o Vector.o -o output
+
+user.o: user.c++
+	g++ -c user.c++
+
+Vector.o: Vector.c++ Vector.h
+	g++ -c Vector.c++
+
+clean:
+	rm *.0
+```
