@@ -28,6 +28,7 @@ target:dependencies
 4. Now lets instruct our make file how to create the obj files
 5. We are creating `user.o` file whenever `user.c++` file changes. The line `g++ -c user.c++` means go ahead and compile file `user.c++` and `-c` flag here means create the object file with the same name .i.e `user.o` file
 6. Once you create a `Makefile`, just type `make` in the command prompt and it does work for you and create the executable.
+7. `make clean` command will clear all the obj files. In linux you `rm *.o` instead.
 
 ```
 output:user.o Vector.o
@@ -40,5 +41,5 @@ Vector.o: Vector.c++ Vector.h
 	g++ -c Vector.c++
 
 clean:
-	rm *.0
+	del /f *.o
 ```
