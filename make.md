@@ -9,6 +9,7 @@
 
 
 ### make file
+If you have MINGW installed in your machine, locate to the location `~MinGW\bin`. This location contains `make.exe` along with the `g++.exe` and `gcc.exe`. Make sure you put this location in the environment path.
 * with this process, we can ask compiler to compile only those files that are changed. This implementation will reduce the comilation time.
 
 
