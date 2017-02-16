@@ -364,11 +364,11 @@ int arr[]{1,2,3};  //imp see above about this type of initialization
 ```
 
 * Arrays can also be passed as arguments to functions. When declaring the function, simply specify the array as a parameter, without a dimension. The array can then be used as normal within the function. For example:
-```
+
 
 ```C++
 #include <iostream>
- using namespace std;
+using namespace std;
 
 int sum(const int array[], const int length) {
  long sum = 0;
@@ -381,7 +381,7 @@ int sum(const int array[], const int length) {
  cout << "Sum: " << sum(arr, 7) << endl;
  return 0;
  }
-```
+ ```
 The function sum takes a constant integer array and a constant integer length as its arguments and adds up length elements in the array. It then returns the sum, and the program prints out Sum: 28.
 
 **It is important to note that arrays are passed by reference and so any changes made to the array within the function will be observed in the calling scope.**
