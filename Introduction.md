@@ -279,3 +279,189 @@ if (n == 0 || n == 1) {
     }
 }
 ```
+
+### Pass by value vs by reference
+* passing by value: makes a copy of the variable; changes to the variable
+within the function don’t occur outside the function
+```C++
+// pass-by-value
+void increment(int a) {
+    a = a + 1;
+    cout << "a in increment " << a << endl;
+}
+int main() {
+    int q = 3;
+    increment(q); // does nothing
+    cout << "q in main " << q << endl;
+  }
+  //a in increment 4
+//q in main 3
+```
+* If you want to modify the original variable as opposed to making a copy, pass the variable by
+reference **(int &a** instead of **int a**)
+```C++
+// pass-by-value
+void increment(int &a) {
+    a = a + 1;
+    cout << "a in increment " << a << endl;
+}
+int main() {
+    int q = 3;
+    increment(q); // works
+    cout << "q in main " << q << endl;
+}
+//output
+//a in increment 4
+//q in main 4
+```
+
+### Implementing Swap
+```
+void swap(int &a, int &b) {
+    int t = a;
+    a = b; // HERE
+    b = t;
+}
+int main() {
+    int q = 3;
+    int r = 5;
+    swap(q, r);
+    cout << "q " << q << endl; // q 5
+    cout << "r " << r << endl; // r 3
+}
+```
+
+
+### Arrays and Strings
+So far we have used variables to store values in memory for later reuse. We now explore a means to store multiple values together as one unit, the array.
+
+An array is a fixed number of elements of the same type stored sequentially in memory. Therefore, an integer array holds some number of integers, a character array holds some number of characters, and so on. The size of the array is referred to as its dimension. To declare an array in C++, we write the following:<br>
+`type arrayName[dimension];`
+
+#### Different ways to initialize an array:
+```C++
+int arr[4];
+arr[0] = 6;
+arr[1] = 0;
+arr[2] = 9;
+arr[3] = 6;
+```
+
+```C++
+int arr[4] = { 6, 0, 9, 6 };
+```
+
+```C++
+int arr[] = { 6, 0, 9, 6, 2, 0, 1, 1 };
+```
+
+```C++
+int arr[4] = { 6, 0, 9}; //remaing would be 0
+```
+
+```C++
+int arr[]{1,2,3};  //imp see above about this type of initialization
+```
+
+* Arrays can also be passed as arguments to functions. When declaring the function, simply specify the array as a parameter, without a dimension. The array can then be used as normal within the function. For example:
+```
+
+```C++
+#include <iostream>
+ using namespace std;
+
+int sum(const int array[], const int length) {
+ long sum = 0;
+ for(int i = 0; i < length; sum += array[i++]);
+ return sum;
+ }
+
+ int main() {
+ int arr[] = {1, 2, 3, 4, 5, 6, 7};
+ cout << "Sum: " << sum(arr, 7) << endl;
+ return 0;
+ }
+```
+The function sum takes a constant integer array and a constant integer length as its arguments and adds up length elements in the array. It then returns the sum, and the program prints out Sum: 28.
+
+**It is important to note that arrays are passed by reference and so any changes made to the array within the function will be observed in the calling scope.**
+
+#### multidimensional arrays
+
+```C++
+int twoDimArray[2][4] = { 6, 0, 9, 6, 2, 0, 1, 1 };
+int twoDimArray[2][4] = { { 6, 0, 9, 6 } , { 2, 0, 1, 1 } };
+```
+
+Note that dimensions must always be provided when initializing multidimensional arrays, as it is otherwise impossible for the compiler to determine what the intended element partitioning is. For the same reason, when multidimensional arrays are specified as arguments to functions, all dimensions but the first must be provided (the first dimension is optional), as in the following:
+
+```C++
+int aFunction(int arr[][4]) { … }
+```
+
+Multidimensional arrays are merely an abstraction for programmers, as all of the elements in the array are **sequential in memory**. Declaring int `arr[2][4];` is the same thing as declaring `int arr[8];`.
+
+### pointers and references
+
+#### Variables and Memory
+When you declare a variable, the computer associates the variable name with a particular location in memory and stores a value there.<br>
+**When you refer to the variable by name in your code, the computer must take two steps:**
+1. _Look up the address that the variable name corresponds to_
+2. _Go to that location in memory and retrieve or set the value it contains_
+
+`C++ `allows us to perform either one of these steps independently on a variable with the` &` and `*` operators:
+
+1. `&x` evaluates to the **address of x in memory**.
+2. `*( &x )` **takes the address of x and dereferences it** – it retrieves the value at that location in memory. `*( &x )` thus evaluates to the same thing as `x`.
+
+#### Motivating Pointers
+Memory addresses, or_** pointers**_, allow us to manipulate data much more flexibly; manipulating the memory addresses of data can be more efficient than manipulating the data itself. Just a taste of what we’ll be able to do with pointers:
+
+* More flexible pass-by-reference
+* Manipulate complex data structures efficiently, even if their data is scattered in different memory locations
+* Use polymorphism – calling functions on data without knowing exactly what kind of dataitis(more onthisinLectures7-8)
+
+#### The Nature of Pointers
+Pointersarejustvariablesstoringintegers – butthoseintegershappentobememory addresses, usually addresses of other variables. A pointer that stores the address of some variable x is said to point to x. We can access the value of x by dereferencing thepointer.
+
+
+As with arrays, it is often helpful to visualize pointers by using a row of adjacent cells to represent memory locations, as below. Each cell represents 1 block of memory. The dot-arrow notation indicates that ptr “pointsto” x – that is, the value stored in ptr is12314, x’s memory address.
+![pointers](images/2_pointer.PNG)
+
+#### Declaring Pointers
+* To declare a pointer variable named ptr that points to an integer variable named x:
+```C++
+int *ptr = &x;
+```
+`int *ptr `declares the pointer to an integer value, which we are initializing to the address
+of x.
+We can have pointers to values of any type. The general scheme for declaring pointers is:
+```
+data_type *pointer_name; // Add "= initial_value " if applicable
+```
+`pointer_name `is then a variable of type `data_type *` – a** “pointer to a `data_type` value.”**
+
+#### Using Pointer Values
+Once a pointer is declared, we can dereference it with the * operator to access its value:
+```C++
+cout << *ptr; // Prints the value pointed to by ptr,
+              // which in the above example would be x’s value
+```
+We can use deferenced pointers as **l-values:**
+```C++
+*ptr = 5; // Sets the value of x
+```
+
+Note that Without the `*` operator, the identifier x refers to the pointer itself, not the value it points to:
+```C++
+cout << ptr; // Outputs the memory address of x in base 16
+```
+
+Just like any other data type, we can pass pointers as arguments to functions. The same way we’d say `void func(int x) {...}`, we can say `void func(int *x){...}`. Here is an example of using pointers to square a number in a similar fashion to pass-by-reference:
+
+```
+void squareByPtr ( int
+* numPtr
+)
+{
+```
