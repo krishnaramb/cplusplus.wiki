@@ -4,7 +4,7 @@
 * [Pointers, Arrays, and Loops](#pointers-arrays-and-loops)
 * [Important uses of reference](#important-uses-of-reference)
 * [exception and assertion](#exception-and-assertion)
-
+* [Function](#functions)
 
 ### The Basic
 * C++ offers variety of notations for expressing initialization, such as =
@@ -164,3 +164,118 @@ T f(A); // T(A): function taking an argument of type A returning a result of typ
 
 ### Exception and Assertion
 Exception reports errors found at the run time. If an error can be found at compile time, it is usually prefable to do so. Assertion will help you catch the error at compile time thus saving time
+
+
+### Function Overloading
+* Many functions with the same name, but different arguments
+* The function called is the one whose arguments match the invocation
+```C++
+void printOnNewLine(int x)
+{
+    cout << "Integer: " << x << endl;
+}
+void printOnNewLine(char *x)
+{
+    cout << "String: " << x << endl;
+}
+```
+* printOnNewLine(3) prints “Integer: 3”
+*  printOnNewLine(“hello”) prints “String: hello”
+
+```C++
+void printOnNewLine(int x)
+{
+    cout << "1 Integer: " << x << endl;
+}
+void printOnNewLine(int x, int y)
+{
+    cout << "2 Integers: " << x << " and " << y << endl;
+}
+```
+* printOnNewLine(3) prints “1 Integer: 3”
+* printOnNewLine(2, 3) prints “2 Integers: 2 and 3”
+* Note that function declaration need to occur before invocation
+```C++
+int foo()
+{
+      return bar()*2; // ERROR - bar hasn’t been declared yet
+}
+int bar()
+{
+      return 3;
+}
+```
+* Solution 1: reorder function declarations
+```C++
+int bar()
+{
+    return 3;
+}
+int foo()
+{
+    return bar()*2; // ok
+}
+```
+
+* Solution 2: use a function prototype; informs the compiler you’ll implement it later
+```C++
+int bar(); // function prototype
+int foo()
+{
+    return bar()*2; // ok
+}
+int bar()
+{
+    return 3;
+}
+```
+* Function prototypes should match the signature of the method, though argument names don’t matter
+
+```C++
+int square(int); //function prototype
+int cube(int x)
+{
+    return x*square(x);
+}
+int square(int x)
+{
+    return x*x;
+}
+```
+
+* **Function prototypes are generally put into separate header files**
+  * Separates specification of the function from its implementation
+
+```C++
+// myLib.h - header
+// contains prototypes
+int square(int);
+int cube (int);
+```
+
+```C++
+// myLib.cpp - implementation
+#include "myLib.h"
+int cube(int x)
+{
+    return x*square(x);
+}
+int square(int x)
+{
+    return x*x;
+}
+```
+
+### Recursion
+* functiosn can call themselves
+* fib(n) = fib(n-1) + fib(n-2) can be easily
+expressed via a recursive implementation
+```C++
+int fibonacci(int n) {
+if (n == 0 || n == 1) {
+    return 1;
+} else {
+    return fibonacci(n-2) + fibonacci(n-1);
+    }
+}
+```
