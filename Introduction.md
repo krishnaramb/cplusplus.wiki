@@ -491,4 +491,4 @@ const int * const ptr;   //error, you can't left it uninitialized
 ```
 * forbids changing either the address ptr contains or the value it points to.
 
-I have tested most of the combinations. Pls see for more details
+I have tested most of the combinations. Pls see [const_pointer](https://github.com/krishnaramb/cplusplus/tree/master/const_pointers) for more details.
