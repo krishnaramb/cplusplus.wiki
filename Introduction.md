@@ -492,3 +492,18 @@ const int * const ptr;   //error, you can't left it uninitialized
 * forbids changing either the address ptr contains or the value it points to.
 
 I have tested most of the combinations. Pls see [const_pointer](https://github.com/krishnaramb/cplusplus/tree/master/const_pointers) for more details.
+
+
+### Null, Uninitialized, and Deallocated Pointers
+
+Some pointers do not point to valid data; dereferencing such a pointer is a runtime error. Any pointerset to 0 is called a **null pointer**, and since there is no memory location 0, it is an invalid pointer. One should generally check whether a pointer is null before dereferencing it. Pointers are often set to 0 to signal that they are not currently valid.
+
+**Dereferencing pointers to data that has been erased from memory also usually causes runtime errors.**  :boom:
+
+```C++
+int *myFunc(){
+  int phantom = 4;
+  return &phantom;
+}
+```
+_**phantom is deallocated when myFunc exits, so the pointer the function returns is invalid.**_
