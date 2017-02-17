@@ -491,6 +491,101 @@ const int * const ptr;   //error, you can't left it uninitialized
 ```
 * forbids changing either the address ptr contains or the value it points to.
 
+##### example1
+```C++
+/* Find out what will happen in this code? */
+
+#include<iostream>
+using namespace std;
+int main() {
+  int x = 5;
+  int y = 10;
+
+const  int  *i; //Now location is const with respect to the pointer i
+i = &x;
+(*i)++;  //fails, becoz location is const wrt i
+
+int *j = i; // what is wrong here?? Invalid conversion from const int to int
+(*j)++; // if line 13 had been ok, this line will be ok,, since line 13 says location pointed by j is not const
+const  int *j = i;  // this is ok,,
+
+ *i=*i+1;  //ERROR: assignment of read-only location (const int)
+ i = &y; //pointer variable i is not const. you can make it point to others
+
+  x++;
+ cout<<*i<<"\n";
+ cout<<*j;
+  return 0;
+
+}
+
+```
+
+#### example2
+
+```C++
+/* Find out what will happen in this code? */
+
+#include<iostream>
+using namespace std;
+int main() {
+  int x = 5;
+  int y = 10;
+
+const  int *const i = &x;  //you need to assign such statement. It will throw error if you don't assign
+
+ *i=*i+1;  //ERROR: assignment of read-only location (const int)
+  i = &y; // ERROR: assignment of read-only variable i in i=&y
+
+  x++;    // nobody is preventing you to change the value of x; its valid
+ cout<<*i;  // what will it print?? 5 or 6?
+  return 0;
+
+}
+```
+#### example3
+```C++
+#include<iostream>
+using namespace std;
+int main() {
+  int x = 5;
+  int y = 10;
+
+  int *const i = &x;  //you need to assign such statement. It will throw error if you don't assign
+
+  *i=*i+1;  //valid, because value pointing to can be changed but pointer itself can't be changed to point to other variable
+  i = &y; // error, i is the read only variable. You can't reassign it
+
+  x++;
+ cout<<*i;  //what will it print?
+  return 0;
+
+}
+```
+
+#### example4
+```C++
+/* Find out what will happen in this code? */
+
+#include<iostream>
+using namespace std;
+int main() {
+  int x = 5;
+  int y = 10;
+
+  const int *i;   // this and the below are same
+//  int  const *i ;  //this and the above one are same....Pls don't confuse on this one, remove one of them
+  i = &x;     //i is non-const variable. you can assign it as many times as you want
+ *i=*i+1;    //ERROR: you can't do this because location is const
+  i = &y;     //Can you point to any other variable; Now qustion is can you change the new location value?
+  (*i)++;    //ERROR: increment of read-only location i
+  x++;
+  cout<<*i;
+  return 0;
+
+}
+
+```
 I have tested most of the combinations. Pls see [const_pointer](https://github.com/krishnaramb/cplusplus/tree/master/const_pointers) for more details.
 
 
@@ -511,6 +606,7 @@ _**phantom is deallocated when myFunc exits, so the pointer the function returns
 
 ### References
 When we write void f(int &x) {...} and call f(y), the reference variable x becomes another name – **an alias** – for the value of y in memory. We can declare a reference variable locally, as well:
+
 ```C++
 int y;
 int &x = y; // Makes x a reference to, or alias of, y
