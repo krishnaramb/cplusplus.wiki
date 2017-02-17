@@ -491,7 +491,7 @@ const int * const ptr;   //error, you can't left it uninitialized
 ```
 * forbids changing either the address ptr contains or the value it points to.
 
-##### example1
+##### example1 (location const)
 ```C++
 /* Find out what will happen in this code? */
 
@@ -521,7 +521,7 @@ const  int *j = i;  // this is ok,,
 
 ```
 
-#### example2
+#### example2 (location constant and also pointer constant)
 
 ```C++
 /* Find out what will happen in this code? */
@@ -543,7 +543,7 @@ const  int *const i = &x;  //you need to assign such statement. It will throw er
 
 }
 ```
-#### example3
+#### example3 (pointer is constant)
 ```C++
 #include<iostream>
 using namespace std;
@@ -563,7 +563,7 @@ int main() {
 }
 ```
 
-#### example4
+#### example4 (location is Constant)
 ```C++
 /* Find out what will happen in this code? */
 
