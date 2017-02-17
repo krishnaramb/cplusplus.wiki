@@ -415,7 +415,7 @@ When you declare a variable, the computer associates the variable name with a pa
 2. `*( &x )` **takes the address of x and dereferences it** – it retrieves the value at that location in memory. `*( &x )` thus evaluates to the same thing as `x`.
 
 #### Motivating Pointers
-Memory addresses, or_** pointers**_, allow us to manipulate data much more flexibly; manipulating the memory addresses of data can be more efficient than manipulating the data itself. Just a taste of what we’ll be able to do with pointers:
+Memory addresses, or ** pointers**, allow us to manipulate data much more flexibly; manipulating the memory addresses of data can be more efficient than manipulating the data itself. Just a taste of what we’ll be able to do with pointers:
 
 * More flexible pass-by-reference
 * Manipulate complex data structures efficiently, even if their data is scattered in different memory locations
@@ -465,3 +465,28 @@ void squareByPtr ( int
 )
 {
 ```
+
+#### const Pointers (important)
+There are two places the const keyword can be placed within a pointer variable declaration. This is because there are two different variables whose values you might want to forbid changing: the pointer itself and the value it points to.
+
+```C++
+const int *ptr;  //Note you can left it uninitialized becoz ptr is variable. It can be changed. Here only location is read-only. When you say, read-only location, it is with respect to pointer ptr. Content of this location can be changed via other pointers
+```
+* Const jun sanga najik chha, teslai nai yesle const banauchha, so "it declares a changeable poiner to a constant integer".
+* Note that the interger value can't be changed  through this pointers but the pointer may be changed to point to  a different  interger.
+* ( **const int ** )--> **read-only location**
+
+
+```C++
+int * const ptr; // Note you can't left this uninitialized because ptr is read-only varaible so you should assign it at the very first time. Here the location is not read-only. YOu can change the value in that location.
+```
+* declares a constant pointer to changeable integer data. The integer value can be changed through this pointer, but the pointer may not be changed to point to a different constant integer.
+* ptr is read-only varible
+
+
+```C++
+const int * const ptr;   //error, you can't left it uninitialized
+```
+* forbids changing either the address ptr contains or the value it points to.
+
+I have tested most of the combinations. Pls see for more details
