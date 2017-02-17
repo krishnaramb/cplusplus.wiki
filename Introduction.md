@@ -422,10 +422,10 @@ Memory addresses, or_** pointers**_, allow us to manipulate data much more flexi
 * Use polymorphism – calling functions on data without knowing exactly what kind of dataitis(more onthisinLectures7-8)
 
 #### The Nature of Pointers
-Pointersarejustvariablesstoringintegers – butthoseintegershappentobememory addresses, usually addresses of other variables. A pointer that stores the address of some variable x is said to point to x. We can access the value of x by dereferencing thepointer.
+Pointers are just variables storing integers – but those integers happen to be memory addresses, usually addresses of other variables. A pointer that stores the address of some variable x is said to point to x. We can access the value of x by dereferencing the pointer.
 
 
-As with arrays, it is often helpful to visualize pointers by using a row of adjacent cells to represent memory locations, as below. Each cell represents 1 block of memory. The dot-arrow notation indicates that ptr “pointsto” x – that is, the value stored in ptr is12314, x’s memory address.
+As with arrays, it is often helpful to visualize pointers by using a row of adjacent cells to represent memory locations, as below. Each cell represents 1 block of memory. The dot-arrow notation indicates that ptr “points to” x – that is, the value stored in ptr is12314, x’s memory address.
 ![pointers](images/2_pointer.PNG)
 
 #### Declaring Pointers
@@ -439,7 +439,7 @@ We can have pointers to values of any type. The general scheme for declaring poi
 ```
 data_type *pointer_name; // Add "= initial_value " if applicable
 ```
-`pointer_name `is then a variable of type `data_type *` – a** “pointer to a `data_type` value.”**
+`pointer_name `is then a variable of type `data_type *` – a ** “pointer to a `data_type` value.”**
 
 #### Using Pointer Values
 Once a pointer is declared, we can dereference it with the * operator to access its value:
