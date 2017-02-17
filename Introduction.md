@@ -439,7 +439,7 @@ We can have pointers to values of any type. The general scheme for declaring poi
 ```
 data_type *pointer_name; // Add "= initial_value " if applicable
 ```
-`pointer_name `is then a variable of type `data_type *` – a ** “pointer to a `data_type` value.”**
+`pointer_name `is then a variable of type `data_type *` – a **“pointer to a `data_type` value.”**
 
 #### Using Pointer Values
 Once a pointer is declared, we can dereference it with the * operator to access its value:
