@@ -673,7 +673,7 @@ int &ci; //ERROR:
 ```C
 cosnt int &rc = ci;
 ```
-Here reference rc is inherently constant.  and note that the `const` in `cosnt int &rc = ci;` is for the int.
+Here reference rc is inherently constant.  and note that the `const` in `const int &rc = ci;` is for the int.
 
 ```C
 int a [] = {2,3,4};
