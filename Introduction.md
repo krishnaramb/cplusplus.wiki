@@ -603,6 +603,53 @@ int *myFunc(){
 ```
 _**phantom is deallocated when myFunc exits, so the pointer the function returns is invalid.**_
 
+**Note: read/write pointer can't point to the read only location** :boom: :punch:
+```C
+int i = 2; //initialization is optional
+const int ci = 3; // initialization required
+++ci;// not ok
+int *p = &i; //ok
+++*p;
+p = &ci; //not ok
+++*p;
+
+const int * pc; // ok; read-only view of the poiner I am pointing to
+const int * pc = &ci;  //OK
+++*pc; //not ok
+++pc; // ok
+
+pc = &i; //ok
+int *imp = pc; //not ok becoz pc is read-only pointer(r-value), so its illegal
+
+
+
+
+int * const cp; // not ok because poner can't move, it needs to be initialized
+int *const cp = &ci; //not ok becoz ci is ref to const int. you can't assign read-only view pointer to pointer having read-write view
+++*cp; //ok
+++cp; //not ok
+
+```
+
+### Use of const pointer
+```C
+int * p = new int[1000];
+...
+...
+++*p;   // but if you did ++p instead of ++*p by mistake, the program will crash
+...
+delete[] p;
+```
+Instead, if we did,
+```C
+int *const p = new int [1000];
+...
+...
+++p; //if you did this my mistake -> compiler will throw error and you can catch it befoer program will crash
+...
+delete [] p;
+
+```
 
 ### References
 When we write void f(int &x) {...} and call f(y), the reference variable x becomes another name – **an alias** – for the value of y in memory. We can declare a reference variable locally, as well:
@@ -616,3 +663,21 @@ References are just pointers that are dereferenced every time they are used. Jus
 * References are sort of pre-dereferenced – you do not dereference them explicitly.
 * You **cannot change the location to which a reference points**, whereas you can change the location to which a pointer points. Because of this, **references must always be initialized when they are declared.**
 * When writing the value that you want to make a reference to, you do not put an & before it to take its address, whereas you do need to do this for pointers.
+* Ref should always be stuck to some target.
+```C
+const int ci = 3;  //initialization required
+int &c = ci;
+int &ci; //ERROR:
+```
+
+```C
+cosnt int &rc = ci;
+```
+Here reference rc is inherently constant.  and note that the `const` in `cosnt int &rc = ci;` is for the int.
+
+```C
+int a [] = {2,3,4};
+//a is stuck to  pointer
+//same as ref, so it is tuck to a location
+// same as int * const a;
+```
