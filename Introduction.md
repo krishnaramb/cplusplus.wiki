@@ -134,7 +134,7 @@ for (auto& x : v)
 
 ```
 In a declaration, the unary suffix` &` means ‘‘**reference to.**’’ A reference is similar to a pointer,
-except that **you don’t need to use a prefix** `∗ `to access the value referred to by the reference. Also, a reference **cannot be made to refer to a different object after its initialization**.
+except that **you don’t need to use a prefix** `∗ `to access the value referred to by the reference. Also, a reference **cannot be made to refer to a different object after its initialization**. More on [Refrences](#references).
 
 ### Important uses of reference
 * References are particularly useful for specifying function arguments. For example
@@ -466,7 +466,7 @@ void squareByPtr ( int
 {
 ```
 
-#### const Pointers (important)
+#### const Pointers (important):boom:
 There are two places the const keyword can be placed within a pointer variable declaration. This is because there are two different variables whose values you might want to forbid changing: the pointer itself and the value it points to.
 
 ```C++
@@ -475,7 +475,7 @@ const int *ptr;  //Note you can left it uninitialized becoz ptr is variable.
 ```
 * Const jun sanga najik chha, teslai nai yesle const banauchha, so "it declares a changeable poiner to a constant integer".
 * Note that the interger value can't be changed  through this pointers but the pointer may be changed to point to  a different  interger.
-* ( **const int ** )--> **read-only location**
+*  **(const int )--> read-only location**
 
 
 ```C++
