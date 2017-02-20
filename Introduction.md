@@ -134,7 +134,7 @@ for (auto& x : v)
 
 ```
 In a declaration, the unary suffix` &` means ‘‘**reference to.**’’ A reference is similar to a pointer,
-except that **you don’t need to use a prefix** `∗ `to access the value referred to by the reference. Also, a reference **cannot be made to refer to a different object after its initialization**. More on [Refrences](#references).
+except that **you don’t need to use a prefix** `∗ `to access the value referred to by the reference. Also, a reference **cannot be made to refer to a different object after its initialization**. More on [References](#references).
 
 ### Important uses of reference
 * References are particularly useful for specifying function arguments. For example
