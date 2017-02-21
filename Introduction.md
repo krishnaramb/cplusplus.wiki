@@ -696,7 +696,7 @@ _Pointer arithmetic_ is a way of using subtraction and addition of pointers to m
 `myArray[3]` is `*(myArray + 3)`
 
 
-#### char * Strings
+### char * Strings
 
 * a string is actually an array of characters.
 * When you set a` char * `to a string, you are really setting a pointer to point to the first character in the array that holds the string
