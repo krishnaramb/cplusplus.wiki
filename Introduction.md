@@ -681,3 +681,31 @@ int a [] = {2,3,4};
 //same as ref, so it is tuck to a location
 // same as int * const a;
 ```
+
+### Pointers and Arrays
+The name of an array is actually a pointer to the first element in the array. Writing `myArray[3] `tells the compiler to return the element that is 3 away from the starting element of myArray.
+
+This explains why arrays are always passed by reference: passing an array is really passing a pointer.
+
+This also explains why array indices start at 0: the first element of an array is the element that is 0 away from the start of the array.
+
+### Pointer Arithmetic
+_Pointer arithmetic_ is a way of using subtraction and addition of pointers to move around between locations in memory, typically between array elements. Adding an integer `n` to a pointer produces a new pointer pointing to `n` positions further down in memory.
+
+#### Array Access Notations
+`myArray[3]` is `*(myArray + 3)`
+
+
+#### char * Strings
+
+* a string is actually an array of characters.
+* When you set a` char * `to a string, you are really setting a pointer to point to the first character in the array that holds the string
+* **You cannot modify string literals;**, :punch: to do so is either a syntax error or a runtime error, depending on how you try to do it
+* **String literals are loaded into read-only program memory at program startup.** :boom:
+* You can, however, modify the contents of an array of characters. Consider the following example
+```C
+char courseName1[] = {’6’, ’.’, ’0’, ’9’, ’6’, ’\0 ’ };
+char *courseName2 = "6.096 ";
+```
+* Attempting to modify one of the elements courseName1 is permitted,
+* attempting to modify one of the characters in courseName2 will **generate a runtime error**, causing the program to crash.
