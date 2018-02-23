@@ -133,6 +133,26 @@ for (auto& x : v)
 }
 
 ```
+Explain why the following code doesn't work?
+```c++
+// Example program
+#include <iostream>
+#include <string>
+using namespace std;
+void increment(int x[]);
+int main()
+{
+    int a[] = {1, 2,3};
+    increment(a);
+}
+
+void increment(int array[]){
+    for (auto x:array)
+        cout<<x;
+}
+```
+The solution is, when you pass an array to a function, it decays to a pointer. So in the increment function `array` is just a decayed pointer. It doesn't know the side of array. since the for statement `for (auto x:array)` requires undecayed array for finding the end of this array, it will not work if arary is a pointer.  
+
 In a declaration, the unary suffix` &` means ‘‘**reference to.**’’ A reference is similar to a pointer,
 except that **you don’t need to use a prefix** `∗ `to access the value referred to by the reference. Also, a reference **cannot be made to refer to a different object after its initialization**. More on [References](#references).
 
