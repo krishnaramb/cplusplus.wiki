@@ -91,7 +91,7 @@ types. If we have a function that expects a Vehicle object, we can safely pass i
 object, because every Car is also a Vehicle. Likewise for references and pointers: anywhere
 you can use a `Vehicle *`, you can use a `Car *`.
 
-Q. what is output of the following code?
+Q. what is output of the following code for function overriding?
 ```C++
 #include<iostream>
 #include<string.h>
