@@ -1,11 +1,11 @@
-#Contents
+# Contents
 * [Definition](#definition)
 * [More example](#more-examples)
 * [Modifiable lvalues](#modifiable-lvalues)
 * [Conversions between lvalues and rvalues](#conversions-between-lvalues-and-rvalues)
 
-##Definition
-An lvalue (locator value) represents an object that occupies some identifiable location in memory (i.e. has an address).
+## Definition
+An lvalue **(locator value)** :punch:represents an object that occupies some identifiable location in memory **(i.e. has an address :hibiscus:)**.
 
 rvalue are defined by exclusion which means every expression is either an lvalue or an rvalue. Therefore, from the above definition of lvalue, an rvalue is an expression that doens not represent an object occupying some identifiable location in memory.
 
@@ -54,7 +54,7 @@ The compiler will complain with rvalue as
 prog.cpp: In function 'int& foo()':
 prog.cpp:6:12: error: invalid initialization of non-const reference of type 'int&' from an rvalue of type 'int'
 ```
-##more examples
+## more examples
 Let's assume we have an integer variable defined and assigned to:
 ```C++
 int var;
@@ -90,7 +90,7 @@ int main()
 Here foo returns a reference, which is an lvalue, so it can be assigned to. Actually, the ability of C++ to return lvalues from functions is important for implementing some overloaded operators. One common example is overloading the brackets operator `[] `in classes that implement some kind of lookup access. `std::map` does this:
 
 
-##Modifiable lvalues
+## Modifiable lvalues
 Initially when lvalues were defined for C, it literally meant "values suitable for left-hand-side of assignment". Later, however, when ISO C added the `const` keyword, this definition had to be refined. After all:
 
 ```C++
@@ -99,7 +99,7 @@ a = 10;           // but it can't be assigned!
 ```
 So a further refinement had to be added. Not all lvalues can be assigned to. Those that can are called modifiable lvalues.
 
-##Conversions between lvalues and rvalues
+## Conversions between lvalues and rvalues
 Generally speaking, language constructs operating on object values require rvalues as arguments. For example, the binary addition operator '+' takes two rvalues as arguments and returns an rvalue
 
 ```C++
@@ -153,5 +153,3 @@ Constant lvalue references can be assigned rvalues. Since they're constant, the 
 
 
 This note has been extracted from [ref1](http://eli.thegreenplace.net/2011/12/15/understanding-lvalues-and-rvalues-in-c-and-c)
-
-
