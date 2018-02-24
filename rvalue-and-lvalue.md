@@ -7,7 +7,7 @@
 ## Definition
 An lvalue **(locator value)** :punch:represents an object that occupies some identifiable location in memory **(i.e. has an address :hibiscus:)**.
 
-rvalue are defined by exclusion which means every expression is either an lvalue or an rvalue. Therefore, from the above definition of lvalue, an rvalue is an expression that doens not represent an object occupying some identifiable location in memory.
+rvalue are defined by exclusion which means every expression is either an lvalue or an rvalue. **Therefore, from the above definition of lvalue, an rvalue is an expression that does not represent an object occupying some identifiable location in memory.**
 
 - r-values: can not be on the lhs of assignment
 - r-values: don't have an address
