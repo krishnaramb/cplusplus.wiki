@@ -87,7 +87,7 @@ int main()
 }
 ```
 
-Here foo returns a reference, which is an lvalue, so it can be assigned to. Actually, the ability of C++ to return lvalues from functions is important for implementing some overloaded operators. One common example is overloading the brackets operator `[] `in classes that implement some kind of lookup access. `std::map` does this:
+Here foo returns a reference, which is an lvalue, so it can be assigned to. **Actually, the ability of C++ to return lvalues from functions is important for implementing some overloaded operators.** One common example is overloading the brackets operator `[] `in classes that implement some kind of lookup access. `std::map` does this:
 
 
 ## Modifiable lvalues
