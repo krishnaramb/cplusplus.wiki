@@ -89,7 +89,7 @@ their definition. In that, they resemble built-in types.
 * **In contrast, an abstract type is a type that
 completely insulates a user from implementation details**. :gift_heart:
 
-* First, we define the interface of a class Container which we will design as a more abstract version
+* First, we define the interface of a `class Container` which we will design **as a more abstract version**
 of our Vector:
   ```C++
   class Container {
@@ -99,6 +99,10 @@ of our Vector:
     virtual ˜Container() {} // destr uctor
   };
   ```
-  * This class is a pure interface to specific containers defined later.
-  * The word **virtual** means **‘‘may be
+* This class is a pure interface to specific containers defined later.
+* The word **virtual** means **‘‘may be
 redefined later in a class derived from this one.’’** :hibiscus: :boom: :fire:
+* Unsurprisingly, **a function declared virtual is
+called a virtual function.** :punch:
+* A class derived from `Container` **provides an implementation for the `Container` interface.**
+* The curious `=0` syntax says the function is **pure virtual;** that is, some class derived from `Container `**must** define the function.:fire: :hibiscus: :punch:
