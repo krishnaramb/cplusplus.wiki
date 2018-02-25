@@ -77,8 +77,8 @@ type initializer_list** to give to the program. So we can Write
   ```
 * Vector’s initializer-list constructor might be defined like this:
   ```C++
-  Vector::Vector(std::initializ er_list<double> lst) // initialize with a list
-  :elem{new double[lst.siz e()]}, sz{static_cast<int>(lst.siz e())}
+  Vector::Vector(std::initializer_list<double> lst) // initialize with a list
+  :elem{new double[lst.size()]}, sz{static_cast<int>(lst.size())}
   {
     copy(lst.begin(),lst.end(),elem); // copy from lst into elem
   }
