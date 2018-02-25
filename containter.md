@@ -141,4 +141,18 @@ resources are owned by its implementation**:four_leaf_clover:
   ```
 * The **`:public`** can be read as **‘‘is derived from’’** or ‘‘is a subtype of.’’ Class **`Vector_container`** is said to
 be derived from class **`Container`,** and class Container is said to be a base of class Vector_container. :rose:
-*
+* An alternative terminology calls Vector_container and Container **subclass** and **superclass**, respectively.
+* **The derived class is said to inherit members from its base class, so the use of base and derived classes is commonly referred to as inheritance.**:four_leaf_clover:
+* The members `operator[]() `and `size() `are said to override the corresponding members in the base class `Container`.
+* The destructor (**`˜Vector_container()`**) overrides the base class destructor (**`˜Container()`**).
+* Note that the member destructor (**`˜Vector()`**) is implicitly invoked by its class’s destructor (**`˜Vector_container()`**).
+* For a function like `use(Container&)` to use a `Container` in complete ignorance of implementation
+details, some other function will have to make an object on which it can operate. For example
+  ```C++
+  void g()
+  {
+    Vector_container vc {10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0};
+    use(vc);
+  }
+  ```
+  
