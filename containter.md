@@ -211,3 +211,6 @@ function to call at run time**. :fire:
 * **The usual implementation technique is for the compiler to convert the
 name of a virtual function into an index into a table of pointers to functions. That table is usually
 called the virtual function table or simply the vtbl**:herb:.
+* Each class with virtual functions has its own `vtbl`
+identifying its virtual functions. This can be represented graphically like this:
+![pointer](images/4_vtbl.PNG)
