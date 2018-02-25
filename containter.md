@@ -18,6 +18,7 @@ is deallocated; that mechanism is a **destructor**
     int size() const;
   };
 ```
+
 * The name of a destructor is the complement operator, `˜`, followed by the name of the class; it is the
 complement of a constructor.
 * Vector’s constructor allocates some memory on the free store (also
