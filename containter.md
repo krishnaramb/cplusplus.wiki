@@ -222,45 +222,45 @@ know the location of the pointer to the `vtbl` in a `Container` and the index us
 mechanism (within 25%). Its space overhead is one pointer in each object of a class with virtual
 functions plus one `vtbl` for each such class._
 
-### Class
+### Class Hierarchies
 ![pointer](images/5_Hierarchies.PNG)
 * The arrows represent inheritance relationships. For example, class `Circle` is derived from class `Shape`.
-```C++
-class Shape {
-  public:
-    virtual Point center() const =0; // pure virtual
-    virtual void move(Point to) =0;
-    virtual void draw() const = 0; // draw on current "Canvas"
-    virtual void rotate(int angle) = 0;
-    virtual ˜Shape() {} // destructor
-  // ...
-};
-```
+  ```C++
+  class Shape {
+    public:
+      virtual Point center() const =0; // pure virtual
+      virtual void move(Point to) =0;
+      virtual void draw() const = 0; // draw on current "Canvas"
+      virtual void rotate(int angle) = 0;
+      virtual ˜Shape() {} // destructor
+    // ...
+  };
+  ```
 * Naturally, this interface is an abstract class: as far as representation is concerned, _nothing_ (except
 the location of the pointer to the `vtbl`) is common for every Shape. Given this definition, we can
 write general functions manipulating vectors of pointers to shapes:
   ```C++
-  void rotate_all(vector<Shape∗>& v, int angle) // rotate v’s elements by angle degrees
-  {
-  for (auto p : v)
-    p−>rotate(angle);
-  }
-```
+    void rotate_all(vector<Shape∗>& v, int angle) // rotate v’s elements by angle degrees
+    {
+    for (auto p : v)
+      p−>rotate(angle);
+    }
+  ```
 * To define a particular shape, we must say that it is a `Shape` and specify its particular properties
 (including its virtual functions):
-```C++
-class Circle : public Shape {
-  public:
-    Circle(Point p, int rr); // constructor
-    Point center() const { return x; }
-    void move(Point to) { x=to; }
-    void draw() const;
-    void rotate(int) {} // nice simple algorithm
-  private:
-    Point x; // center
-    int r; // radius
-};
-```
+  ```C++
+  class Circle : public Shape {
+    public:
+      Circle(Point p, int rr); // constructor
+      Point center() const { return x; }
+      void move(Point to) { x=to; }
+      void draw() const;
+      void rotate(int) {} // nice simple algorithm
+    private:
+      Point x; // center
+      int r; // radius
+  };
+  ```
 * So far, the `Shape` and `Circle` example provides nothing new compared to the `Container` and
 `Vector_container` example, but we can build further:
   ```C++
