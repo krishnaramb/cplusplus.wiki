@@ -111,14 +111,14 @@ just a **Container**; **a Container can only serve as the interface to a class t
 and size() functions.**
 * **A class with a pure virtual function :revolving_hearts: is called an abstract class.** :hibiscus::fire::gift_heart::couple_with_heart:
 * This Container can be used like this:
-```C++
-void use(Container& c)
-{
-  const int sz = c.size();
-  for (int i=0; i!=sz; ++i)
-    cout << c[i] << '\n';
-}
-```
+  ```C++
+  void use(Container& c)
+  {
+    const int sz = c.size();
+    for (int i=0; i!=sz; ++i)
+      cout << c[i] << '\n';
+  }
+  ```
 * Note how `use()` uses the `Container` interface in complete ignorance of implementation details. It
 uses `size()` and `[]` without any idea of exactly which type provides their implementation.
 * **A class that provides the interface to a variety of other classes is often called a polymorphic type.**:hibiscus:
@@ -129,13 +129,16 @@ references or pointers, **and someone destroying a Container through a pointer h
 resources are owned by its implementation**:four_leaf_clover:
 * A container that implements the functions required by the interface defined by the abstract class
 `Container` could use the concrete class `Vector`:
-```C++
-class Vector_container : public Container { // Vector_container implements Container
-  Vector v;
-  public:
-  Vector_container(int s) : v(s) { } // Vector of s elements
-  ˜Vector_container() {}
-  double& operator[](int i) { return v[i]; }
-  int size() const { return v.siz e(); }
-};
-```
+  ```C++
+  class Vector_container : public Container { // Vector_container implements Container
+    Vector v;
+    public:
+    Vector_container(int s) : v(s) { } // Vector of s elements
+    ˜Vector_container() {}
+    double& operator[](int i) { return v[i]; }
+    int size() const { return v.size(); }
+  };
+  ```
+* The **`:public`** can be read as **‘‘is derived from’’** or ‘‘is a subtype of.’’ Class **`Vector_container`** is said to
+be derived from class **`Container`,** and class Container is said to be a base of class Vector_container. :rose:
+*
