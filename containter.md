@@ -105,4 +105,17 @@ redefined later in a class derived from this one.’’** :hibiscus: :boom: :fir
 * Unsurprisingly, **a function declared virtual is
 called a virtual function.** :punch:
 * A class derived from `Container` **provides an implementation for the `Container` interface.**
-* The curious `=0` syntax says the function is **pure virtual;** that is, some class derived from `Container `**must** define the function.:fire: :hibiscus: :punch:
+* The curious `=0` syntax says the function is **pure virtual;**:maple_leaf: that is, some class derived from `Container `**must** define the function.:fire: :hibiscus: :punch:
+* Thus, it is not possible to define an object that is
+just a **Container**; **a Container can only serve as the interface to a class that implements its operator[]()
+and size() functions.**
+* **A class with a pure virtual function :revolving_hearts: is called an abstract class.** :hibiscus::fire::gift_heart::couple_with_heart:
+* This Container can be used like this:
+```C++
+void use(Container& c)
+{
+  const int sz = c.size();
+  for (int i=0; i!=sz; ++i)
+    cout << c[i] << '\n';
+}
+```
