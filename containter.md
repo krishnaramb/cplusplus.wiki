@@ -155,4 +155,59 @@ details, some other function will have to make an object on which it can operate
     use(vc);
   }
   ```
-  
+* Since `use()` doesn’t know about `Vector_containers` but only knows the `Container` interface, it will
+work just as well for a different implementation of a Container. For example:
+  ```c++
+  class List_container : public Container { // List_container implements Container
+    std::list<double> ld; // (standard-librar y) list of doubles
+    public:
+      List_container() { } // empty List
+      List_container(initializer_list<double> il) : ld{il} { }
+      ˜List_container() {}
+      double& operator[](int i);
+      int size() const { return ld.size(); }
+    };
+    double& List_container::operator[](int i)
+    {
+      for (auto& x : ld) {
+        if (i==0) return x;
+        −−i;
+      }
+      throw out_of_range("List container");
+  }
+  ```
+* Here, the representation is a standard-library `list<double>`. Usually, I would not implement a `container`
+with a subscript operation using a `list`, because performance of `list` subscripting is atrocious
+compared to `vector` subscripting. However, here I just wanted to show an implementation that is
+radically different from the usual one.
+* A function can create a `List_container` and have `use()` use it:
+  ```C++
+  void h()
+  {
+    List_container lc = { 1, 2, 3, 4, 5, 6, 7, 8, 9 };
+    use(lc);
+  }
+  ```
+* The point is that `use(Container&)` has no idea if its argument is a `Vector_container`, a `List_container`,
+or some other kind of container; it doesn’t need to know. It can use any kind of `Container`. It knows
+only the interface defined by `Container`. Consequently, `use(Container&) `needn’t be recompiled if the
+implementation of `List_container` changes or a brand-new class derived from `Container` is used.:rose:
+* The flip side of this flexibility is that objects must be manipulated through pointers or references:herb:
+
+### Virtual Functions
+* Consider again the use of Container:
+```C++
+void use(Container& c)
+{
+  const int sz = c.size();
+  for (int i=0; i!=sz; ++i)
+    cout << c[i] << '\n';
+}
+```
+* How is the call `c[i]` in `use()` resolved to the right `operator[]()`? :hibiscus: :fire: :heart: :four_leaf_clover: When `h()` calls `use()`, `List_container`’s
+`operator[]()` must be called. When `g()` calls `use()`, `Vector_container`’s `operator[]()` must be called.:punch:
+* To achieve this resolution, a `Container` object must contain information to allow it **to select the right
+function to call at run time**. :fire:
+* **The usual implementation technique is for the compiler to convert the
+name of a virtual function into an index into a table of pointers to functions. That table is usually
+called the virtual function table or simply the vtbl**:herb:.
