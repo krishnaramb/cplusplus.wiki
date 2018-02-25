@@ -119,3 +119,9 @@ void use(Container& c)
     cout << c[i] << '\n';
 }
 ```
+* Note how `use()` uses the `Container` interface in complete ignorance of implementation details. It
+uses `size()` and `[]` without any idea of exactly which type provides their implementation.
+* **A class that provides the interface to a variety of other classes is often called a polymorphic type.**:hibiscus:
+* As is common for **abstract classes**, **`Container` does not have a constructor**:maple_leaf:. After all, it does not
+have any data to initialize.
+* On the other hand, **Container does have a destructor :herb: :rose: and that destructor is virtual.**:tulip:
