@@ -285,6 +285,7 @@ write general functions manipulating vectors of pointers to shapes:
       Shape∗ mouth;
   };
   ```
+* The `push_back()` member function adds its argument to the `vector` (here, eyes), increasing that vector’s size by one. (read more about vector later)
 * We can now define `Smiley::draw()` using calls to `Smiley`’s base and member `draw()`s:
   ```C++
   void Smiley::draw()
@@ -299,3 +300,39 @@ write general functions manipulating vectors of pointers to shapes:
 `Shape`’s destructor is `virtual` and `Smiley`’s destructor overrides it.
 * **A virtual destructor is essential for an abstract class because an object of a derived class is usually manipulated through
 the interface provided by its abstract base class.** :four_leaf_clover: :revolving_hearts::herb::fire::rose:In particular, it may be deleted through a pointer to a base class. **Then, the virtual function call mechanism ensures that the proper destructor is called.** :maple_leaf: **That destructor then implicitly invokes the destructors of its bases and members.**
+
+### Explicit Overriding
+* A function in a derived class overrides a virtual function in a base class if that function has exactly
+the same name and type.
+* In large hierachies, it is not always obvious if overriding was intended. A
+function with a slightly different name or a slightly different type may be intended to override or it
+may be intended to be a separate function.
+* To avoid confusion in such cases, a programmer can
+explicitly state that a function is meant to override.
+* For example, I could (equivalently) have
+defined `Smiley` like this:
+  ```c++
+  class Smiley : public Circle { // use the circle as the base for a face
+    public:
+      Smiley(Point p, int r) : Circle{p,r}, mouth{nullptr} { }
+      ˜Smiley()
+      {
+        delete mouth;
+        for (auto p : eyes)
+          delete p;
+      }
+      void move(Point to) override;
+      void draw() const override;
+      void rotate(int) override;
+      void add_eye(Shape∗ s) { eyes.push_back(s); }
+      void set_mouth(Shape∗ s);
+      vir tual void wink(int i); // wink eye number i
+      // ...
+    private:
+    vector<Shape∗> eyes; // usually two eyes
+    Shape∗ mouth;
+  };
+  ```
+* Now, had I mistyped `move` as `mve`, I would have gotten an error because no base of `Smiley` has a virtual
+function called `mve`. Similarly, had I added `override` to the declaration of `wink()`, I would have
+gotten an error message.
