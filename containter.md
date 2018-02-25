@@ -298,4 +298,4 @@ write general functions manipulating vectors of pointers to shapes:
 * Note the way that `Smiley` keeps its eyes in a standard-library `vector` and deletes them in its destructor.
 `Shape`’s destructor is `virtual` and `Smiley`’s destructor overrides it.
 * **A virtual destructor is essential for an abstract class because an object of a derived class is usually manipulated through
-the interface provided by its abstract base class.** :four_leaf_clover: :revolving_hearts::herb::fire::rose:
+the interface provided by its abstract base class.** :four_leaf_clover: :revolving_hearts::herb::fire::rose:In particular, it may be deleted through a pointer to a base class. **Then, the virtual function call mechanism ensures that the proper destructor is called.** :maple_leaf: **That destructor then implicitly invokes the destructors of its bases and members.**
