@@ -124,4 +124,18 @@ uses `size()` and `[]` without any idea of exactly which type provides their imp
 * **A class that provides the interface to a variety of other classes is often called a polymorphic type.**:hibiscus:
 * As is common for **abstract classes**, **`Container` does not have a constructor**:maple_leaf:. After all, it does not
 have any data to initialize.
-* On the other hand, **Container does have a destructor :herb: :rose: and that destructor is virtual.**:tulip:
+* On the other hand, **Container does have a destructor :herb: :rose: and that destructor is virtual.**:tulip: Again, that is common for abstract classes because they tend to be manipulated through
+references or pointers, **and someone destroying a Container through a pointer has no idea what
+resources are owned by its implementation**:four_leaf_clover:
+* A container that implements the functions required by the interface defined by the abstract class
+`Container` could use the concrete class `Vector`:
+```C++
+class Vector_container : public Container { // Vector_container implements Container
+  Vector v;
+  public:
+  Vector_container(int s) : v(s) { } // Vector of s elements
+  ˜Vector_container() {}
+  double& operator[](int i) { return v[i]; }
+  int size() const { return v.siz e(); }
+};
+```
