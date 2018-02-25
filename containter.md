@@ -17,7 +17,7 @@ is deallocated; that mechanism is a **destructor**
     double& operator[](int i);
     int size() const;
   };
-```
+  ```
 
 * The name of a destructor is the complement operator, `˜`, followed by the name of the class; it is the
 complement of a constructor.
