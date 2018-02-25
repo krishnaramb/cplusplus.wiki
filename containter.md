@@ -83,3 +83,22 @@ type initializer_list** to give to the program. So we can Write
     copy(lst.begin(),lst.end(),elem); // copy from lst into elem
   }
   ```
+### Abstract types
+* Types such as **Vector** are called _concrete types_ because their representation is part of
+their definition. In that, they resemble built-in types.
+* **In contrast, an abstract type is a type that
+completely insulates a user from implementation details**. :gift_heart:
+
+* First, we define the interface of a class Container which we will design as a more abstract version
+of our Vector:
+  ```C++
+  class Container {
+    public:
+    virtual double& operator[](int) = 0; // pure virtual function
+    virtual int size() const = 0; // const member function
+    virtual ˜Container() {} // destr uctor
+  };
+  ```
+  * This class is a pure interface to specific containers defined later.
+  * The word **virtual** means **‘‘may be
+redefined later in a class derived from this one.’’** :hibiscus: :boom: :fire:
