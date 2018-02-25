@@ -285,3 +285,17 @@ write general functions manipulating vectors of pointers to shapes:
       Shape∗ mouth;
   };
   ```
+* We can now define `Smiley::draw()` using calls to `Smiley`’s base and member `draw()`s:
+  ```C++
+  void Smiley::draw()
+  {
+    Circle::draw();
+    for (auto p : eyes)
+      p−>draw();
+    mouth−>draw();
+    }
+  ```
+* Note the way that `Smiley` keeps its eyes in a standard-library `vector` and deletes them in its destructor.
+`Shape`’s destructor is `virtual` and `Smiley`’s destructor overrides it.
+* **A virtual destructor is essential for an abstract class because an object of a derived class is usually manipulated through
+the interface provided by its abstract base class.** :four_leaf_clover: :revolving_hearts::herb::fire::rose:
