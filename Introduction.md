@@ -5,6 +5,7 @@
 * [Important uses of reference](#important-uses-of-reference)
 * [exception and assertion](#exception-and-assertion)
 * [Function](#functions)
+* structure copy constructor
 
 ### The Basic
 * C++ offers variety of notations for expressing initialization, such as =
@@ -729,3 +730,90 @@ char *courseName2 = "6.096 ";
 ```
 * Attempting to modify one of the elements courseName1 is permitted,
 * attempting to modify one of the characters in courseName2 will **generate a runtime error**, causing the program to crash.
+
+
+### structure and copy constructor
+* Why same name is getting printed for nodes as "Wendy"?
+```C++
+  // Example program
+  #include <iostream>
+  #include <string.h>
+
+
+  using namespace std;
+
+  struct Node {
+      char *name;
+      int age;
+      Node(char *n = "", int a = 0){
+          name = strdup(n);
+          age = a;
+      }
+  };
+
+  int main(){
+      Node node1("Roger", 20), node2(node1);
+      cout<<node1.name<<" "<<node1.age<<"\n"<<endl;
+      cout<<node2.name<<" "<<node2.age<<"\n"<<endl;
+      strcpy(node2.name,"Wendy");
+      node2.age = 30;
+      cout<<node1.name<<" "<<node1.age<<"\n"<<endl;
+      cout<<node2.name<<" "<<node2.age<<"\n"<<endl;
+  }
+  /*Outputs
+  Roger 20
+
+  Roger 20
+
+  Wendy 20
+
+  Wendy 30 */
+  ```
+
+* The problem is that the definition of Node does not provide a **copy constructor**
+  ```C++
+  Node(const Node&);
+  ```
+  which is necessary to execute the declaration `node2(node1)` to initialize `node1`.
+  * **If a user copy constructor is missing, the constructor is generated automatically by
+the compiler. But the compiler-generated copy constructor performs member-by-member
+copying.** :rose: :hibiscus:
+* Because `name` is a pointer, the **copy constructor** copies the string
+address `node1.name` to `node2.name`, **not the string content**.
+* To prevent this from happening, the user must
+define a proper copy constructor, as in
+  ```C++
+  struct Node {
+      char *name;
+      int age;
+      Node(char *n = 0, int a = 0) {
+          name = strdup(n);
+          age = a;
+      }
+      Node(const Node& n) { // copy constructor;
+          name = strdup(n.name);
+          age = n.age;
+      }
+  };
+```
+* Note that a similar problem is raised by the assignment operator. If a definition
+of the assignment operator is not provided by the user, an assignment.
+```c++
+node1 = node2;
+```
+performs member-by-member copying, which leads to the same problem
+* To avoid the problem, the assignment operator has to be overloaded by
+the user. For `Node`, the overloading is accomplished by
+```C++
+Node& operator=(const Node& n) {
+  if (this != &n) { // no assignment to itself;
+    if (name != 0)
+      free(name);
+    name = strdup(n.name);
+    age = n.age;
+  }
+  return *this;
+}
+```
+In this code, a special pointer `this` is used. Each object can access its own address
+through the pointer `this` so that `*this` is the object itself.
