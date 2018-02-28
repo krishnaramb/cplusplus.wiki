@@ -5,7 +5,7 @@
 * [Important uses of reference](#important-uses-of-reference)
 * [exception and assertion](#exception-and-assertion)
 * [Function](#functions)
-* structure copy constructor
+* [structure copy constructor](#structure-and-copy-constructor)
 
 ### The Basic
 * C++ offers variety of notations for expressing initialization, such as =
@@ -798,9 +798,11 @@ define a proper copy constructor, as in
 ```
 * Note that a similar problem is raised by the assignment operator. If a definition
 of the assignment operator is not provided by the user, an assignment.
-```c++
+
+```C++
 node1 = node2;
 ```
+
 performs member-by-member copying, which leads to the same problem
 * To avoid the problem, the assignment operator has to be overloaded by
 the user. For `Node`, the overloading is accomplished by
