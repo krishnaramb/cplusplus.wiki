@@ -775,7 +775,7 @@ char *courseName2 = "6.096 ";
   Node(const Node&);
   ```
   which is necessary to execute the declaration `node2(node1)` to initialize `node1`.
-  * **If a user copy constructor is missing, the constructor is generated automatically by
+* **If a user copy constructor is missing, the constructor is generated automatically by
 the compiler. But the compiler-generated copy constructor performs member-by-member
 copying.** :rose: :hibiscus:
 * Because `name` is a pointer, the **copy constructor** copies the string
