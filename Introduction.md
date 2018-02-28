@@ -188,7 +188,7 @@ Exception reports errors found at the run time. If an error can be found at comp
 
 
 ### Function Overloading
-* Many functions with the same name, but different arguments
+* Many functions with the **same name, but different arguments** :herb:
 * The function called is the one whose arguments match the invocation
 ```C++
 void printOnNewLine(int x)

@@ -1,3 +1,11 @@
+## contents
+* [what is a container](#what-is-a-container)
+* [Initializing Containers](#initializing-containers-punch)
+* [Abstract types](#abstract-types)
+* [Virtual Functions](r#virtual-functions)
+* [Class Hierarchies](#class-hierarchies)
+* [Explicit Overriding](#explicit-overriding)
+
 ### what is a container?
 * A container is an **object holding a collection of elements**
 * We need a mechanism to ensure that the memory allocated by the constructor
