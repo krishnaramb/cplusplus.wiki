@@ -795,27 +795,27 @@ define a proper copy constructor, as in
           age = n.age;
       }
   };
-```
+  ```
 * Note that a similar problem is raised by the assignment operator. If a definition
 of the assignment operator is not provided by the user, an assignment.
 
-```C++
-node1 = node2;
-```
+  ```C++
+  node1 = node2;
+  ```
 
 performs member-by-member copying, which leads to the same problem
 * To avoid the problem, the assignment operator has to be overloaded by
 the user. For `Node`, the overloading is accomplished by
-```C++
-Node& operator=(const Node& n) {
-  if (this != &n) { // no assignment to itself;
-    if (name != 0)
-      free(name);
-    name = strdup(n.name);
-    age = n.age;
+  ```C++
+  Node& operator=(const Node& n) {
+    if (this != &n) { // no assignment to itself;
+      if (name != 0)
+        free(name);
+      name = strdup(n.name);
+      age = n.age;
+    }
+    return *this;
   }
-  return *this;
-}
-```
+  ```
 In this code, a special pointer `this` is used. Each object can access its own address
 through the pointer `this` so that `*this` is the object itself.
