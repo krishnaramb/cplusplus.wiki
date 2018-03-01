@@ -310,7 +310,7 @@ write general functions manipulating vectors of pointers to shapes:
   ```
 * Note the way that `Smiley` keeps its eyes in a standard-library `vector` and deletes them in its destructor.
 `Shape`’s destructor is `virtual` and `Smiley`’s destructor overrides it.
-* **Why do we need to have a virtual Destructor for an Abstract Class? What happens if we don't have virtual destructor here?**
+* **__Why do we need to have a virtual Destructor for an Abstract Class? What happens if we don't have virtual destructor here?__**
 * **A virtual destructor is essential for an abstract class because an object of a derived class is usually manipulated through
 the interface provided by its abstract base class.** :four_leaf_clover: :revolving_hearts::herb::fire::rose:**In particular, it may be deleted through a pointer to a base class.**. **Then, the virtual function call mechanism ensures that the proper destructor is called.** :maple_leaf: **That destructor then implicitly invokes the destructors of its bases and members.**
 * **Virtual destructor is even more important for an interface. Any user of your class will probably hold a pointer to the interface, not a pointer to the concrete implementation. When they come to delete it, if the destructor is non-virtual, they will call the interface's destructor (or the compiler-provided default, if you didn't specify one), not the derived class's destructor. Instant memory leak.** :punch: :fire:
@@ -368,7 +368,7 @@ the interface provided by its abstract base class.** :four_leaf_clover: :revolvi
 
 Dervired class constrcutor called                                                                                                                                                                                                                                                                                                                              
 destructor called from the derived class                                                                                                                                           
-                                                                                                                                                                              
+
 end of main
   */
   ```
