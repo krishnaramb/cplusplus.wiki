@@ -229,7 +229,11 @@ know the location of the pointer to the `vtbl` in a `Container` and the index us
 * _This virtual call mechanism can be made almost as efficient as the ‘‘normal function call’’
 mechanism (within 25%). Its space overhead is one pointer in each object of a class with virtual
 functions plus one `vtbl` for each such class._
-
+* **Virtual functions are called according to the type of object pointed or referred, not according to the type of pointer or reference.:hibiscus::four_leaf_clover::fire: In other words, virtual functions are resolved late, at runtime. Virtual keyword is used to make a function virtual**
+* If we are using virtual function in the context of inheritance, followings are necessary
+  * A base class and a derived class.
+  * A function with same name in base class and derived class.
+  * **A pointer or reference of base class type pointing or referring to an object of derived class**
 ### Class Hierarchies
 ![pointer](images/5_Hierarchies.PNG)
 * The arrows represent inheritance relationships. For example, class `Circle` is derived from class `Shape`.
@@ -344,3 +348,198 @@ defined `Smiley` like this:
 * Now, had I mistyped `move` as `mve`, I would have gotten an error because no base of `Smiley` has a virtual
 function called `mve`. Similarly, had I added `override` to the declaration of `wink()`, I would have
 gotten an error message.
+* **What is this pointer?**  
+The `this` pointer is passed as a hidden argument to all **nonstatic member function calls** and is available as a local variable within the body of all nonstatic functions. **`this` pointer is a constant pointer that holds the memory address of the current object.** `this` pointer is not available in static member functions as **static member functions can be called without any object** (with class name).
+
+### Static Members of a class
+* We can define class members static using `static` keyword
+* When we declare a member of a class as static it means **no matter how many objects of the class are created, there is only one copy of the static member**
+* A static member is **shared by all objects of the class**.
+* All static data is **initialized to zero** when the first object is created, if no other initialization is present
+* **We can't put it in the class definition but it can be initialized outside the class as done in the following example by redeclaring the static variable, using the scope resolution operator :: to identify which class it belongs to**.
+```c++
+#include <iostream>
+
+using namespace std;
+
+class Box {
+   public:
+      static int objectCount;
+
+      // Constructor definition
+      Box(double l = 2.0, double b = 2.0, double h = 2.0) {
+         cout <<"Constructor called." << endl;
+         length = l;
+         breadth = b;
+         height = h;
+
+         // Increase every time object is created
+         objectCount++;
+      }
+      double Volume() {
+         return length * breadth * height;
+      }
+
+   private:
+      double length;     // Length of a box
+      double breadth;    // Breadth of a box
+      double height;     // Height of a box
+};
+
+// Initialize static member of class Box
+int Box::objectCount = 0;
+
+int main(void) {
+   Box Box1(3.3, 1.2, 1.5);    // Declare box1
+   Box Box2(8.5, 6.0, 2.0);    // Declare box2
+
+   // Print total number of objects.
+   cout << "Total objects: " << Box::objectCount << endl;
+
+   return 0;
+}
+/*
+Constructor called.
+Constructor called.
+Total objects: 2
+*/
+```
+### Static Function Members
+* By declaring a function member as static, you make it independent of any particular object of the class :punch:
+* A static member function can be called **even if no objects of the class exist** and the static functions are accessed using only the class name and the scope resolution operator `::`
+* A static member function can **only access static data member**, **other static member functions** and any other functions from outside the class.
+* **Static member functions have a class scope and they do not have access to the `this` pointer of the class.** :hibiscus::herb:
+```c++
+#include <iostream>
+
+using namespace std;
+
+class Box {
+   public:
+      static int objectCount;
+
+      // Constructor definition
+      Box(double l = 2.0, double b = 2.0, double h = 2.0) {
+         cout <<"Constructor called." << endl;
+         length = l;
+         breadth = b;
+         height = h;
+
+         // Increase every time object is created
+         objectCount++;
+      }
+      double Volume() {
+         return length * breadth * height;
+      }
+      static int getCount() {
+         return objectCount;
+      }
+
+   private:
+      double length;     // Length of a box
+      double breadth;    // Breadth of a box
+      double height;     // Height of a box
+};
+
+// Initialize static member of class Box
+int Box::objectCount = 0;
+
+int main(void) {
+   // Print total number of objects before creating object.
+   cout << "Inital Stage Count: " << Box::getCount() << endl;
+
+   Box Box1(3.3, 1.2, 1.5);    // Declare box1
+   Box Box2(8.5, 6.0, 2.0);    // Declare box2
+
+   // Print total number of objects after creating object.
+   cout << "Final Stage Count: " << Box::getCount() << endl;
+
+   return 0;
+ }
+   /*
+    Inital Stage Count: 0
+    Constructor called.
+    Constructor called.
+    Final Stage Count: 2
+*/
+```
+### Class objects as static
+* Just like variables, objects also when declared as static have a scope till the lifetime of program.
+* **why is the output different for the two programs below:**
+
+```c++
+// CPP program to illustrate
+// when not using static keyword
+#include<iostream>
+using namespace std;
+
+class GfG
+{
+    int i;
+    public:
+        GfG()
+        {
+            i = 0;
+            cout << "Inside Constructor\n";
+        }
+        ~GfG()
+        {
+            cout << "Inside Destructor\n";
+        }
+};
+
+int main()
+{
+    int x = 0;
+    if (x==0)
+    {
+        GfG obj;
+    }
+    cout << "End of main\n";
+}
+
+/*
+Inside Constructor
+Inside Destructor
+End of main
+*/
+```
+
+```c++
+// CPP program to illustrate
+// class objects as static
+#include<iostream>
+using namespace std;
+
+class GfG
+{
+    int i = 0;
+
+    public:
+    GfG()
+    {
+        i = 0;
+        cout << "Inside Constructor\n";
+    }
+
+    ~GfG()
+    {
+        cout << "Inside Destructor\n";
+    }
+};
+
+int main()
+{
+    int x = 0;
+    if (x==0)
+    {
+        static GfG obj;
+    }
+    cout << "End of main\n";
+}
+/*
+Inside Constructor
+End of main
+Inside Destructor
+*/
+```
