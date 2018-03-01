@@ -310,9 +310,68 @@ write general functions manipulating vectors of pointers to shapes:
   ```
 * Note the way that `Smiley` keeps its eyes in a standard-library `vector` and deletes them in its destructor.
 `Shape`’s destructor is `virtual` and `Smiley`’s destructor overrides it.
+* **Why do we need to have a virtual Destructor for an Abstract Class? What happens if we don't have virtual destructor here?**
 * **A virtual destructor is essential for an abstract class because an object of a derived class is usually manipulated through
-the interface provided by its abstract base class.** :four_leaf_clover: :revolving_hearts::herb::fire::rose:In particular, it may be deleted through a pointer to a base class. **Then, the virtual function call mechanism ensures that the proper destructor is called.** :maple_leaf: **That destructor then implicitly invokes the destructors of its bases and members.**
+the interface provided by its abstract base class.** :four_leaf_clover: :revolving_hearts::herb::fire::rose:**In particular, it may be deleted through a pointer to a base class.**. **Then, the virtual function call mechanism ensures that the proper destructor is called.** :maple_leaf: **That destructor then implicitly invokes the destructors of its bases and members.**
+* **Virtual destructor is even more important for an interface. Any user of your class will probably hold a pointer to the interface, not a pointer to the concrete implementation. When they come to delete it, if the destructor is non-virtual, they will call the interface's destructor (or the compiler-provided default, if you didn't specify one), not the derived class's destructor. Instant memory leak.** :punch: :fire:
+* Object can be created by two ways as below
+  * `ClassName obj;`  --> here the obj is the real obj of type ClassName and its not a pointers
+  * `ClassName *ptr = new ClassName();` --> when new keyword is used, it will give you the pointer to the obj
+  * `BaseClass *bptr = new DerivedClass();` --> here bptr is a pointer of type BaseClass pointing to the object of type DerivedClass; It can't be otherway round
+  * when you declare the pointer of an obj only like `Derived *ptr;`--> this will not invoke either constructor or destructor
+  * when you assign pointer to a class using `new`, like `Derived *ptr = new Derived();` then constructor call will get invoked
+  * In `Derived *ptr = new Derived();`, when ptr gets out of scope destructor will not be invoked
+    * If you have reserved some memory in the constructor here, and since constructor is called during `Derived *ptr = new Derived();`, we are not able to free the memory since destructor is not called when `ptr` goes out of scope. **Isn't this the problem???**. Soln is use `delete ptr;` in the same scope before ptr goes out of scope. When you do `delete ptr`, then the destructor will get invoked.
+  * when you declare an object like `Derived obj;`. The default constructor will be called and also, after the `obj` is out of scope, destructor will be called.
+  ```c++
+  // If the Destructor in the base class is not virtual
+  // the derived class's destructor will not be called when you
+  // have base call type obj pointer pointing to base-calls type obj
+  #include <iostream>
+  #include <string>
+  using namespace std;
 
+  class Interface
+  {
+    public:
+      virtual void doSomething()=0;
+     virtual  ~Interface(){};
+  };
+
+  class Derived : public Interface
+  {
+     public:
+          Derived(){
+              cout<<"Dervired class constrcutor called\n"<<endl;
+          }
+         ~Derived()
+         {
+            cout<<"destructor called from the derived class\n"<<endl;
+         }
+         void doSomething(){
+             cout<<"I am not doing anything\n"<<endl;
+         }
+  };
+
+  void myFunc(void)
+  {
+     Interface *ptr = new Derived();
+     delete ptr;
+  }
+
+  int main()
+  {
+    myFunc();
+    cout <<"end of main"<<endl;
+  }
+  /*
+
+Dervired class constrcutor called                                                                                                                                                                                                                                                                                                                              
+destructor called from the derived class                                                                                                                                           
+                                                                                                                                                                              
+end of main
+  */
+  ```
 ### Explicit Overriding
 * A function in a derived class overrides a virtual function in a base class if that function has exactly
 the same name and type.
