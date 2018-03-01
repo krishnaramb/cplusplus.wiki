@@ -543,3 +543,116 @@ End of main
 Inside Destructor
 */
 ```
+### Const function
+* A const member function, identified by a `const` **keyword at the end of the member function's header** :rose:, **cannot modifies any data member of this object**:hibiscus:. For example,
+```c++
+class Circle {
+private:
+   double radius;                 // Member variable called "radius"
+   ......
+public:
+   void setRadius(double radius) { // Function's argument also called "radius"
+      this->radius = radius;
+         // "this.radius" refers to this instance's member variable
+         // "radius" resolved to the function's argument.
+   }
+   double getRadius() const {  // const member function
+   radius = 0;  
+      // error: assignment of data-member 'Circle::radius' in read-only object
+   return radius;
+  }
+};
+```
+* There are two things to remember about the const function
+  * It will view the Obj as read only. So you can't change any members of that object through that functions. It will protect from unintentionally changing any of the member variables ( see the above error)
+  * When a function is declared as `const`, it can be called on any type of object (i.e both const object and non-const obj)
+  * Non-const functions can only be called by non-const objects (you can't call non-const function by a const obj)
+```c++
+//Demonstration of const member function--part1
+#include<iostream>
+using namespace std;
+
+class Point
+{
+    public:
+        Point(double x, double y)
+        {
+            cout << "constructor called\n"<<endl;
+            this->x = x;
+            this->y = y;
+        }
+        double sum ()const
+        {
+           // x = 3;  //16:15: error: assignment of member 'Point::x' in read-only object
+            return x+y;
+        }
+
+        ~Point()
+        {
+            cout<<"destructor called \n"<<endl;
+        }
+
+    private:
+        double x;
+        double y;
+};
+
+int main()
+{
+Point P1(2,4);
+const Point P2(2.3, 3.0);
+cout << P1.sum()<< "\n"<<endl;
+cout<<P2.sum();
+cout <<"\nend of main\n";  
+}
+/*
+constructor called
+constructor called
+6
+5.3
+end of main
+destructor called
+destructor called
+*/
+```
+Lets suppose sum() function is non-const, then you can change re-assign 3 to x and if you use const Obj to call this function, it will throw an error
+```c++
+//Demonstration of const member function-part2
+#include<iostream>
+using namespace std;
+
+class Point
+{
+    public:
+        Point(double x, double y)
+        {
+            cout << "constructor called\n"<<endl;
+            this->x = x;
+            this->y = y;
+        }
+        double sum ()
+        {
+            x = 3; //see you can change the member variable in this function if the func is not const
+            return x+y;
+        }
+
+        ~Point()
+        {
+            cout<<"destructor called \n"<<endl;
+        }
+
+    private:
+        double x;
+        double y;
+};
+
+int main()
+{
+Point P1(2,4);
+//const Point P2(2.3, 3.0); //you can't call a non-const function from a const object
+Point P2(2.3, 3.0);
+cout << P1.sum()<< "\n"<<endl;
+cout<<P2.sum();
+cout <<"\nend of main\n";  
+}
+```
