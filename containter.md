@@ -615,7 +615,7 @@ destructor called
 destructor called
 */
 ```
-Lets suppose sum() function is non-const, then you can change re-assign 3 to x and if you use const Obj to call this function, it will throw an error
+**Lets suppose `sum() `function is non-const, then you can re-assign 3 to x(by mistake) and if you use const Obj to call this function, it will throw an error**
 ```c++
 //Demonstration of const member function-part2
 #include<iostream>
