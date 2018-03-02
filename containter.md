@@ -714,3 +714,105 @@ cout<<P2.sum();
 cout <<"\nend of main\n";  
 }
 ```
+
+### Copy and Move
+* By default, objects can be copied. This is true for objects of user-defined types as well as for built-in
+types.
+* The default meaning of copy is member-wise copy: copy each member.
+* When we design a class, we must always consider **if and how an object might be copied**. For
+simple concrete types, member-wise copy is often exactly the right semantics for copy. For some
+sophisticated concrete types, such as `Vector`, **member-wise copy is not the right semantics for copy,
+and for abstract types it almost never is**.
+
+### Copying Containers
+* When a class is a _resource handle_, that is, it is responsible for an object accessed through a pointer,
+**the default member-wise copy is typically a disaster**.:punch:
+* Memberwise copy would violate the resource
+handle’s inv ariant
+  ```c++
+  void bad_copy(Vector v1)
+  {
+    Vector v2 = v1; // copy v1’s representation into v2
+    v1[0] = 2; // v2[0] is now also 2!
+    v2[1] = 3; // v1[1] is now also 3!
+  }
+  ```
+  Assuming that `v1` has four elements, the result can be represented graphically like this:
+  ![pointer](images/6_copy_constructor.PNG)
+* We need to define better copy semantics here.
+* Copying of an object of a class is defined by two members: a **copy constructor** and a **copy
+assignment** :rose:
+  ```c++
+  class Vector {
+    private:
+      double∗ elem; // elem points to an array of sz doubles
+      int sz;
+    public:
+      Vector(int s); // constructor: establish invariant, acquire resources
+      ˜Vector() { delete[] elem; } // destructor: release resources
+      Vector(const Vector& a); // copy constr uctor
+      Vector& operator=(const Vector& a); // copy assignment
+      double& operator[](int i);
+      const double& operator[](int i) const;
+      int size() const;
+  };
+  ```
+* A suitable definition of a **copy constructor** for `Vector` allocates the space for the required number of
+elements and then **copies** the elements into it, so that after a copy each `Vector` has its own copy of
+the elements:
+```c++
+Vector::Vector(const Vector& a) // copy constructor
+  :elem{new double[sz]}, // allocate space for elements
+  sz{a.sz}
+{
+  for (int i=0; i!=sz; ++i) // copy elements
+    elem[i] = a.elem[i];
+}
+```
+* **some open questions**
+  * what is the difference between copy-constructor and copy-assignment?
+  * Difference Between & and &&
+  * Difference Between new and malloc( )
+  * Difference Between Recursion and Iteration
+  * Difference Between Function Overloading and Overriding in C++
+  * Difference Between Constructor and Destructor
+
+  ```C++
+  #include<iostream>
+  #include<stdio.h>
+
+  using namespace std;
+
+  class Test
+  {
+  public:
+     Test() { x = 0;}
+     Test(const Test &t)
+     {  //t.x = 10;  you cant do it.. t is read-only obj (benefit of const)
+        // x = 10; you can do it. x is the member variable of this obj
+        cout<<"Copy constructor called "<<endl;
+     }
+     Test& operator=(const Test &t)
+     {
+        cout<<"Assignment operator called "<<endl;
+     }
+     private:
+      int x;
+  };
+
+  int main()
+  {
+    Test t1, t2; //calls the default constructor
+    t2 = t1;  //calls the copy-assignment ( note no obj is created here)
+    Test t3 = t1; //calls the copy-constructor.. new Obj t3 is created here
+    Test t4(t2);  //calsl the copy-constructor.. new Obj t4 is created here
+    return 0;
+  }
+  /*
+  Assignment operator called
+  Copy constructor called
+  Copy constructor called
+  */
+  ```
+  * From above example note that, **Copy constructor is called when a new object is created from an existing object**, as a copy of the existing object
+  * **assignment operator is called when an already initialized object is assigned a new value from another existing object.**
