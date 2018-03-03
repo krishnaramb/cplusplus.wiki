@@ -88,7 +88,7 @@ using `new` is destroyed by the call of `delete`. In both cases, `Vector`’s de
 
 ### Base and Member Destructions:
 * Constructors and destructors interact correctly with class hierarchies
-* A constructor builds a class object **‘‘from the bottom up’**’:
+* A constructor builds a class object **‘‘from the bottom up’**’:  
   [1] first, the constructor invokes its base class constructors,  
   [2] then, it invokes the member constructors, and  
   [3] finally, it executes its own body.  
