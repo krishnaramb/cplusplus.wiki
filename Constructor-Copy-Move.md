@@ -92,6 +92,11 @@ using `new` is destroyed by the call of `delete`. In both cases, `Vector`’s de
   [1] first, the constructor invokes its base class constructors,  
   [2] then, it invokes the member constructors, and  
   [3] finally, it executes its own body.  
+A destructor **‘‘tears down’’** an object in the reverse order(**from top bottom**)  
+  [1] first, the destructor executes its own body,  
+  [2] then, it invokes its member destructors, and  
+  [3] finally, it inv okes its base class destructors.  
+  
 ### Constructors and Destructors
 * We can specify how an object of a class is to be initialized by defining a constructor
 * To complement constructors, we can define a destructor to ensure **‘‘cleanup’’** at the point of
