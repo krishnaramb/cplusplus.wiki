@@ -54,7 +54,44 @@ class X {
 * In all cases, the copy or move constructor will be applied
 * In addition to the initialization of named objects and objects on the free store, constructors are
 used to initialize temporary objects and to implement explicit type conversion
+### Constructors and invariants
+* A member with the same name as its class is called a **constructor**
+* A constructor declaration specifies an argument list **but has no return type**
+* A constructor's job is to initilize an obj of its class where initialization must establish a class invariant-that is something that must hold whenever a member function is called
+* The the constructor cannot establish the invariant, no obj is created and the constructor must ensure that no resource are leaked
+* A resource is anything we need to acquire and eventually (explicitly or implicitly) give back(release) once we are finished with it
+* Example of resources are memory, locks, file handlers, and thread handles
 
+### Destructors and resources
+* some classes need a function that is guaranteed to be invoked when an obj is destroyed in a manner similar to the way a constructor is guaranteed to be invoked when an obj is created and such a function is called a destructor.
+* The destructor is the complement (~) of constructor
+* A destructor doesn't take an argument, and a class can have only one destructor.
+* **Destructors are called implicitly when an automatic variable goes out of scope, an object on the free store is deleted** :maple_leaf: :rose: :four_leaf_clover:. see the following example
+* Destructor typically clean up and releases the resources.
+```C++
+Vector∗ f(int s)
+{
+    Vector v1(s);
+    // ...
+    return new Vector(s+s);
+}
+void g(int ss)
+{
+    Vector∗ p = f(ss);
+    // ...
+    delete p;
+}
+```
+* Here, the `Vector v1` is destroyed upon exit from `f()`. Also, the `Vector` created on the free store by `f()`
+using `new` is destroyed by the call of `delete`. In both cases, `Vector`’s destructor is invoked to free
+(deallocate) the memory allocated by the constructor.
+
+### Base and Member Destructions:
+* Constructors and destructors interact correctly with class hierarchies
+* A constructor builds a class object **‘‘from the bottom up’**’:
+  [1] first, the constructor invokes its base class constructors,  
+  [2] then, it invokes the member constructors, and  
+  [3] finally, it executes its own body.  
 ### Constructors and Destructors
 * We can specify how an object of a class is to be initialized by defining a constructor
 * To complement constructors, we can define a destructor to ensure **‘‘cleanup’’** at the point of
