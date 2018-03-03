@@ -61,4 +61,220 @@ used to initialize temporary objects and to implement explicit type conversion
 destruction of an object (e.g., when it goes out of scope).
 * **Some of the most effective techniques for
 resource management in C++ rely on constructor/destructor pairs**
-* 
+
+
+
+```c++
+#include <iostream>
+#include <string>
+using namespace std;
+
+/* purpose is evaluate destructor call  how automatic variavble vs free storage
+1. if we have not used the destructor here, the compiler's default destructor
+   would have run implicity when the obj is out of scope and it will destroy the
+   object (it destroys variables sz and elem),but elem has pointer to a location in free
+   store(heap) which will not be freed, so such type of program has memory leak
+2. So, the work of destructor is to reclaim the memory from free store that has
+   been allocated by construct when obj is created
+3. Note, destructor will be called implicity when the obj is out of scope, or when
+   obj in free store is deleted by keyword delete.
+
+
+*/
+
+class Vector{
+    private:
+        int sz;
+        double *elem;
+    public:
+        Vector(){
+             cout<<"Default construct called"<<endl;
+             sz = 0;
+             elem = nullptr;
+        }
+        Vector (int s)
+        {
+            cout <<"Integer argument constructor called"<<endl;
+            sz =s;
+            elem = new double[s];
+            for (auto i = 0; i != sz; ++i)  //initialize all the values to zeros
+                elem[i] = 0;  
+        }
+
+
+        Vector( const Vector &a) //copy-constructor  Vector V1(v2)
+        {   
+            cout<<"copy const called"<<endl;
+            sz = a.sz;
+            elem = new double[sz];
+            for (auto i = 0; i != a.sz; ++i)
+                elem[i] = a.elem[i];
+
+        }
+
+       Vector & operator=(const Vector &a)  //copy assignment  v2 = v1
+        {
+            cout<<"copy-assignment called"<<endl;
+            sz = a.sz;
+            delete[] elem;
+            elem = new double[sz];
+            for (auto i = 0; i != sz; ++i)
+                elem[i] = a.elem[i];
+            return *this;
+
+        }
+
+       double &  operator[](int index)    // v1[20]
+         {
+             return elem[index];
+         }
+
+        ~Vector()
+        {
+            cout<<"destructor called"<<endl;
+            delete[] elem;
+        }
+        int size()
+        {
+            return sz;
+        }
+};
+
+Vector*func1(int sz)
+{
+    cout<<"entering inside func1"<<endl;
+    Vector v1(sz);
+    for(auto i = 0; i < sz; ++i)
+        v1[i] = i+1;
+    return &v1;  //very bad, we are returning the address of the local automatic variable
+    /*soln
+    1. return the obj by value(involves copy-constructor)
+    2. Use of static variables
+    3. Use new to create the obj is free store
+    */
+}
+
+Vector *func2(int sz)
+{
+    cout <<"entering inside func2"<<endl;
+    static Vector v2(sz);
+     for(auto i = 0; i < sz; ++i)
+        v2[i] = i+1;
+    return &v2;
+}
+
+Vector func3(int sz)
+{
+    cout<<"entering inside func3"<<endl;
+    Vector v1(sz);
+    for(auto i = 0; i < sz; ++i)
+        v1[i] = i+1;
+    return v1;
+}
+
+Vector* func4(int sz)
+{
+    cout<<"entering inside func4"<<endl;
+    Vector* v = new Vector(sz);
+    return v;
+}
+
+
+
+int main()
+{
+    cout<<"------------------------------------"<<endl;
+    Vector v1, v2(3);
+    cout<<"size of v1=" <<v1.size()<<", size of v2="<<v2.size()<<endl;
+    cout<<"------------------------------------"<<endl;
+    Vector * ptr1 = func1(5); //ptr is not the valid address now, it will cause segmentation fault if we use it
+//    cout<<"size of ptr1-vector ="<< ptr1->size()<<"\n"<<endl;  //segmentation fault
+    cout<<"------------------------------------"<<endl;
+    Vector *ptr2 = func2(6);
+    cout<<"size of ptr2-vector ="<< ptr2->size()<<endl;  
+    for(auto i = 0; i < ptr2->size(); ++i)
+        cout<<(*ptr2)[i];
+    cout<<endl;
+    cout<<"------------------------------------"<<endl;
+
+    Vector v3 = func3(7);
+    cout<<"size of v3="<<v3.size()<<endl;
+    cout <<"v3=";
+    for(auto i = 0; i < v3.size(); ++i)
+        cout<<v3[i];
+    cout<<endl;
+    cout<<"------------------------------------"<<endl;
+
+    Vector v4 = v3;  //this is very risky--refer *
+
+    v3[1] = v3[2] = 0;
+    cout<<"v3=";
+    for(auto i = 0; i < v3.size(); ++i)
+        cout<<v3[i];
+    cout<<endl;
+
+    cout<<"v4=";
+    for(auto i = 0; i < v4.size(); ++i)
+        cout<<v4[i];
+    cout<<endl;
+    cout<<"------------------------------------"<<endl;
+
+    Vector* ptr_v5 = func4(8);
+     cout<<"v5=";
+    for(auto i = 0; i < ptr_v5->size(); ++i)
+        cout<<(*ptr_v5)[i];
+    cout<<endl;
+    delete ptr_v5;  //we need to call here delete explicity
+    cout<<"------------------------------------"<<endl;
+    cout<<"end of main"<<endl;
+/*
+*. If you don't have copy-constructor, then compilers default constructor would have run here
+   So, member wise copy of the member varaibles would have taken place.
+   Since its not the concrete class, only v4.sz and v3.sz will have separate location in memory
+   and v4.elem and v3.elem will point to the same memory location in free store(due to addr copy)
+   So the issues are,  (i) change in v3's elem will reflect in v4's elem and vice-versa
+   (ii) other more drastic issue is, program will crash if destructor was used(why??). notice that v3 and v4 are
+   both local variables, and when they will go out of scope, destructor will be invoked. When
+   one of the destructor will get invoked, it will clean up the free store pointed by its elem member.
+   Now, when the destructor of the other one runs, it tries to free already freed area of free store crashing the program.
+
+
+output:
+------------------------------------
+Default construct called
+Integer argument constructor called
+size of v1=0, size of v2=3
+------------------------------------
+entering inside func1
+Integer argument constructor called
+destructor called
+------------------------------------
+entering inside func2
+Integer argument constructor called
+size of ptr2-vector =6
+123456
+------------------------------------
+entering inside func3
+Integer argument constructor called
+size of v3=7
+v3=1234567
+------------------------------------
+copy const called
+v3=1004567
+v4=1234567
+------------------------------------
+entering inside func4
+Integer argument constructor called
+v5=00000000
+destructor called
+------------------------------------
+end of main
+destructor called
+destructor called
+destructor called
+destructor called
+destructor called
+
+*/
+}
+```
