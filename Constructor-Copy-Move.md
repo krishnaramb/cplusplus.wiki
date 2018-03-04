@@ -365,3 +365,34 @@ destructor called
 */
 }
 ```
+
+### Virtual Destructors
+* A destructor can be declared to be `virtual`, and usually should be for a class with a virtual function.
+```C++
+class Shape {
+  public:
+    // ...
+    virtual void draw() = 0;
+    virtual ˜Shape();
+};
+class Circle {
+  public:
+    // ...
+    void draw();
+    ˜Circle(); // overr ides ˜Shape()
+    // ...
+};
+```
+* The reason we need a **virtual destructor** is that **an object usually manipulated through the interface
+provided by a base class is often also deleted through that interface** like
+```C++
+void user(Shape∗ p)
+{
+  p−>draw(); // invoke the appropriate draw()
+  // ...
+  delete p; // invoke the appropriate destructor
+}
+```
+* **Had Shape’s destructor not been virtual that delete would have failed to invoke the appropriate
+derived class destructor** (e.g., ˜Circle()). That failure would cause the resources owned by the
+deleted object (if any) to be leaked.
