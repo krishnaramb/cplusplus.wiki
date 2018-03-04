@@ -436,17 +436,17 @@ When you declare a variable, the computer associates the variable name with a pa
 2. `*( &x )` **takes the address of x and dereferences it** – it retrieves the value at that location in memory. `*( &x )` thus evaluates to the same thing as `x`.
 
 #### Motivating Pointers
-Memory addresses, or ** pointers**, allow us to manipulate data much more flexibly; manipulating the memory addresses of data can be more efficient than manipulating the data itself. Just a taste of what we’ll be able to do with pointers:
+Memory addresses, or **pointers**, allow us to manipulate data much more flexibly; manipulating the memory addresses of data can be more efficient than manipulating the data itself. Just a taste of what we’ll be able to do with pointers:
 
 * More flexible pass-by-reference
 * Manipulate complex data structures efficiently, even if their data is scattered in different memory locations
-* Use polymorphism – calling functions on data without knowing exactly what kind of dataitis(more onthisinLectures7-8)
+* Use polymorphism – calling functions on data without knowing exactly what kind of data it is
 
 #### The Nature of Pointers
-Pointers are just variables storing integers – but those integers happen to be memory addresses, usually addresses of other variables. A pointer that stores the address of some variable x is said to point to x. We can access the value of x by dereferencing the pointer.
+**Pointers are just variables storing integers** – but those integers happen to be memory addresses, usually addresses of other variables. A pointer that stores the address of some variable x is said to point to x. We can access the value of x by dereferencing the pointer.
 
 
-As with arrays, it is often helpful to visualize pointers by using a row of adjacent cells to represent memory locations, as below. Each cell represents 1 block of memory. The dot-arrow notation indicates that ptr “points to” x – that is, the value stored in ptr is12314, x’s memory address.
+As with arrays, it is often helpful to visualize pointers by using a row of adjacent cells to represent memory locations, as below. Each cell represents 1 block of memory. The dot-arrow notation indicates that `ptr` **“points to”** `x` – that is, the value stored in `ptr` is `12314`, `x`’s memory address.
 ![pointers](images/2_pointer.PNG)
 
 #### Declaring Pointers
@@ -457,7 +457,7 @@ int *ptr = &x;
 `int *ptr `declares the pointer to an integer value, which we are initializing to the address
 of x.
 We can have pointers to values of any type. The general scheme for declaring pointers is:
-```
+```c++
 data_type *pointer_name; // Add "= initial_value " if applicable
 ```
 `pointer_name `is then a variable of type `data_type *` – a **“pointer to a `data_type` value.”**
