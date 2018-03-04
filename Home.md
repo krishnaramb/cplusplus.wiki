@@ -4,4 +4,7 @@ My goal is to learn and understand the C++ program. This is a continuous process
 
 
 https://godbolt.org/
-Reference Book: The C++ programming Language by Bjarne Stroustrup
+Reference Book: The C++ programming Language by Bjarne Stroustrup  
+
+refer to strouptrup lecture Here
+[https://www.youtube.com/watch?v=86xWVb4XIyE](https://www.youtube.com/watch?v=86xWVb4XIyE)
