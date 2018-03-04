@@ -96,7 +96,7 @@ using `new` is destroyed by the call of `delete`. In both cases, `Vector`’s de
 * A destructor **‘‘tears down’’** an object in the reverse order(**from top bottom**):punch:  
   [1] first, the destructor executes its own body,  
   [2] then, it invokes its member destructors, and  
-  [3] finally, it inv okes its base class destructors.
+  [3] finally, it invokes its base class destructors.
 * For example
 ```C++
 // Example program
