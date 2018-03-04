@@ -224,7 +224,7 @@ class Vector{
             return sz;
         }
 };
-
+/* returning ref of local variable (is in stack)--very bad */
 Vector*func1(int sz)
 {
     cout<<"entering inside func1"<<endl;
@@ -239,6 +239,7 @@ Vector*func1(int sz)
     */
 }
 
+/* using static variable(is in data or BSS segment)*/
 Vector *func2(int sz)
 {
     cout <<"entering inside func2"<<endl;
@@ -248,6 +249,7 @@ Vector *func2(int sz)
     return &v2;
 }
 
+/*Direct return of the object--find out if copy-constructor is needed here? */
 Vector func3(int sz)
 {
     cout<<"entering inside func3"<<endl;
@@ -257,6 +259,7 @@ Vector func3(int sz)
     return v1;
 }
 
+/* using new (is in free store i.e heap) */
 Vector* func4(int sz)
 {
     cout<<"entering inside func4"<<endl;
@@ -318,10 +321,9 @@ here. So, member wise copy of the member varaibles would have taken place.
 Since its not the concrete class, only v4.sz and v3.sz will have separate location in
 memory and v4.elem and v3.elem will point to the same memory location in free store(due
 to addr copy) So the issues are,  
-(i) change in v3's elem will reflect in v4's elem
-and vice-versa
+(i) change in v3's elem will reflect in v4's elem and vice-versa
 (ii) other more drastic issue is, program will crash if destructor was used(why??).
-notice that v3 and v4 are both local variables, and when they will
+=> notice that v3 and v4 are both local variables, and when they will
 go out of scope, destructor will be invoked. When one of the destructor will get invoked,
 it will clean up the free store pointed by its elem member.Now, when the destructor
 of the other one runs, it tries to free already freed area of free store crashing the
