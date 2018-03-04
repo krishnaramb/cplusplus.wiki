@@ -93,7 +93,7 @@ using `new` is destroyed by the call of `delete`. In both cases, `Vector`’s de
   [1] first, the constructor invokes its base class constructors,  
   [2] then, it invokes the member constructors, and  
   [3] finally, it executes its own body.  
-A destructor **‘‘tears down’’** an object in the reverse order(**from top bottom**):punch:
+* A destructor **‘‘tears down’’** an object in the reverse order(**from top bottom**):punch:
   [1] first, the destructor executes its own body,  
   [2] then, it invokes its member destructors, and  
   [3] finally, it inv okes its base class destructors.
@@ -111,27 +111,32 @@ class Person{
         ~Person(){
             cout<<"destructor of Person is called"<<endl;
         }
-    }
+    };
 
 class Student: public Person{
     public:
         Student()
         {
-            cout<<"default constructor for Student is called"
+            cout<<"default constructor for Student is called"<<endl;
         }
-}
-
-
-
-
+        ~Student()
+        {
+            cout<<"destructor of Student is called"<<endl;
+        }
+};
 int main()
 {
-  std::string name;
-  std::cout << "What is your name? ";
-  getline (std::cin, name);
-  std::cout << "Hello, " << name << "!\n";
-}
+    Student s1;
+    cout<<"End of main"<<endl;
 
+}
+/*
+default constructor for Person is called
+default constructor for Student is called
+End of main
+destructor of Student is called
+destructor of Person is called
+*/
 ```
 
 ### Constructors and Destructors
