@@ -317,10 +317,10 @@ int main()
     cout<<"end of main"<<endl;
 /*
 *. If you don't have copy-constructor, then compilers default constructor would have run
-here. So, member wise copy of the member varaibles would have taken place.
-Since its not the concrete class, only v4.sz and v3.sz will have separate location in
-memory and v4.elem and v3.elem will point to the same memory location in free store(due
-to addr copy) So the issues are,  
+here. So, member wise copy of the member variables would have taken place.
+Since its not the concrete class, only v4's sz and v3's sz will have separate location in
+memory but v4's elem and v3's elem will point to the same memory location in free store(due
+to addr copy). Hence we will have  the following issues:  
 (i) change in v3's elem will reflect in v4's elem and vice-versa
 (ii) other more drastic issue is, program will crash if destructor was used(why??).
 => notice that v3 and v4 are both local variables, and when they will
