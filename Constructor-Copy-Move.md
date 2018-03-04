@@ -66,7 +66,8 @@ used to initialize temporary objects and to implement explicit type conversion
 * some classes need a function that is guaranteed to be invoked when an obj is destroyed in a manner similar to the way a constructor is guaranteed to be invoked when an obj is created and such a function is called a destructor.
 * The destructor is the complement (~) of constructor
 * A destructor doesn't take an argument, and a class can have only one destructor.
-* **Destructors are called implicitly when an automatic variable goes out of scope, an object on the free store is deleted** :maple_leaf: :rose: :four_leaf_clover:. see the following example
+* **Destructors are called implicitly when an automatic variable goes out of scope or when an object on the free store is deleted** :maple_leaf: :rose: :four_leaf_clover:. see the following example
+* If a obj is constructed using `new`, it must be deleted using `delete`
 * Destructor typically clean up and releases the resources.
 ```C++
 Vector∗ f(int s)
@@ -96,8 +97,8 @@ A destructor **‘‘tears down’’** an object in the reverse order(**from to
   [1] first, the destructor executes its own body,  
   [2] then, it invokes its member destructors, and  
   [3] finally, it inv okes its base class destructors.
-* for example
-```
+* For example
+```C++
 // Example program
 #include <iostream>
 #include <string>
