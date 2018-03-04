@@ -88,15 +88,51 @@ using `new` is destroyed by the call of `delete`. In both cases, `Vector`’s de
 
 ### Base and Member Destructions:
 * Constructors and destructors interact correctly with class hierarchies
-* A constructor builds a class object **‘‘from the bottom up’**’:  
+* A constructor builds a class object **‘‘from the bottom up’**’::punch:  
   [1] first, the constructor invokes its base class constructors,  
   [2] then, it invokes the member constructors, and  
   [3] finally, it executes its own body.  
-A destructor **‘‘tears down’’** an object in the reverse order(**from top bottom**)  
+A destructor **‘‘tears down’’** an object in the reverse order(**from top bottom**):punch:
   [1] first, the destructor executes its own body,  
   [2] then, it invokes its member destructors, and  
-  [3] finally, it inv okes its base class destructors.  
-  
+  [3] finally, it inv okes its base class destructors.
+* for example
+```
+// Example program
+#include <iostream>
+#include <string>
+using namespace std;
+class Person{
+    public:
+        Person(){
+            cout<<"default constructor for Person is called"<<endl;
+        }
+        ~Person(){
+            cout<<"destructor of Person is called"<<endl;
+        }
+    }
+
+class Student: public Person{
+    public:
+        Student()
+        {
+            cout<<"default constructor for Student is called"
+        }
+}
+
+
+
+
+int main()
+{
+  std::string name;
+  std::cout << "What is your name? ";
+  getline (std::cin, name);
+  std::cout << "Hello, " << name << "!\n";
+}
+
+```
+
 ### Constructors and Destructors
 * We can specify how an object of a class is to be initialized by defining a constructor
 * To complement constructors, we can define a destructor to ensure **‘‘cleanup’’** at the point of
