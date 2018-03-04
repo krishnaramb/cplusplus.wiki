@@ -488,7 +488,7 @@ void squareByPtr ( int* numPtr)
 ```
 
 #### const Pointers (important):boom:
-There are two places the **`const`** keyword can be placed within a pointer variable declaration. This is because there are two different variables whose values you might want to forbid changing: the pointer itself and the value it points to.
+There are two places the **`const`** keyword can be placed within a pointer variable declaration. This is because there are two different variables whose values you might want to forbid changing: _**the pointer itself and the value it points to.**_
 
 ```C++
 const int *ptr;  //Note you can left it uninitialized becoz ptr is variable.
