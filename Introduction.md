@@ -496,8 +496,8 @@ const int *ptr;  //Note you can left it uninitialized becoz ptr is variable.
                 // read-only location, it is with respect to pointer ptr. Content of
                 //this location can be changed via other pointers
 ```
-*  _**Right-left Rule**_ "it declares a changeable pointer to a constant integer".
-* Note that the interger value can't be changed  through this pointers but the pointer may be changed to point to  a different  interger.
+*  Remember _**Right-left Rule-**_  :"it declares a changeable pointer to a constant integer".
+* Note that the integer value can't be changed  through this pointers but the pointer may be changed to point to  a different  integer.
 *  **(const int )--> read-only location**
 
 
@@ -677,18 +677,18 @@ delete [] p;
 ```
 
 ### References
-When we write void f(int &x) {...} and call f(y), the reference variable x becomes another name – **an alias** – for the value of y in memory. We can declare a reference variable locally, as well:
+When we write `void f(int &x) {...}` and call` f(y)`, the reference variable `x` becomes another name – **an alias** – for the value of `y` in memory. We can declare a reference variable locally, as well:
 
 ```C++
 int y;
 int &x = y; // Makes x a reference to, or alias of, y
 ```
-After these declarations,changing x will change y and vice versa,because they are two names for the same thing.
-References are just pointers that are dereferenced every time they are used. Just like pointers, you can pass them around, return them, set other references to them, etc. The only differences between using pointers and using references are:
-* References are sort of pre-dereferenced – you do not dereference them explicitly.
-* You **cannot change the location to which a reference points**, whereas you can change the location to which a pointer points. Because of this, **references must always be initialized when they are declared.**
-* When writing the value that you want to make a reference to, you do not put an & before it to take its address, whereas you do need to do this for pointers.
-* Ref should always be stuck to some target.
+After these declarations,changing `x` will change `y` and vice versa,because they are two names for the same thing.
+References are just pointers that are dereferenced every time they are used. Just like pointers, you can pass them around, return them, set other references to them, etc. **The only differences between using pointers and using references are:** :punch: :maple_leaf:
+* References are sort of **pre-dereferenced** – you do not dereference them explicitly.
+* You **cannot change the location to which a reference points**, whereas you can change the location to which a pointer points. Because of this, **references must always be initialized when they are declared.**:sparkling_heart:
+* When writing the value that you want to make a reference to, you do not put an `&` before it to take its address, whereas you do need to do this for pointers.
+* **Reference should always be stuck to some target**.
 ```C
 const int ci = 3;  //initialization required
 int &c = ci;
@@ -696,9 +696,9 @@ int &ci; //ERROR:
 ```
 
 ```C
-cosnt int &rc = ci;
+const int &rc = ci;
 ```
-Here reference rc is inherently constant.  and note that the `const` in `const int &rc = ci;` is for the int.
+Here reference `rc` is inherently constant.  and note that the `const` in `const int &rc = ci;` is for the int.
 
 ```C
 int a [] = {2,3,4};
