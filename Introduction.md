@@ -501,7 +501,9 @@ const int *ptr;  //Note you can left it uninitialized becoz ptr is variable.
 
 ```C++
 int * const ptr; // Note you can't left this uninitialized
-//because ptr is read-only varaible so you should assign it at the very first time. Here the location is not read-only. YOu can change the value in that location.
+//because ptr is read-only varaible so you should assign it at
+//the very first time. Here the location is not read-only.
+//YOu can change the value in that location.
 ```
 * declares a constant pointer to changeable integer data. The integer value can be changed through this pointer, but the pointer may not be changed to point to a different constant integer.
 * ptr is read-only varible
