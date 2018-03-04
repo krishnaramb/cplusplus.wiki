@@ -814,5 +814,5 @@ Vector::Vector(const Vector& a) // copy constructor
   Copy constructor called
   */
   ```
-  * From above example note that, **Copy constructor is called when a new object is created from an existing object**, as a copy of the existing object
-  * **assignment operator is called when an already initialized object is assigned a new value from another existing object.**
+  * From above example note that, **Copy constructor is called when a new object is created from an existing object**:sparkling_heart:, as a copy of the existing object
+  * **assignment operator is called when an already initialized object is assigned a new value from another existing object.**:revolving_hearts:
