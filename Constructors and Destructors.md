@@ -58,7 +58,7 @@ used to initialize temporary objects and to implement explicit type conversion
 * A member with the same name as its class is called a **constructor**
 * A constructor declaration specifies an argument list **but has no return type**
 * A constructor's job is to initilize an obj of its class where initialization must establish a class invariant-that is something that must hold whenever a member function is called
-* The the constructor cannot establish the invariant, no obj is created and the constructor must ensure that no resource are leaked
+* If the constructor cannot establish the invariant, no obj is created and the constructor must ensure that no resource are leaked
 * A resource is anything we need to acquire and eventually (explicitly or implicitly) give back(release) once we are finished with it
 * Example of resources are memory, locks, file handlers, and thread handles
 
@@ -317,9 +317,11 @@ int main()
 here. So, member wise copy of the member varaibles would have taken place.
 Since its not the concrete class, only v4.sz and v3.sz will have separate location in
 memory and v4.elem and v3.elem will point to the same memory location in free store(due
-to addr copy) So the issues are,  (i) change in v3's elem will reflect in v4's elem
-and vice-versa(ii) other more drastic issue is, program will crash if destructor
-was used(why??). notice that v3 and v4 are both local variables, and when they will
+to addr copy) So the issues are,  
+(i) change in v3's elem will reflect in v4's elem
+and vice-versa
+(ii) other more drastic issue is, program will crash if destructor was used(why??).
+notice that v3 and v4 are both local variables, and when they will
 go out of scope, destructor will be invoked. When one of the destructor will get invoked,
 it will clean up the free store pointed by its elem member.Now, when the destructor
 of the other one runs, it tries to free already freed area of free store crashing the
