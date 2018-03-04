@@ -492,9 +492,11 @@ There are two places the **`const`** keyword can be placed within a pointer vari
 
 ```C++
 const int *ptr;  //Note you can left it uninitialized becoz ptr is variable.
-                //It can be changed. Here only location is read-only. When you say, read-only location, it is with respect to pointer ptr. Content of this location can be changed via other pointers
+                //It can be changed. Here only location is read-only. When you say,
+                // read-only location, it is with respect to pointer ptr. Content of
+                //this location can be changed via other pointers
 ```
-* Const jun sanga najik chha, teslai nai yesle const banauchha, so "it declares a changeable poiner to a constant integer".
+*  _**Right-left Rule**_ "it declares a changeable pointer to a constant integer".
 * Note that the interger value can't be changed  through this pointers but the pointer may be changed to point to  a different  interger.
 *  **(const int )--> read-only location**
 
