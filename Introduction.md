@@ -463,7 +463,7 @@ data_type *pointer_name; // Add "= initial_value " if applicable
 `pointer_name `is then a variable of type `data_type *` – a **“pointer to a `data_type` value.”**
 
 #### Using Pointer Values
-Once a pointer is declared, we can dereference it with the * operator to access its value:
+Once a pointer is declared, we can dereference it with the `*` operator to access its value:
 ```C++
 cout << *ptr; // Prints the value pointed to by ptr,
               // which in the above example would be x’s value
@@ -480,15 +480,15 @@ cout << ptr; // Outputs the memory address of x in base 16
 
 Just like any other data type, we can pass pointers as arguments to functions. The same way we’d say `void func(int x) {...}`, we can say `void func(int *x){...}`. Here is an example of using pointers to square a number in a similar fashion to pass-by-reference:
 
-```
-void squareByPtr ( int
-* numPtr
-)
+```c++
+void squareByPtr ( int* numPtr)
 {
+  //sth
+}
 ```
 
 #### const Pointers (important):boom:
-There are two places the const keyword can be placed within a pointer variable declaration. This is because there are two different variables whose values you might want to forbid changing: the pointer itself and the value it points to.
+There are two places the **`const`** keyword can be placed within a pointer variable declaration. This is because there are two different variables whose values you might want to forbid changing: the pointer itself and the value it points to.
 
 ```C++
 const int *ptr;  //Note you can left it uninitialized becoz ptr is variable.
