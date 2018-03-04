@@ -394,5 +394,5 @@ void user(Shape∗ p)
 }
 ```
 * **Had Shape’s destructor not been virtual that delete would have failed to invoke the appropriate
-derived class destructor** (e.g., ˜Circle()). That failure would cause the resources owned by the
+derived class destructor** (e.g., `˜Circle()`). That failure would cause the resources owned by the
 deleted object (if any) to be leaked.
