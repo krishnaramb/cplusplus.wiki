@@ -130,7 +130,28 @@ int* addr = &var;           // OK: var is an lvalue
                             // of assignment
 ```
 **The ampersand plays another role in C++. It allows to define reference types. These are called "_lvalue references_" :punch:.**
-* Note that **Non-const lvalue references cannot be assigned rvalues** :punch::punch:, since that would require an **invalid rvalue-to-lvalue conversion**
+* Note that **Non-const lvalue references cannot be assigned rvalues** :punch::punch:, since that would require an **invalid rvalue-to-lvalue conversion**. For examples
+```c++
+int main()
+{
+ int x= 20;
+ int & y = x +2; // ERROR
+ int & y = x;  // OK
+ std::cout<<y;
+ std::cout<<x;
+}
+//error: invalid initialization of non-const reference of type 'int&' from an rvalue of type 'int'
+```
+```c++
+int main()
+{
+ int x= 20;
+ const int & y = x +2; // OK
+ std::cout<<y;
+ std::cout<<x;
+}
+//2220
+```
 
 ```C++
 std::string& sref = std::string();  // ERROR: invalid initialization of
