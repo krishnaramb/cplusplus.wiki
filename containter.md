@@ -690,7 +690,8 @@ class Point
         }
         double sum ()
         {
-            x = 3; //see you can change the member variable in this function if the func is not const
+            x = 3; //see you can change the member variable in this function if the
+                   //func is not const
             return x+y;
         }
 
