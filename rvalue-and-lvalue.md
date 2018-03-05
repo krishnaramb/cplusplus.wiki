@@ -129,8 +129,8 @@ int* addr = &var;           // OK: var is an lvalue
 &var = 40;                  // ERROR: lvalue required as left operand
                             // of assignment
 ```
-**The ampersand plays another role in C++. It allows to define reference types. These are called "_lvalue references_" :punch:.
-* Note that Non-const lvalue references cannot be assigned rvalues, since that would require an invalid rvalue-to-lvalue conversion:**
+**The ampersand plays another role in C++. It allows to define reference types. These are called "_lvalue references_" :punch:.**
+* Note that **Non-const lvalue references cannot be assigned rvalues** :punch::punch:, since that would require an **invalid rvalue-to-lvalue conversion**
 
 ```C++
 std::string& sref = std::string();  // ERROR: invalid initialization of
