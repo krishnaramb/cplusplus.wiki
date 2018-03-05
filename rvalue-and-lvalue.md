@@ -156,3 +156,52 @@ Since they're constant, the value can't be modified through the reference and he
 
 
 This note has been extracted from [ref1](http://eli.thegreenplace.net/2011/12/15/understanding-lvalues-and-rvalues-in-c-and-c)
+
+###  r-value referencing
+Rvalue references solve at least two problems  
+1. Implementing move semantics  
+2. Perfect forwarding  
+
+### Move semantics
+Suppose `X` is a class that holds a pointer or handle to some resource, say, `m_pResource`.
+```c++
+X& X::operator=(cosnt X  & rhs)
+{
+  // [...]
+  // Make a clone of what rhs.m_pResource refers to.
+  // Destruct the resource that m_pResource refers to.
+  // Attach the clone to m_pResource.
+  // [...]
+}
+```
+Now suppose `X` is used as follows
+```c++
+X foo();
+X x;
+// perhaps use x in various ways
+x = foo();
+```
+The last line above    
+* clones the resource from the temporary returned by `foo`,
+* destructs the resource held by `x` and replaces it with the clone,
+* destructs the temporary and thereby releases its resource.  
+Rather obviously, it would be ok, and much more efficient, **to swap resource pointers** (handles) **between `x` and the temporary**, and then let the **temporary's destructor destruct x's original resource**   
+In other words, **_in the special case where the right hand side of the assignment is an rvalue, we want the copy assignment operator to act like this_**:
+```
+// [...]
+// swap m_pResource and rhs.m_pResource
+// [...]
+```
+This is called **move semantics**. With C++11, _**this conditional behavior can be achieved via an overload**_.  
+
+```c++
+X& X::operator=(<mystery type> rhs)
+{
+  // [...]
+  // swap this->m_pResource and rhs.m_pResource
+  // [...]  
+}
+```
+* Since we're defining **an overload of the copy assignment operator**, our _"mystery type"_ must essentially be a _reference_: **_we certainly want the right hand side to be passed to us by reference_**.
+* Basically we want, when there is **a choice between two overloads** where _one is an ordinary reference_ and the _other is the mystery type_, _**then rvalues must prefer the mystery type, while lvalues must prefer the ordinary reference**_ :punch::punch:
+* If you now substitute _**"rvalue reference"**_ for _"mystery type"_ in the above, you're essentially looking at the definition of rvalue references.
