@@ -4,8 +4,11 @@ My goal is to learn and understand the C++ program. This is a continuous process
 
 
 https://godbolt.org/
-Reference Book: The C++ programming Language by Bjarne Stroustrup  
+Reference Book: The C++ programming Language by Bjarne Stroustrup   
+[https://github.com/boostorg/beast](https://github.com/boostorg/beast)
 
-refer to strouptrup lecture Here
-[https://www.youtube.com/watch?v=86xWVb4XIyE](https://www.youtube.com/watch?v=86xWVb4XIyE)  
-[https://tfetimes.com/c-videos/](https://tfetimes.com/c-videos/)
+* strouptrup lecture Here
+  * [https://www.youtube.com/watch?v=86xWVb4XIyE](https://www.youtube.com/watch?v=86xWVb4XIyE)  
+  * [https://tfetimes.com/c-videos/](https://tfetimes.com/c-videos/)
+  * [http://www.stroustrup.com/videos.html](http://www.stroustrup.com/videos.html)
+  * Perfect kickstart for r-value references and move semantics (c++11)[http://thbecker.net/articles/rvalue_references/section_01.html](http://thbecker.net/articles/rvalue_references/section_01.html)
