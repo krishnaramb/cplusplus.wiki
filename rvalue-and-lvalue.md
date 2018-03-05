@@ -129,7 +129,8 @@ int* addr = &var;           // OK: var is an lvalue
 &var = 40;                  // ERROR: lvalue required as left operand
                             // of assignment
 ```
-**The ampersand plays another role in C++. It allows to define reference types. These are called "_lvalue references_" :punch:. Non-const lvalue references cannot be assigned rvalues, since that would require an invalid rvalue-to-lvalue conversion:**
+**The ampersand plays another role in C++. It allows to define reference types. These are called "_lvalue references_" :punch:.
+* Note that Non-const lvalue references cannot be assigned rvalues, since that would require an invalid rvalue-to-lvalue conversion:**
 
 ```C++
 std::string& sref = std::string();  // ERROR: invalid initialization of
@@ -138,7 +139,8 @@ std::string& sref = std::string();  // ERROR: invalid initialization of
                                     // type 'std::string'
 ```
 
-Constant lvalue references can be assigned rvalues. Since they're constant, the value can't be modified through the reference and hence there's no problem of modifying an rvalue. This makes possible the very common C++ idiom of accepting values by constant references into functions, which avoids unnecessary copying and construction of temporary objects.
+* Constant lvalue references can be assigned rvalues.
+Since they're constant, the value can't be modified through the reference and hence there's no problem of modifying an rvalue. This makes possible the very common C++ idiom of accepting values by constant references into functions, which avoids unnecessary copying and construction of temporary objects.
 
 
 
