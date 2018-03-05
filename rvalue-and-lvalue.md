@@ -109,7 +109,7 @@ int c = a + b; // + needs rvalues, so a and b are converted to rvalues
                // and an rvalue is returned
 ```
 
-As we've seen earlier, a and b are both lvalues. Therefore, in the third line, they undergo an implicit lvalue-to-rvalue conversion. All lvalues that aren't arrays, functions or of incomplete types can be converted thus to rvalues
+As we've seen earlier, a and b are both lvalues. Therefore, in the third line, they undergo an _**implicit lvalue-to-rvalue conversion**_. All lvalues that aren't arrays, functions or of incomplete types can be converted thus to rvalues
 
 What about the other direction? **Can rvalues be converted to lvalues?** Of course not! This would violate the very nature of an lvalue according to its definition
 
@@ -129,7 +129,7 @@ int* addr = &var;           // OK: var is an lvalue
 &var = 40;                  // ERROR: lvalue required as left operand
                             // of assignment
 ```
-**The ampersand plays another role in C++. It allows to define reference types. These are called "lvalue references". Non-const lvalue references cannot be assigned rvalues, since that would require an invalid rvalue-to-lvalue conversion:**
+**The ampersand plays another role in C++. It allows to define reference types. These are called "_lvalue references_". Non-const lvalue references cannot be assigned rvalues, since that would require an invalid rvalue-to-lvalue conversion:**
 
 ```C++
 std::string& sref = std::string();  // ERROR: invalid initialization of
