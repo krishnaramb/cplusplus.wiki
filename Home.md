@@ -11,4 +11,4 @@ Reference Book: The C++ programming Language by Bjarne Stroustrup
   * [https://www.youtube.com/watch?v=86xWVb4XIyE](https://www.youtube.com/watch?v=86xWVb4XIyE)  
   * [https://tfetimes.com/c-videos/](https://tfetimes.com/c-videos/)
   * [http://www.stroustrup.com/videos.html](http://www.stroustrup.com/videos.html)
-  * Perfect kickstart for r-value references and move semantics (c++11)[http://thbecker.net/articles/rvalue_references/section_01.html](http://thbecker.net/articles/rvalue_references/section_01.html)
+* Perfect kickstart for r-value references and move semantics (c++11)[http://thbecker.net/articles/rvalue_references/section_01.html](http://thbecker.net/articles/rvalue_references/section_01.html)
