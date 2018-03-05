@@ -139,7 +139,7 @@ std::string& sref = std::string();  // ERROR: invalid initialization of
                                     // type 'std::string'
 ```
 
-* Constant lvalue references can be assigned rvalues.
+* **Constant lvalue references can be assigned rvalues** :punch: :punch:  
 Since they're constant, the value can't be modified through the reference and hence there's no problem of modifying an rvalue. This makes possible the very common C++ idiom of accepting values by constant references into functions, which avoids unnecessary copying and construction of temporary objects.
 
 
