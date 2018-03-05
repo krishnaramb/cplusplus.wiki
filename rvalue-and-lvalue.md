@@ -224,16 +224,34 @@ foo(foobar()); // argument is rvalue: calls foo(X&&)
 _**Rvalue references allow a function to branch at compile time (via overload resolution) on the condition "Am I being called on an lvalue or an rvalue?"**_
 * It is true that you can overload any function in this manner, as shown above. But in the overwhelming majority of cases, _**this kind of overload should occur only for copy constructors and assignment operators, for the purpose of achieving move semantics**_
 ```c++
-X& X::operator=(X const & rhs); // classical implementation
+X& X::operator=(const X & rhs); // classical implementation
 X& X::operator=(X&& rhs)
 {
   // Move semantics: exchange content between this and rhs
   return *this;
 }
-```
+```c++
 Note, if you implement
 ```
 void foo(X&);
+```
 but not
+```c++
 void foo(X&&);
 ```
+then of course the behavior is unchanged: **foo can be called on l-values, but not on r-values**  
+But if you implement  
+```c++
+void foo(X const &);
+```
+but not
+```c++
+void foo(X&&);
+```
+then again, the behavior is unchanged: **foo can be called on l-values and r-values**, but it is not possible to make it distinguish between l-values and r-values.
+To make possible distinguish between l-values and r-values, we need to  implement following as well
+```c++
+void foo(X&&);
+```
+
+_**Important Note:**_ if you implement `void foo(X&&);` but neither one of `void foo(X&);` and `void foo(X const &);` are implemented, then according to the final version of C++11, `foo` can be called on **r-values**, but trying to call it on an **l-value** will trigger **a compile error.**
