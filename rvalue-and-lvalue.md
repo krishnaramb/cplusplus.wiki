@@ -230,9 +230,9 @@ X& X::operator=(X&& rhs)
   // Move semantics: exchange content between this and rhs
   return *this;
 }
-```c++
-Note, if you implement
 ```
+Note, if you implement
+```c++
 void foo(X&);
 ```
 but not
