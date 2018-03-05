@@ -205,3 +205,35 @@ X& X::operator=(<mystery type> rhs)
 * Since we're defining **an overload of the copy assignment operator**, our _"mystery type"_ must essentially be a _reference_: **_we certainly want the right hand side to be passed to us by reference_**.
 * Basically we want, when there is **a choice between two overloads** where _one is an ordinary reference_ and the _other is the mystery type_, _**then rvalues must prefer the mystery type, while lvalues must prefer the ordinary reference**_ :punch::punch:
 * If you now substitute _**"rvalue reference"**_ for _"mystery type"_ in the above, you're essentially looking at the definition of rvalue references.
+
+### Rvalue References
+* If `X` is any type, then `X&&` is called **an rvalue reference to X**.
+* For better distinction, **the ordinary reference `X&` is now also called an lvalue reference**.
+* The most important distinction between r-value and l-value referencing is, _**when it comes to function overload resolution, lvalues prefer old-style lvalue references, whereas rvalues prefer the new rvalue references**_
+```c++
+void foo(X& x); // lvalue reference overload
+void foo(X&& x); // rvalue reference overload
+
+X x;
+X foobar();
+
+foo(x); // argument is lvalue: calls foo(X&)
+foo(foobar()); // argument is rvalue: calls foo(X&&)
+```
+* So the gist is,
+_**Rvalue references allow a function to branch at compile time (via overload resolution) on the condition "Am I being called on an lvalue or an rvalue?"**_
+* It is true that you can overload any function in this manner, as shown above. But in the overwhelming majority of cases, _**this kind of overload should occur only for copy constructors and assignment operators, for the purpose of achieving move semantics**_
+```c++
+X& X::operator=(X const & rhs); // classical implementation
+X& X::operator=(X&& rhs)
+{
+  // Move semantics: exchange content between this and rhs
+  return *this;
+}
+```
+Note, if you implement
+```
+void foo(X&);
+but not
+void foo(X&&);
+```
