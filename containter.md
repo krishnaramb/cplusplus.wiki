@@ -621,10 +621,10 @@ public:
   }
 };
 ```
-* There are two things to remember about the const function
-  * It will view the Obj as read only. So you can't change any members of that object through that functions. It will protect from unintentionally changing any of the member variables ( see the above error)
-  * When a function is declared as `const`, it can be called on any type of object (i.e both const object and non-const obj)
-  * Non-const functions can only be called by non-const objects (you can't call non-const function by a const obj)
+* **There are two things to remember about the const function** :punch:::fire:
+  * **It will view the Obj as read only** :revolving_hearts:. So you can't change any members of that object through that functions. It will protect from unintentionally changing any of the member variables ( see the above error)
+  * When a function is declared as `const`, **it can be called on any type of object (i.e both const object and non-const obj)**:punch::gift_heart:
+* _**Rembmer-:**_ **Non-const functions can only be called by non-const objects**:fire::punch::rose: (you can't call non-const function by a const obj)
 ```c++
 //Demonstration of const member function--part1
 #include<iostream>
