@@ -276,4 +276,6 @@ To make possible distinguish between l-values and r-values, we need to  implemen
 void foo(X&&);
 ```
 
-_**Important Note:**_ if you implement `void foo(X&&);` but neither one of `void foo(X&);` and `void foo(X const &);` are implemented, then according to the final version of C++11, `foo` can be called on **r-values**, but trying to call it on an **l-value** will trigger **a compile error.**
+_**Important Note:**_ if you implement `void foo(X&&);` but neither one of `void foo(X&);` and `void foo(X const &);` are implemented, then according to the final version of C++11, `foo` can be called on **r-values**, but trying to call it on an **l-value** will trigger **a compile error.**  
+
+This note has been extracted from [ref2](http://thbecker.net/articles/rvalue_references/section_01.html)
