@@ -135,18 +135,19 @@ int* addr = &var;           // OK: var is an lvalue
 int main()
 {
  int x= 20;
- int & y = x +2; // ERROR
+ int & y = x +2; // ERROR (Non-const lvalue references cannot be assigned rvalues)
  int & y = x;  // OK
  std::cout<<y;
  std::cout<<x;
 }
-//error: invalid initialization of non-const reference of type 'int&' from an rvalue of type 'int'
+// error: invalid initialization of non-const reference of type 'int&' from an rvalue of
+// type 'int'
 ```
 ```c++
 int main()
 {
  int x= 20;
- const int & y = x +2; // OK
+ const int & y = x +2; // OK (Constant lvalue references can be assigned rvalues)
  std::cout<<y;
  std::cout<<x;
 }
