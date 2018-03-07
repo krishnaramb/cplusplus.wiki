@@ -58,3 +58,19 @@ of elements:
 ![pointer](images/1_list.PNG)
 * A `forward_list` is most likely represented by a sequence of links pointing to the elements:
 ![pointer](images/1_forward_list.PNG)
+
+### Size and Capacity
+The size is the number of elements in the container; the capacity is the number of elements that a
+container can hold before allocating more memory:
+* When changing the size or the capacity, the elements may be moved to new storage locations. That
+implies that iterators (and pointers and references) to elements may become invalid (i.e., point to
+the old element locations).
+* An iterator to an element of an associative container (e.g., a `map`) is only invalidated if the element
+to which it points is removed from the container (`erase()`d)
+* To contrast, an iterator to
+an element of a sequence container (e.g., a `vector`) is invalidated if the elements are relocated (e.g.,
+by a `resize()`, `reserve()`, or `push_back()`) or if the element to which it points is moved within the container
+(e.g., by an `erase()` or `insert()` of an element with a lower index).
+* It is tempting to assume that `reserve()` improves performance, but the standard growth strategies
+for vector  are so effective that performance is rarely a good reason to use `reserve()`. Instead, see `reserve()` **as a way of increasing the predictability of performance and for _avoiding
+invalidation of iterators_**.
