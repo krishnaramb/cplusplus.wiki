@@ -26,3 +26,35 @@ elements without moving existing elements
     * `deque<T,A>`
       * **A double-ended queue of** `T`; a _cross between a vector and a list_;
       slower than one or the other for most uses
+The `A` template argument is the **allocator**:punch:that the container uses _to acquire and release memory_
+for example,
+```c++
+template<typename T, typename A = allocator<T>>
+class vector {
+  // ...
+};
+```
+* **`A` is defaulted to `std::allocator<T>`  which uses `operator new()`and `operator delete()` when it
+needs to acquire or release memory for its elements.**:hibiscus::herb:
+* These containers are defined in `<vector>`, `<list>`, and `<deque>`. The sequence containers are contiguously
+allocated (e.g., `vector`) or linked lists (e.g., `forward_list`) of elements of their `value_type` (`T`
+in the notation used above). A `deque` (pronounced ‘‘deck’’) is a mixture of linked-list and contiguous
+allocation.
+* **Unless you have a solid reason not to, use a vector**. Note that vector provides operations for
+**inserting** and **erasing** (removing) elements, allowing a vector to grow and shrink as needed.
+* When inserting and erasing elements of a vector, **elements may be moved** :punch:. In contrast, elements
+of a list or an associative container **do not move when new elements are inserted or other elements
+are erased.**:punch:
+
+### Container Representation
+* In addition to what is needed to manipulate elements, such a ‘‘handle’’ will
+hold an allocator
+* For a `vector`, the element data structure is most likely an array:
+![pointer](images/1_vector.PNG)
+* The `vector` will hold a pointer to an array of elements, the number of elements, and the capacity (the
+number of allocated, currently unused slots) or equivalent
+* A `list` is most likely represented by a sequence of links pointing to the elements and the number
+of elements:
+![pointer](images/1_list.PNG)
+* A `forward_list` is most likely represented by a sequence of links pointing to the elements:
+![pointer](images/forward_list.PNG)
