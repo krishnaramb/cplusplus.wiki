@@ -14,10 +14,6 @@ double sum (const double x, const double y) {
 ```
 **The format for declaring a function template is:**
 ```C++
-template <class identifier> function_declaration;
-```
-or
-```C++
 template <typename identifier> function_declaration;
 ```
 So, we rewrite our sum function:
