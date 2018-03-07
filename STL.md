@@ -83,10 +83,10 @@ _(by default `<`)_
 
 |Iterators|description|
 |----------|-----------|
-|p=c.end() |p points to one-past-last element of c|
-|cp=c.cbegin()| p points to constant first element of c|
-|p=c.cend() |p points to constant one-past-last element of c|
-|p=c.rbegin() |p points to first element of reverse sequence of c|
-|p=c.rend() |p points to one-past-last element of reverse sequence of c|
-|p=c.crbegin() |p points to constant first element of reverse sequence of c|
-|p=c.crend()| p points to constant one-past-last element of reverse sequence of c|
+|`p=c.end()` |p points to one-past-last element of c|
+|`cp=c.cbegin()`| p points to constant first element of c|
+|`p=c.cend()` |p points to constant one-past-last element of c|
+|`p=c.rbegin()` |p points to first element of reverse sequence of c|
+|`p=c.rend()` |p points to one-past-last element of reverse sequence of c|
+|`p=c.crbegin()` |p points to constant first element of reverse sequence of c|
+|`p=c.crend()`| p points to constant one-past-last element of reverse sequence of c|
