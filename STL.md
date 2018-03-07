@@ -79,9 +79,10 @@ invalidation of iterators_**.
 * A container can be viewed **as a sequence either in the order defined by the containers iterator** or in
 the reverse order.
 * For an **associative container**, the **order is based on the containers comparison criterion**
-_(by default `<`)_
-|Iterators|
-----------
+_(by default `<`)_  
+
+|Iterators|description|
+|----------|-----------|
 |p=c.end() |p points to one-past-last element of c|
 |cp=c.cbegin()| p points to constant first element of c|
 |p=c.cend() |p points to constant one-past-last element of c|
