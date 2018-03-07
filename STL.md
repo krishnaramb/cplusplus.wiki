@@ -80,7 +80,7 @@ invalidation of iterators_**.
 the reverse order.
 * For an **associative container**, the **order is based on the containers comparison criterion**
 _(by default `<`)_
-Iterators
+|Iterators|
 ----------
 |p=c.end() |p points to one-past-last element of c|
 |cp=c.cbegin()| p points to constant first element of c|
