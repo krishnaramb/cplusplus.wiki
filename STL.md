@@ -140,4 +140,5 @@ public:
 Consider the layout of a vector object
 ![pointer](images/2_vector.PNG)
 * The use of both a size (number of elements) and a capacity (the number of available slots for elements
-without reallocation) makes growth through `push_back()` reasonably efficient:punch::heart:
+without reallocation) makes growth through `push_back()` reasonably efficient: **there is not an
+allocation operation each time we add an element, but only every time we exceed capacity**:punch::heart:
