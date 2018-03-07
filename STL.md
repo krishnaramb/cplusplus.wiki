@@ -90,3 +90,54 @@ _(by default `<`)_
 |`p=c.rend()` |p points to one-past-last element of reverse sequence of c|
 |`p=c.crbegin()` |p points to constant first element of reverse sequence of c|
 |`p=c.crend()`| p points to constant one-past-last element of reverse sequence of c|
+* The most common form of iteration over elements is to traverse a container from its beginning to
+its end. The simplest way of doing that is by a range-`for`  which implicitly uses `begin()` and
+`end()`. For example:
+```c++
+for (auto& x : v) // implicit use of v.begin() and v.end()
+  cout << x << '\n';
+```
+* When we need to know the position of an element in a container or if we need to refer to more than one element at a time, we use iterators directly.
+* **In such cases, `auto` is useful to minimize source
+code size and eliminate opportunities for typos.** For example, assuming a random-access iterator:
+```c++
+for (auto p = v.begin(); p!=end(); ++p) {
+  if (p!=v.begin() && ∗(p−1)==∗p)
+    cout << "duplicate " << ∗p << '\n';
+}
+```
+* When **we don’t need to modify elements**, `cbegin()` and `cend()` are appropriate. That is, I should have written:
+```c++
+for (auto p = v.cbegin(); p!=cend(); ++p) { // use const iterators
+  if (p!=v.cbegin() && ∗(p−1)==∗p)
+    cout << "duplicate " << ∗p << '\n';
+}
+```
+
+###  _**`vector`**_
+The `vector`’s template argument and member types are defined like this:
+```c++
+template<typename T, typename Allocator = allocator<T>>
+class vector {
+public:
+  using reference = value_type&;
+  using const_reference = const value_type&;
+  using iterator = /* implementation-defined */;
+  using const_iterator = /* implementation-defined */;
+  using size_type = /* implementation-defined */;
+  using difference_type = /* implementation-defined */;
+  using value_type = T;
+  using allocator_type = Allocator;
+  using pointer = typename allocator_traits<Allocator>::pointer;
+  using const_pointer = typename allocator_traits<Allocator>::const_pointer;
+  using reverse_iterator = std::reverse_iterator<iterator>;
+  using const_reverse_iterator = std::reverse_iterator<const_iterator>;
+// ...
+};
+```
+
+### vector and Growth
+Consider the layout of a vector object
+![pointer](images/2_vector.PNG)
+* The use of both a size (number of elements) and a capacity (the number of available slots for elements
+without reallocation) makes growth through `push_back()` reasonably efficient:punch::heart:
