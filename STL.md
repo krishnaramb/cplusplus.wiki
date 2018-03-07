@@ -57,4 +57,4 @@ number of allocated, currently unused slots) or equivalent
 of elements:
 ![pointer](images/1_list.PNG)
 * A `forward_list` is most likely represented by a sequence of links pointing to the elements:
-![pointer](images/forward_list.PNG)
+![pointer](images/1_forward_list.PNG)
