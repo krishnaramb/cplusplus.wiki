@@ -74,3 +74,18 @@ by a `resize()`, `reserve()`, or `push_back()`) or if the element to which it po
 * It is tempting to assume that `reserve()` improves performance, but the standard growth strategies
 for vector  are so effective that performance is rarely a good reason to use `reserve()`. Instead, **see `reserve()` as a way of increasing the predictability of performance and for _avoiding
 invalidation of iterators_**.
+
+### Iterators
+* A container can be viewed **as a sequence either in the order defined by the containers iterator** or in
+the reverse order.
+* For an **associative container**, the **order is based on the containers comparison criterion**
+_(by default `<`)_
+Iterators
+----------
+|p=c.end() |p points to one-past-last element of c|
+|cp=c.cbegin()| p points to constant first element of c|
+|p=c.cend() |p points to constant one-past-last element of c|
+|p=c.rbegin() |p points to first element of reverse sequence of c|
+|p=c.rend() |p points to one-past-last element of reverse sequence of c|
+|p=c.crbegin() |p points to constant first element of reverse sequence of c|
+|p=c.crend()| p points to constant one-past-last element of reverse sequence of c|
