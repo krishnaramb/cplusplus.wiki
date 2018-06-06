@@ -144,3 +144,27 @@ though the object pointed to is actually a Car.:punch:
  Usually we’d want the program to select the
 correct function at runtime based on which kind of object is pointed to. We can get this
 behavior by adding the keyword **virtual** before the method definition:
+
+
+**Base class constructors are automatically called for you if they have no argument.** If you want to call a superclass constructor with an argument, you must use the **subclass's constructor initialization list**. Unlike Java, C++ supports multiple inheritance, so the base class must be referred to by name, rather than "super()".
+
+```c++
+class SuperClass
+{
+    public:
+        SuperClass(int foo)
+        {
+            // do something with foo
+        }
+};
+
+class SubClass : public SuperClass
+{
+    public:
+        SubClass(int foo, int bar)
+        : SuperClass(foo)    // Call the superclass constructor in the subclass' initialization list.
+        {
+            // do something with bar
+        }
+};
+```
