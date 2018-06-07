@@ -243,12 +243,12 @@ class Vector{
         /*Why must the copy assignment operator return a reference/const reference?
         Strictly speaking, the result of a copy assignment operator doesn't need to return
         a reference, though to mimic the default behavior the C++ compiler uses, it should
-         return a non-const reference to the object that is assigned to (an implicitly
-           generated copy assignment operator will return a non-const reference. I've seen
-           a fair bit of code that returns void from copy assignment overloads, and
-           I can't recall when that caused a serious problem. Returning void will prevent
-           users from 'assignment chaining' (a = b = c;), and will prevent using the
-           result of an assignment in a test expression
+        return a non-const reference to the object that is assigned to (an implicitly
+        generated copy assignment operator will return a non-const reference. I've seen
+        a fair bit of code that returns void from copy assignment overloads, and
+        I can't recall when that caused a serious problem. Returning void will prevent
+        users from 'assignment chaining' (a = b = c;), and will prevent using the
+        result of an assignment in a test expression
 
 
         */
