@@ -102,41 +102,85 @@ using `new` is destroyed by the call of `delete`. In both cases, `Vector`’s de
 // Example program
 #include <iostream>
 #include <string>
+
+
 using namespace std;
+
 class Person{
-    public:
-        Person(){
-            cout<<"default constructor for Person is called"<<endl;
-        }
-        ~Person(){
-            cout<<"destructor of Person is called"<<endl;
-        }
-    };
+  public:
+    Person(){
+      cout<<"default const of Person called"<<endl;
+    }
+    ~Person(){
+      cout<<"destructor of Person called"<<endl;
+    }
+
+};
 
 class Student: public Person{
-    public:
-        Student()
-        {
-            cout<<"default constructor for Student is called"<<endl;
-        }
-        ~Student()
-        {
-            cout<<"destructor of Student is called"<<endl;
-        }
+  public:
+    Student(){
+      cout<<"default const of student called"<<endl;
+    }
+    ~Student()
+    {
+      cout<<"destructor of student called" <<endl;
+    }
 };
-int main()
+int main ()
 {
-    Student s1;
-    cout<<"End of main"<<endl;
+  Student s2;
+  cout<<"end of main"<<endl;
+}
+
+/*
+default const of Person called
+default const of student called
+end of main
+destructor of student called
+destructor of Person called
+*/
+int main ()
+{
+    Student * ps1= new Student;
+    delete ps1;
+    cout<<"end of main"<<endl;
+}
+/*default const of Person called
+default const of student called
+destructor of student called
+destructor of Person called
+end of main*/
+int main ()
+{
+    Student * ps1= new Student[3];
+    delete[] ps1;
+    cout<<"end of main"<<endl;
 
 }
-/*
-default constructor for Person is called
-default constructor for Student is called
-End of main
-destructor of Student is called
-destructor of Person is called
-*/
+/*default const of Person called
+default const of student called
+default const of Person called
+default const of student called
+default const of Person called
+default const of student called
+destructor of student called
+destructor of Person called
+destructor of student called
+destructor of Person called
+destructor of student called
+destructor of Person called
+end of main*/
+int main ()
+{
+    Person * ps2 = new Student;
+    delete ps2;  //note here, destructor of Person is only called
+    cout<<"end of main"<<endl;
+}
+/*default const of Person called
+default const of student called
+destructor of Person called
+end of main*/
 ```
 
 ### Constructors and Destructors
