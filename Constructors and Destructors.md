@@ -249,11 +249,7 @@ class Vector{
         I can't recall when that caused a serious problem. Returning void will prevent
         users from 'assignment chaining' (a = b = c;), and will prevent using the
         result of an assignment in a test expression
-
-
         */
-
-
        Vector & operator=(const Vector &a)  //copy assignment  v2 = v1
         {
             cout<<"copy-assignment called"<<endl;
@@ -323,7 +319,12 @@ Vector* func4(int sz)
     Vector* v = new Vector(sz);
     return v;
 }
-
+/*how to dynamically declare an array of objects with a constructor in c++??
+This can be done for obj with default ctors, like
+Vector * v = new Vector[30];
+But if you want to create an array of objs constructed using non-default constructors
+Vector *v = new Vector(2)[30]; this is wrong
+Better solution is use the standard container std::vector<Vector> v(100, Vector(20));*/
 
 
 int main()
