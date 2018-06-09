@@ -387,7 +387,8 @@ it will clean up the free store pointed by its elem member.Now, when the destruc
 of the other one runs, it tries to free already freed area of free store crashing the
  program.
 
-**. when we have a call to `func3() `function as `Vector v1 = func3(10)`, we don't see the copy-constructor being called because of **RVO** :revolving_hearts: (Return Value Optimization).
+**. when we have a call to `func3() `function as `Vector v1 = func3(10)`, we don't see
+the copy-constructor being called because of **RVO** :revolving_hearts: (Return Value Optimization).
 
 output:
 ------------------------------------
