@@ -428,6 +428,18 @@ destructor called
 }
 ```
 
+### When is copy constructor called?
+* In C++, a Copy Constructor may be called in following cases:
+  - When an object of the class is returned by value.
+  - When an object of the class is passed (to a function) by value as an argument.
+  - When an object is constructed based on another object of the same class.
+  - When compiler generates a temporary object.
+* It is however, not guaranteed that a **copy constructor** will be called in all these cases, because the C++ Standard allows the compiler to optimize the copy away in certain cases, one example being the _**return value optimization**_ :four_leaf_clover: (sometimes referred to as **RVO**).
+* Best note of constructor. [http://www.fredosaurus.com/notes-cpp/oop-condestructors/copyconstructors.html](http://www.fredosaurus.com/notes-cpp/oop-condestructors/copyconstructors.html)
+
+### Return Value Optimization
+Return value optimization, simply **RVO**, is a compiler optimization technique that allows the compiler to construct the return value of a function at the call site. The technique is also named "elision". C++98/03 standard doesn’t require the compiler to provide RVO optimization, but most popular C++ compilers contain this optimization technique, such as IBM XL C++ compiler, GCC and Clang . This optimization technique is included in the C++11 standard due to its prevalence.  As defined in Section 12.8 in the C++11 standard, the name of the technique is "copy elision". [MORE](https://www.ibm.com/developerworks/community/blogs/5894415f-be62-4bc0-81c5-3956e82276f3/entry/RVO_V_S_std_move?lang=en)
+
 ### Virtual Destructors
 * A destructor can be declared to be `virtual`, and usually should be for a class with a virtual function.
 ```C++
