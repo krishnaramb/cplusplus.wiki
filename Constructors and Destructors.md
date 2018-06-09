@@ -388,7 +388,7 @@ of the other one runs, it tries to free already freed area of free store crashin
  program.
 
 **. when we have a call to `func3() `function as `Vector v1 = func3(10)`, we don't see
-the copy-constructor being called because of **RVO** :revolving_hearts: (Return Value Optimization).
+the copy-constructor being called because of RVO (Return Value Optimization).
 
 output:
 ------------------------------------
