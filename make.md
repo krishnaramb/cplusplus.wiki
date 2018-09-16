@@ -169,11 +169,11 @@ CFLAGS = $(CFLAGS) -O
 * In particular, you cannot use them anywhere within the target list of a rule; they have no value there and will expand to the empty string.
 * Also, they cannot be accessed directly within the prerequisite list of a rule. **A common mistake is attempting to use $@ within the prerequisites list**; this will not work
 
-### table of automatic variables:
-* `$@` --> The file name of the target of the rule
-* $<   --> The name of the first prerequisite. If the target got its recipe from an implicit rule, this will be the first prerequisite added by the implicit rule
-* $?   --> The names of all the prerequisites that are newer than the target, with spaces between them
-* $^   --> The names of all the prerequisites, with spaces between them.
+### Table of automatic variables:
+* `$@`   --> The file name of the target of the rule
+* `$<`   --> The name of the first prerequisite. If the target got its recipe from an implicit rule, this will be the first prerequisite added by the implicit rule
+* `$?`   --> The names of all the prerequisites that are newer than the target, with spaces between them
+* `$^`   --> The names of all the prerequisites, with spaces between them.
 
 
 ### Letting make Deduce the Recipes
