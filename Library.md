@@ -34,4 +34,7 @@
 * **List files in library:** `ar -t libctest.a`
 * **Linking with the library:**
   * `cc -o executable-name prog.c libctest.a`
-  * `cc -o executable-name prog.c -L/path/to/library-directory -lctes`t
+  * `cc -o executable-name prog.c -L/path/to/library-directory -lctest`
+
+### extra notes
+* [http://man7.org/tlpi/code/BUILDING.html](http://man7.org/tlpi/code/BUILDING.html)
