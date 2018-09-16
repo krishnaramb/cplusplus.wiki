@@ -15,7 +15,7 @@
     * Dynamically loaded/unloaded and linked during execution (i.e. browser plug-in) using the **dynamic linking loader system functions**
 
 ### Library naming conventions:
-* Libraries are typically named with the prefix **"lib"**:cuid:. This is true for all the C standard libraries. * When linking, **the command line reference to the library will not contain the library prefix or suffix**:hibiscus:revolving_hearts:cupid:
+* Libraries are typically named with the prefix **"lib"**:cuid:. This is true for all the C standard libraries. * When linking, **the command line reference to the library will not contain the library prefix or suffix**:hibiscus::revolving_hearts::cupid:
 * Consider the following compile and link command:
   ```
   gcc src-file.c -lm -lpthread
@@ -27,11 +27,11 @@
 * **How to generate a static library (object code archive file)**
 * How to generate a static library (object code archive file):
 
-**Compile:** `cc -Wall -c ctest1.c ctest2.c`
-**Compiler options:**
-`-Wall`: include warnings. See man page for warnings specified.
-**Create library** "`libctest.a`":`ar -cvq libctest.a ctest1.o ctest2.o`
-**List files in library:** `ar -t libctest.a`
-**Linking with the library:**
-`cc -o executable-name prog.c libctest.a`
-`cc -o executable-name prog.c -L/path/to/library-directory -lctes`t  
+* **Compile:** `cc -Wall -c ctest1.c ctest2.c`
+* **Compiler options:**
+  * `-Wall`: include warnings. See man page for warnings specified.
+* **Create library** "`libctest.a`":`ar -cvq libctest.a ctest1.o ctest2.o`
+* **List files in library:** `ar -t libctest.a`
+* **Linking with the library:**
+  * `cc -o executable-name prog.c libctest.a`
+  * `cc -o executable-name prog.c -L/path/to/library-directory -lctes`t
