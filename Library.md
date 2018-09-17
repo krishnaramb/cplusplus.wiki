@@ -33,6 +33,12 @@
 * **Linking with the library:**
   * `cc -o executable-name prog.c libctest.a`
   * `cc -o executable-name prog.c -L/path/to/library-directory -lctest`
+* ```
+  $(TARGETS): $(OBJ)
+      $(CC_C)  -o $(TARGETS) $^ -L/home/krishna/security_git/security/tlpi-book -ltlpi
+  ```
+
+
 
 
 ### More about compiler and linker [Detail](https://www3.ntu.edu.sg/home/ehchua/programming/cpp/gcc_make.html)
