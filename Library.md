@@ -2,7 +2,7 @@
 * Libraries employ a software design also known as **"shared components"** or **"archive libraries"**, **which groups together multiple compiled object code files into a single file known as a library** :sparkling_heart::heartpulse:
 * Typically C functions/C++ classes and methods which can be shared by more than one application are broken out of the application's source code, compiled and bundled into a library.
 * **The C standard libraries and C++ STL are examples of shared components which can be linked with your code**
-* **The benefit is that each and every object file need not be stated when linking because the developer can reference the library collective**
+* **The benefit is that each and every object file need not be stated when linking because the developer can reference the library collective** :revolving_hearts::hibiscus::rose:
 * Benefits include:
 **Component reuse:** update one library, shared resource takes up less disk space.
 
@@ -15,7 +15,8 @@
     * Dynamically loaded/unloaded and linked during execution (i.e. browser plug-in) using the **dynamic linking loader system functions**
 
 ### Library naming conventions:
-* Libraries are typically named with the prefix **"lib"**:cuid:. This is true for all the C standard libraries. * When linking, **the command line reference to the library will not contain the library prefix or suffix**:hibiscus::revolving_hearts::cupid:
+* Libraries are typically named with the prefix **"lib"**:cupid:. This is true for all the C standard libraries.
+* When linking, **the command line reference to the library will not contain the library prefix or suffix**:hibiscus::revolving_hearts::cupid:
 * Consider the following compile and link command:
   ```
   gcc src-file.c -lm -lpthread
