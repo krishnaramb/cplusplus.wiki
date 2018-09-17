@@ -75,16 +75,16 @@
   ```
 
 ### Searching for Header Files and Libraries (-I, -L and -l)
-* When compiling the program, the compiler needs the header files to compile the source codes;
-* the linker needs the libraries to resolve external references from other object files or libraries
-* The compiler and linker will not find the headers/libraries unless you set the appropriate options, which is not obvious for first-time user.
-* For each of the headers used in your source (via #include directives), the compiler searches the so-called include-paths for these headers.
+* **When compiling the program, the compiler needs the header files to compile the source codes** :heart:
+* **The linker needs the libraries to resolve external references from other object files or libraries**
+* _The compiler and linker will not find the headers/libraries unless you set the appropriate options, which is not obvious for first-time user_
+* **For each of the headers used in your source** (_via #include directives_), **the compiler searches the so-called include-paths for these headers**
 * **The include-paths are specified via `-Idir` option** :hibiscus::cupid: (or environment variable CPATH).
-* **Since the header's filename is known** (e.g., iostream.h, stdio.h), **the compiler only needs the directories** :revolving_hearts::fire:
+* **Since the header's filename is known** (e.g., _iostream.h, stdio.h_), **the compiler only needs the directories** :revolving_hearts::fire:
 * **The linker searches the so-called library-paths for libraries needed to link the program into an executable.**
-* **The library-path is specified via `-Ldir` option**(uppercase 'L' followed by the directory path) (or environment variable LIBRARY_PATH) and in addition, **you also have to specify the library name**
-* **In Unixes, the library `libxxx.a` is specified via `-lxxx` option (lowercase letter 'l', without the prefix "`lib`" and "`.a`" extension).**
-* **The linker needs to know both the directories as well as the library names. Hence, two options need to be specified.**
+* **The library-path is specified via `-Ldir` option**(uppercase 'L' followed by the directory path) (or environment variable LIBRARY_PATH) and in addition, **you also have to specify the library name**:punch::thumbsup:
+* **In Unixes, the library `libxxx.a` is specified via `-lxxx` option (lowercase letter 'l', without the prefix "`lib`" and "`.a`" extension).**:fire::punch::boom:
+* **The linker needs to know both the directories as well as the library names. Hence, two options need to be specified.**:hibiscus::revolving_hearts:
 ```
 TARGETS=source
 DEPS = us_xfr.h
@@ -114,8 +114,8 @@ clean:
     rm -f *.o
 ```
 ### extra notes(trouble shooting)
-* C/C++ undefined reference to defined function
-  * The declaration and definition of insertLike are different
-  * you can get 'Undefined reference' linker errors when attempting to compile C code with g++, if you don't tell the compiler to use C linkage. [resloved with its help](https://stackoverflow.com/questions/4130434/c-undefined-reference-to-defined-function/4130454)
+* **ERRORS**: _C/C++ undefined reference to defined function_
+  * The declaration and definition of functions might be  different
+  * you can get '_Undefined reference_' **linker errors when attempting to compile C code with g++**, **if you don't tell the compiler to use C linkage**. [_resolved with its help_](https://stackoverflow.com/questions/4130434/c-undefined-reference-to-defined-function/4130454)
 * [http://man7.org/tlpi/code/BUILDING.html](http://man7.org/tlpi/code/BUILDING.html)
 * https://www3.ntu.edu.sg/home/ehchua/programming/cpp/gcc_make.html
