@@ -44,22 +44,23 @@
 
 
 
-### More about compiler and linker [Detail](https://www3.ntu.edu.sg/home/ehchua/programming/cpp/gcc_make.html)
+### More about compiler and linker [_ref_](https://www3.ntu.edu.sg/home/ehchua/programming/cpp/gcc_make.html)
 * **The GNU C and C++ compiler are called `gcc` and `g++`, respectively.**
-* `gcc hello.c`  Compile and link source file hello.c into executable a.exe (Windows) or a (Unixes)
-* The default output executable is called "a.exe" (Windows) or "a.out" (Unixes and Mac OS X).
-* **To specify the output filename, use `-o` option:** eg. `gcc -o hello hello.c`
-* In Unixes, we typically omit the .exe file extension (meant for Windows only), and simply name the output executable as hello (via command "gcc -o hello hello.c".
-* More GCC Compiler Options
-  * -o: specifies the output executable filename.
-  * -Wall: prints "all" Warning messages.
-  * -g: generates additional symbolic debuggging information for use with gdb debugger.
+* `gcc hello.c`  **compiles and links source file `hello.c` into executable** `a.exe` (Windows) or `a` (Unixes)
+* The default output executable is called "`a.exe`" (Windows) or "`a.out`" (Unixes and Mac OS X).
+* **To specify the output filename, use `-o` option:** eg. `gcc -o hello hello.c` :rose:
+* _In Unixes, we typically omit the .exe file extension_ (meant for Windows only), and simply name the output executable as hello (via command "`gcc -o hello hello.c`".
+* **More GCC Compiler Options**
+  * `-o`: specifies the **output executable filename**.
+  * `-Wall`: prints **"all" Warning messages**.
+  * `-g`: **generates additional symbolic debuggging information for use with gdb debugger**
+
 ### Compile and Link Separately
-* The above command compile the source file into object file and link with other object files and system libraries into executable in one step. You may separate compile and link in two steps as follows:
-* **Compile-only with `-c` option**  `g++ -c -Wall -g Hello.cpp`
-* **Link object file(s) into an executable** `g++ -g -o Hello.exe Hello.o`
+* The  command `gcc hello.c` compiles the source file into object file and link with other object files and system libraries into executable in one step. You may separate compile and link in two steps as follows:
+* **Compile-only with `-c` option:**  `g++ -c -Wall -g Hello.cpp`
+* **Link object file(s) into an executable:** `g++ -g -o Hello Hello.o`
 * `-c`: Compile into object file "Hello.o". **By default, the object file has the same name as the source file with extension of ".o"** (there is no need to specify -o option). **No linking with other object files or libraries**.
-* **Linking is performed when the input file are object files ".o"** (instead of source file ".cpp" or ".c"). GCC uses a separate linker program  to perform the linking.
+* **Linking is performed when the input file are object files ".o"** (instead of source file ".cpp" or ".c"). GCC uses a separate linker program  to perform the linking.:palm_tree:
 
 ### Compile and Link Multiple Source Files
 * Suppose that your program has two source files: file1.cpp, file2.cpp. You could compile all of them in a single command as
