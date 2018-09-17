@@ -63,16 +63,16 @@
 * **Linking is performed when the input file are object files ".o":palm_tree:** (instead of source file ".cpp" or ".c"). GCC uses a separate linker program  to perform the linking.
 
 ### Compile and Link Multiple Source Files
-* Suppose that your program has two source files: file1.cpp, file2.cpp. You could compile all of them in a single command as
-```
-g++ -o myprog.exe file1.cpp file2.cpp
-```
-* However, we usually compile each of the source files separately into object file, and link them together in the later stage. In this case, changes in one file does not require re-compilation of the other files.
-```
-> g++ -c file1.cpp
-> g++ -c file2.cpp
-> g++ -o myprog.exe file1.o file2.o
-```
+* Suppose that your program has two source files: `file1.cpp`, `file2.cpp`. You could compile all of them in a single command as
+  ```
+  g++ -o myprog.exe file1.cpp file2.cpp
+  ```
+* **However, we usually compile each of the source files separately into object file, and link them together in the later stage.**:cherry_blossom::herb: _In this case, changes in one file does not require re-compilation of the other files_.
+  ```
+  > g++ -c file1.cpp
+  > g++ -c file2.cpp
+  > g++ -o myprog file1.o file2.o
+  ```
 
 ### Searching for Header Files and Libraries (-I, -L and -l)
 * When compiling the program, the compiler needs the header files to compile the source codes;
