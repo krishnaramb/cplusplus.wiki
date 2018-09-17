@@ -33,7 +33,10 @@
 * **Linking with the library:**
   * `cc -o executable-name prog.c libctest.a`
   * `cc -o executable-name prog.c -L/path/to/library-directory -lctest`
-* ```
+* **Linking our Obj file with the library** :hibiscus::four_leaf_clover::rose::sparkling_heart::cupid:
+```
+  TARGETS=source
+  OBJ = us_xfr_sv.o
   $(TARGETS): $(OBJ)
       $(CC_C)  -o $(TARGETS) $^ -L/home/krishna/security_git/security/tlpi-book -ltlpi
   ```
