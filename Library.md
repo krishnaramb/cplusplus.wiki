@@ -60,7 +60,7 @@
 * **Compile-only with `-c` option:**  `g++ -c -Wall -g Hello.cpp`
 * **Link object file(s) into an executable:** `g++ -g -o Hello Hello.o`
 * `-c`: Compile into object file "Hello.o". **By default, the object file has the same name as the source file with extension of ".o"** (there is no need to specify -o option). **No linking with other object files or libraries**.
-* **Linking is performed when the input file are object files ".o"** (instead of source file ".cpp" or ".c"). GCC uses a separate linker program  to perform the linking.:palm_tree:
+* **Linking is performed when the input file are object files ".o":palm_tree:** (instead of source file ".cpp" or ".c"). GCC uses a separate linker program  to perform the linking.
 
 ### Compile and Link Multiple Source Files
 * Suppose that your program has two source files: file1.cpp, file2.cpp. You could compile all of them in a single command as
