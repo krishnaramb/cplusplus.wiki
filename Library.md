@@ -1,5 +1,5 @@
 ### Why libraries are used
-* Libraries employ a software design also known as **"shared components"** or **"archive libraries"**, which groups together multiple compiled object code files into a single file known as a library
+* Libraries employ a software design also known as **"shared components"** or **"archive libraries"**, **which groups together multiple compiled object code files into a single file known as a library** :sparkling_heart::heartpulse:
 * Typically C functions/C++ classes and methods which can be shared by more than one application are broken out of the application's source code, compiled and bundled into a library.
 * **The C standard libraries and C++ STL are examples of shared components which can be linked with your code**
 * **The benefit is that each and every object file need not be stated when linking because the developer can reference the library collective**
