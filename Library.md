@@ -36,5 +36,78 @@
   * `cc -o executable-name prog.c libctest.a`
   * `cc -o executable-name prog.c -L/path/to/library-directory -lctest`
 
-### extra notes
+
+### More about compiler and linker [Detail](https://www3.ntu.edu.sg/home/ehchua/programming/cpp/gcc_make.html)
+* **The GNU C and C++ compiler are called `gcc` and `g++`, respectively.**
+* `gcc hello.c`  Compile and link source file hello.c into executable a.exe (Windows) or a (Unixes)
+* The default output executable is called "a.exe" (Windows) or "a.out" (Unixes and Mac OS X).
+* **To specify the output filename, use `-o` option:** eg. `gcc -o hello hello.c`
+* In Unixes, we typically omit the .exe file extension (meant for Windows only), and simply name the output executable as hello (via command "gcc -o hello hello.c".
+* More GCC Compiler Options
+  * -o: specifies the output executable filename.
+  * -Wall: prints "all" Warning messages.
+  * -g: generates additional symbolic debuggging information for use with gdb debugger.
+### Compile and Link Separately
+* The above command compile the source file into object file and link with other object files and system libraries into executable in one step. You may separate compile and link in two steps as follows:
+* **Compile-only with `-c` option**  `g++ -c -Wall -g Hello.cpp`
+* **Link object file(s) into an executable** `g++ -g -o Hello.exe Hello.o`
+* `-c`: Compile into object file "Hello.o". **By default, the object file has the same name as the source file with extension of ".o"** (there is no need to specify -o option). **No linking with other object files or libraries**.
+* **Linking is performed when the input file are object files ".o"** (instead of source file ".cpp" or ".c"). GCC uses a separate linker program  to perform the linking.
+
+### Compile and Link Multiple Source Files
+* Suppose that your program has two source files: file1.cpp, file2.cpp. You could compile all of them in a single command as
+```
+g++ -o myprog.exe file1.cpp file2.cpp
+```
+* However, we usually compile each of the source files separately into object file, and link them together in the later stage. In this case, changes in one file does not require re-compilation of the other files.
+```
+> g++ -c file1.cpp
+> g++ -c file2.cpp
+> g++ -o myprog.exe file1.o file2.o
+```
+
+### Searching for Header Files and Libraries (-I, -L and -l)
+* When compiling the program, the compiler needs the header files to compile the source codes;
+* the linker needs the libraries to resolve external references from other object files or libraries
+* The compiler and linker will not find the headers/libraries unless you set the appropriate options, which is not obvious for first-time user.
+* For each of the headers used in your source (via #include directives), the compiler searches the so-called include-paths for these headers.
+* **The include-paths are specified via `-Idir` option** :hibiscus::cupid: (or environment variable CPATH).
+* **Since the header's filename is known** (e.g., iostream.h, stdio.h), **the compiler only needs the directories** :revolving_hearts::fire:
+* **The linker searches the so-called library-paths for libraries needed to link the program into an executable.**
+* **The library-path is specified via `-Ldir` option**(uppercase 'L' followed by the directory path) (or environment variable LIBRARY_PATH) and in addition, **you also have to specify the library name**
+* **In Unixes, the library `libxxx.a` is specified via `-lxxx` option (lowercase letter 'l', without the prefix "`lib`" and "`.a`" extension).**
+* **The linker needs to know both the directories as well as the library names. Hence, two options need to be specified.**
+```
+TARGETS=source
+DEPS = us_xfr.h
+OBJ = us_xfr_sv.o
+CROSS_TOOL =
+CC_CPP = $(CROSS_TOOL)g++
+CC_C = $(CROSS_TOOL)gcc
+
+CGFLAGS = -Wall -Werror -g -std=c99
+
+#This is the linker where all the obj files and libraries are linked to create executable.
+#static library (.a) or dynamic library (.so) files are the collections of obj files of the library
+#The linker need to have directory -L<dir> and name of library -l<libraryname>.
+# library-file has the name starting with lib and with .a or .so extension.
+#In linker with -l option, we only give name of the file without lib and .a as in below where libtlpi.a is the library name
+$(TARGETS): $(OBJ)
+    $(CC_C)  -o $(TARGETS) $^ -L/home/krishna/security_git/security/tlpi-book -ltlpi
+
+#here we are generting obj file for main program
+#For userdefined user file, we need to provide the include path of this headers using -I<dir> options
+$(OBJ): us_xfr_sv.c $(DEPS)
+    $(CC_C) $(CFLAGS) -c $< -I/home/krishna/security_git/security/tlpi-book/lib
+
+
+clean:
+    rm -f $(TARGETS)
+    rm -f *.o
+```
+### extra notes(trouble shooting)
+* C/C++ undefined reference to defined function
+  * The declaration and definition of insertLike are different
+  * you can get 'Undefined reference' linker errors when attempting to compile C code with g++, if you don't tell the compiler to use C linkage. [resloved with its help](https://stackoverflow.com/questions/4130434/c-undefined-reference-to-defined-function/4130454)
 * [http://man7.org/tlpi/code/BUILDING.html](http://man7.org/tlpi/code/BUILDING.html)
+* https://www3.ntu.edu.sg/home/ehchua/programming/cpp/gcc_make.html
