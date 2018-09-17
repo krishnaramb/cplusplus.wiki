@@ -24,10 +24,7 @@
 * The libraries referenced in this example for inclusion during linking are the _math library_ ("**m**") and the _thread library_ (**"pthread"**). They are found in `/usr/lib/libm.`a and `/usr/lib/libpthread.a`.
 * The GNU compiler now has the command line option `-pthread` while older versions of the compiler specify the pthread library explicitly with "`-lpthread`". Thus now you are more likely to see `gcc src-file.c -lm -pthread`
 
-### Static Libraries: (.a)
-* **How to generate a static library (object code archive file)**
-* How to generate a static library (object code archive file):
-
+### Static Libraries(.a): How to generate a static library (object code archive file):
 * **Compile:** `cc -Wall -c ctest1.c ctest2.c`
 * **Compiler options:**
   * `-Wall`: include warnings. See man page for warnings specified.
