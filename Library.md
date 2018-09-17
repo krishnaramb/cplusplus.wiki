@@ -127,6 +127,6 @@ clean:
 ### extra notes(trouble shooting)
 * **ERRORS**: _C/C++ undefined reference to defined function_
   * The declaration and definition of functions might be  different
-  * you can get '_Undefined reference_' **linker errors when attempting to compile C code with g++**, **if you don't tell the compiler to use C linkage**. [_resolved with its help_](https://stackoverflow.com/questions/4130434/c-undefined-reference-to-defined-function/4130454)
+  * you can get '_Undefined reference_' **linker errors when attempting to compile C code with g++**, **if you don't tell the compiler to use C linkage**.[_stackoverflow_](https://stackoverflow.com/questions/4130434/c-undefined-reference-to-defined-function/4130454)
 * [http://man7.org/tlpi/code/BUILDING.html](http://man7.org/tlpi/code/BUILDING.html)
 * https://www3.ntu.edu.sg/home/ehchua/programming/cpp/gcc_make.html
