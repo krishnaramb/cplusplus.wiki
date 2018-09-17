@@ -46,6 +46,12 @@ allocation.
 of a list or an associative container **do not move when new elements are inserted or other elements
 are erased.**:punch:
 
+* _**Ordered Associative Containers**_
+  - map
+  - multimap
+  - set
+  - multiset
+* All these Ordered Associative containers are usually implemented as **balanced binary trees** (usually _red-black trees_). :rose::revolving_hearts:
 ### Container Representation
 * In addition to what is needed to manipulate elements, such a ‘‘handle’’ will
 hold an allocator
