@@ -34,7 +34,7 @@
   * `cc -o executable-name prog.c libctest.a`
   * `cc -o executable-name prog.c -L/path/to/library-directory -lctest`
 * **Linking our Obj file with the library** :hibiscus::four_leaf_clover::rose::sparkling_heart::cupid:
-```
+  ```
   TARGETS=source
   OBJ = us_xfr_sv.o
   $(TARGETS): $(OBJ)
@@ -79,7 +79,18 @@
 * **The linker needs the libraries to resolve external references from other object files or libraries**
 * _The compiler and linker will not find the headers/libraries unless you set the appropriate options, which is not obvious for first-time user_
 * **For each of the headers used in your source** (_via #include directives_), **the compiler searches the so-called include-paths for these headers**
-* **The include-paths are specified via `-Idir` option** :hibiscus::cupid: (or environment variable CPATH).
+* **The include-paths are specified via `-Idir` option** :hibiscus::cupid: (or environment variable CPATH).eg
+  ```
+  #here we are generting obj file for main program
+  #For userdefined user file, we need to provide the include path of this headers using -I<dir> options
+  TARGETS=source
+  DEPS = us_xfr.h
+  OBJ = us_xfr_sv.o
+  CGFLAGS = -Wall -Werror -g -std=c99
+
+  $(OBJ): us_xfr_sv.c $(DEPS)
+      $(CC_C) $(CFLAGS) -c $< -I/home/krishna/security_git/security/tlpi-book/lib
+  ```
 * **Since the header's filename is known** (e.g., _iostream.h, stdio.h_), **the compiler only needs the directories** :revolving_hearts::fire:
 * **The linker searches the so-called library-paths for libraries needed to link the program into an executable.**
 * **The library-path is specified via `-Ldir` option**(uppercase 'L' followed by the directory path) (or environment variable LIBRARY_PATH) and in addition, **you also have to specify the library name**:punch::thumbsup:
