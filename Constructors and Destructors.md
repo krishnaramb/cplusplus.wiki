@@ -473,3 +473,134 @@ void user(Shape∗ p)
 * **Had Shape’s destructor not been virtual that delete would have failed to invoke the appropriate
 derived class destructor** (e.g., `˜Circle()`). That failure would cause the resources owned by the
 deleted object (if any) to be leaked.
+
+###  Constructor and member initializer list
+* In the definition of a constructor of a class, member initializer list specifies the initializers for direct and virtual base subobjects and non-static data members
+* The body of a function definition of any constructor, before the opening brace of the compound statement, may include the member initializer list, whose syntax is the colon character `:`, followed by the comma-separated list of one or more member-initializers
+
+### Initialization order
+* If the constructor is for the most-derived class, virtual base classes are initialized in the order in which they appear in depth-first left-to-right traversal of the base class declarations (left-to-right refers to the appearance in base-specifier lists)
+* Then, direct base classes are initialized in left-to-right order as they appear in this class's base-specifier list
+* Then, non-static data members are initialized in order of declaration in the class definition.
+* Finally, the body of the constructor is executed
+
+
+### when do we use Initializer list in C++
+* There are situations where initialization of data members inside constructor doesn’t work and Initializer List must be used. Following are such cases
+  - For initialization of non-static `const` data members. `const` data members must be initialized using Initializer List. Reason for initializing the `const` data member in initializer list is because no memory is allocated separately for `const` data member, it is folded in the symbol table due to which we need to initialize it in the initializer list
+  ```c++
+  #include<iostream>
+  using namespace std;
+
+  class Test {
+      const int t;
+  public:
+      Test(int t):t(t) {}  //Initializer list must be used
+      int getT() { return t; }
+  };
+
+  int main() {
+      Test t1(10);
+      cout<<t1.getT();
+      return 0;
+  }
+
+  /* OUTPUT:
+     10  
+  */
+```
+  - For initialization of reference members:
+  ```C++
+  // Initialization of reference data members
+  #include<iostream>
+  using namespace std;
+
+  class Test {
+      int &t;
+  public:
+      Test(int &t):t(t) {}  //Initializer list must be used
+      int getT() { return t; }
+  };
+
+  int main() {
+      int x = 20;
+      Test t1(x);
+      cout<<t1.getT()<<endl;
+      x = 30;
+      cout<<t1.getT()<<endl;
+      return 0;
+  }
+  /* OUTPUT:
+      20
+      30
+   */
+```
+
+  - For initialization of member objects which do not have default constructor:
+  ```c++
+  #include <iostream>
+  using namespace std;
+
+  class A {
+      int i;
+  public:
+      A(int );
+  };
+
+  A::A(int arg) {
+      i = arg;
+      cout << "A's Constructor called: Value of i: " << i << endl;
+  }
+
+  // Class B contains object of A
+  class B {
+      A a;
+  public:
+      B(int );
+  };
+
+  B::B(int x):a(x) {  //Initializer list must be used
+      cout << "B's Constructor called";
+  }
+
+  int main() {
+      B obj(10);
+      return 0;
+  }
+  /* OUTPUT:
+      A's Constructor called: Value of i: 10
+      B's Constructor called
+  */
+```
+  - For initialization of base class members
+```c++
+
+#include <iostream>
+using namespace std;
+
+class A {
+    int i;
+public:
+    A(int );
+}; 
+
+A::A(int arg) {
+    i = arg;
+    cout << "A's Constructor called: Value of i: " << i << endl;
+}
+
+// Class B is derived from A
+class B: A {
+public:
+    B(int );
+};
+
+B::B(int x):A(x) { //Initializer list must be used
+    cout << "B's Constructor called";
+}
+
+int main() {
+    B obj(10);
+    return 0;
+}
+```
