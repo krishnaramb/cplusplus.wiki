@@ -511,7 +511,7 @@ deleted object (if any) to be leaked.
 ```
   - For initialization of reference members:
 
-  ```C++
+  ```c++
   // Initialization of reference data members
   #include<iostream>
   using namespace std;
@@ -535,7 +535,9 @@ deleted object (if any) to be leaked.
       20
       30
    */
-```
+  ```
+
+
 
   - For initialization of member objects which do not have default constructor:
   ```c++
