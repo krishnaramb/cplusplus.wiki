@@ -456,7 +456,7 @@ class Circle {
   public:
     // ...
     void draw();
-    ˜Circle(); // overr ides ˜Shape()
+    ˜Circle(); // overrides ˜Shape()
     // ...
 };
 ```
@@ -510,6 +510,7 @@ deleted object (if any) to be leaked.
   */
 ```
   - For initialization of reference members:
+
   ```C++
   // Initialization of reference data members
   #include<iostream>
@@ -582,7 +583,7 @@ class A {
     int i;
 public:
     A(int );
-}; 
+};
 
 A::A(int arg) {
     i = arg;
