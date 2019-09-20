@@ -508,7 +508,7 @@ deleted object (if any) to be leaked.
   /* OUTPUT:
      10  
   */
-```
+  ```
   - For initialization of reference members:
 
   ```c++
