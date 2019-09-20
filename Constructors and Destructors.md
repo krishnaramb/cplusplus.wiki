@@ -576,6 +576,7 @@ deleted object (if any) to be leaked.
   */
 ```
 * For initialization of base class members
+
 ```c++
 #include <iostream>
 using namespace std;
