@@ -575,7 +575,7 @@ deleted object (if any) to be leaked.
       B's Constructor called
   */
 ```
-* For initialization of base class members
+  - For initialization of base class members
 
   ```c++
   #include <iostream>
