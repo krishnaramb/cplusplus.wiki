@@ -4,6 +4,35 @@
 * The Java Native Interface (JNI) is a Java layer that allows Java code running in the Java Virtual Machine (JVM) to call and be called by native applications and libraries written in other languages, such as C, C++, and assembly.
 * Developers use the JNI to write native methods to handle situations when an application cannot be written entirely in Java, such as when the standard Java class library does not support the platform-dependent features or program library
 
+
+
+
+
+### JNI Basics
+* JNI defines the following **JNI types in the _native system_** 👊 🍀 🌺  that correspond to Java types:
+  - **Java Primitives:** _jint, jbyte, jshort, jlong, jfloat, jdouble, jchar, jboolean for Java Primitive of int, byte, short, long, float, double, char and boolean, respectively_
+  - **Java Reference Types**:
+    - **jobject**  👊 for **java.lang.Object**. It also defines the following sub-type
+    - jclass for java.lang.Class
+    - jstring for java.lang.String.
+    - jthrowable for java.lang.Throwable
+    - jarray for Java array.
+  **Java array is a reference type with eight primitive array and one Object array. Hence, there are eight array of primitives jintArray, jbyteArray, jshortArray, jlongArray, jfloatArray, jdoubleArray, jcharArray and jbooleanArray; and one object array jobjectArray**
+
+
+* **The native functions receives argument in the above JNI types and returns a value in the JNI type (such as jstring, jintArray)** 🌺
+
+* **However, native functions operate on their own native types (such as C-string, C's int[])**. Hence, there is a need to convert (or transform) between **JNI types and the native types**.
+
+* **The native programs:**
+  - [x] Receive the arguments in JNI type (passed over by the Java program).
+  - [x] For reference JNI type, convert or copy the arguments to local native types, e.g., jstring to a C-string, jintArray to C's int[], and so on. Primitive JNI types such as jint and jdouble do not need conversion and can be operated directly.
+  - [x] Perform its operations, in local native type.
+  - [x] Create the returned object in JNI type, and copy the result into the returned object.
+  - [x] Return.
+
+
+
 ### How the JNI works
 * In the JNI, native functions are implemented in a separate .c or .cpp file. (C++ provides a slightly cleaner interface with the JNI.)
 * **When the JVM invokes the function, it passes a JNIEnv pointer, a jobject pointer, and any Java arguments declared by the Java method**🍀
