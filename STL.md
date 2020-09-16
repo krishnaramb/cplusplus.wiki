@@ -150,7 +150,7 @@ without reallocation) makes growth through `push_back()` reasonably efficient: *
 allocation operation each time we add an element, but only every time we exceed capacity**:punch::heart:
 
 
-### Different ways to initialize a vector
+### Different ways to initialize a vector 👊
 * **Initializing by pushing values one by one**
   ```c++
   // Create an empty vector
@@ -197,7 +197,7 @@ using namespace std;
 
 int main()
 {
-    vector<int> vect1{ 10, 20, 30 }; 
+    vector<int> vect1{ 10, 20, 30 };
     vector<int> vect2(vect1.begin(), vect1.end());
 
     for (int x : vect2)
