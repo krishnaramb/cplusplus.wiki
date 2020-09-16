@@ -31,7 +31,71 @@
   - [x] Create the returned object in JNI type, and copy the result into the returned object.
   - [x] Return.
 
+* The most confusing and challenging task in JNI programming is the conversion (or transformation) between JNI reference types (such as jstring, jobject, jintArray, jobjectArray) and native types (C-string, int[]). The JNI Environment interface provides many functions to do the conversion.
+* JNI is a C interface, which is not object-oriented. It does not really pass the objects.
 
+
+
+### Creating Objects and Object Arrays
+* You can construct `jobject` and `jobjectArray` inside the native code, via `NewObject()` and `newObjectArray()` functions, and pass them back to the Java program.
+
+#### Callback the Constructor to Create a New Java Object in the Native Code
+
+* **Callback the constructor is similar to calling back method. First, get the Method ID of the constructor by passing "<init>" as the method name and "V" as the return-type. You can then use methods like `NewObject()` to call the constructor to create a new java object.**
+
+
+### Local and global references
+* **The class references, field IDs, and method IDs are guaranteed valid until the class is unloaded. Classes are only unloaded if all classes associated with a ClassLoader can be garbage collected, which is rare but will not be impossible in Android.**
+* Note however that the `jclass` is a class reference and must be protected with a call to '**NewGlobalRef**'
+
+
+* Every argument passed to a native method, and almost every object returned by a JNI function is a "**local reference**". This means that it's valid for the duration of the current native method in the current thread. **Even if the object itself continues to live on after the native method returns, the reference is not valid**.
+
+* This applies to all sub-classes of jobject, including jclass, jstring, and jarray. (The runtime will warn you about most reference mis-uses when extended JNI checks are enabled.
+
+* **The only way to get non-local references is via the functions `NewGlobalRef` and NewWeakGlobalRef.**
+
+* If you want to hold on to a reference for a longer period, you must use a "global" reference. The `NewGlobalRef` function takes the local reference as an argument and returns a global one. The global reference is guaranteed to be valid until you call `DeleteGlobalRef`.
+
+
+* This pattern is commonly used when caching a `jclass` returned from `FindClass`, e.g.:
+```c++
+jclass localClass = env->FindClass("MyClass");
+jclass globalClass = reinterpret_cast<jclass>(env->NewGlobalRef(localClass));
+```
+* why do we need to delete the local ref. [look here](http://journals.ecs.soton.ac.uk/java/tutorial/native1.1/implementing/refs.html)
+
+
+### JavaVM and JNIEnv
+* The JavaVM provides the "invocation interface" functions, which allow you to create and destroy a JavaVM. In theory you can have multiple JavaVMs per process, but Android only allows one
+
+* The JNIEnv provides most of the JNI functions. Your native functions all receive a JNIEnv as the first argument
+
+* **The JNIEnv is used for thread-local storage. For this reason, you cannot share a JNIEnv between threads.** 👊 👊
+
+* **If a piece of code has no other way to get its `JNIEnv`, you should share the `JavaVM`, and use `GetEnv` to discover the thread's `JNIEnv`** 🙏 . (Assuming it has one; see `AttachCurrentThread` below.)
+
+
+### threads
+* All threads are Linux threads, scheduled by the kernel. They're usually started from managed code (using `Thread.start()`), but they can also be created elsewhere and then attached to the `JavaVM`. For example, a thread started with `pthread_create()` or `std::thread` can be attached using the `AttachCurrentThread()` or `AttachCurrentThreadAsDaemon()` functions. **Until a thread is attached, it has no `JNIEnv`, and cannot make JNI calls.** 👊 👊
+
+* **The JNI interface pointer (`JNIEnv`) is valid only in the current thread**.
+
+* Should another thread need to access the Java VM, it must first call `AttachCurrentThread()` to attach itself to the VM and obtain a JNI interface pointer. 👊
+
+* **Once attached to the VM, a native thread works just like an ordinary Java thread running inside a native method.**  
+
+* **The native thread remains attached to the VM until it calls `DetachCurrentThread()` to detach itself.**
+
+* The attached thread should have enough stack space to perform a reasonable amount of work. The allocation of stack space per thread is operating system-specific. For example, using pthreads, the stack size can be specified in the pthread_attr_t argument to pthread_create
+
+* Attaching a natively-created thread causes a `java.lang.Thread` object to be constructed and added to the "main" ThreadGroup, 👊 making it visible to the debugger. Calling `AttachCurrentThread()` on an already-attached thread is a no-op.
+
+* why do we need to call AttachCurrentThread() is explained [**HERE**](http://jnicookbook.owsiak.org/recipe-no-027/)
+
+###   Passing Arguments and Result between Java & Native Programs
+* Passing Primitives
+* Passing Java primitives is straight forward. A `jxxx` type is defined in the native system, i.e,. `jint`, `jbyte`, `jshort`, `jlong`, `jfloat`, `jdouble`, `jchar` and `jboolean` for each of the Java's primitives `int`, `byte`, `short`, `long`, `float`, `double`, `char` and `boolean`, respectively.
 
 ### How the JNI works
 * In the JNI, native functions are implemented in a separate .c or .cpp file. (C++ provides a slightly cleaner interface with the JNI.)
