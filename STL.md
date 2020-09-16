@@ -208,7 +208,7 @@ int main()
 ```
 
 ### How to initialize a 2D vector 👊 👊
-*  we can initialize 2D vector of N rows and M column, with a value 0 as below using a constructor
+*  we can initialize 2D vector of N rows and M column, with a value 0 as below using a **constructor**🌹 💞
 ```c++
 vector<vector<int>> v; // creates an empty two dimensional vector of ints.
 ```
@@ -225,9 +225,7 @@ vector<vector<int>> matrix(ROW, vector<int>(COL, default_value));
  //if the default value is not given, it is filled with 0s
 vector<vector<int>>matrix(ROW, vector<int>(COL))
 ```
-```
-vector<vector<int>>
-```
+
 ```c++
 #include<bits/stdc++.h>
 using namespace std;
