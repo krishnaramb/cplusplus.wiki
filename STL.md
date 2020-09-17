@@ -250,9 +250,9 @@ return 0;
 ```
 
 ### what is lambda function or lambda expression
-A lambda expression, sometimes also referred to as a lambda function or (strictly speaking incorrectly, but colloquially) as a lambda, is a simplified notation for defining and using an anonymous function object
+A lambda expression, sometimes also referred to as a lambda function or (strictly speaking incorrectly, but colloquially) as a lambda, is a simplified notation _**for defining and using an anonymous function object**_
 
-* This is particularly useful when we want to pass an operation as an argument to an algorithm
+* This is particularly useful when we want **to pass an operation as an argument** to an algorithm
 
 * In the context of graphical user interfaces (and elsewhere), such operations are often referred to as **callbacks**
 
@@ -262,3 +262,4 @@ A lambda expression, sometimes also referred to as a lambda function or (strictl
 *  An optional _mutable specifier_, indicating that the lambda expression’s body may modify the state of the lambda (i.e., change the lambda’s copies of variables captured by value)
 * An optional _noexcept_ specifier
 * An optional _return type_ declaration of the form −> type
+* good tutorial at [https://www.youtube.com/watch?v=482weZjwVHY](https://www.youtube.com/watch?v=482weZjwVHY)
