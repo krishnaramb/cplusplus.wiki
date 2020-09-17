@@ -248,3 +248,17 @@ int main(){
 return 0;
 }
 ```
+
+### what is lambda function or lambda expression
+A lambda expression, sometimes also referred to as a lambda function or (strictly speaking incorrectly, but colloquially) as a lambda, is a simplified notation for defining and using an anonymous function object
+
+* This is particularly useful when we want to pass an operation as an argument to an algorithm
+
+* In the context of graphical user interfaces (and elsewhere), such operations are often referred to as **callbacks**
+
+### Parts of lambda expression
+* A possibly empty _capture list_, specifying what names from the definition environment can be used in the lambda expression’s body, and whether those are copied or accessed by reference. The capture list is delimited by `[]`
+* An optional _parameter list_, specifying what arguments the lambda expression requires. The parameter list is delimited by `()`
+*  An optional _mutable specifier_, indicating that the lambda expression’s body may modify the state of the lambda (i.e., change the lambda’s copies of variables captured by value)
+* An optional _noexcept_ specifier
+* An optional _return type_ declaration of the form −> type
