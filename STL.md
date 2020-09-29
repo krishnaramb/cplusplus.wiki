@@ -263,3 +263,31 @@ A lambda expression, sometimes also referred to as a lambda function or (strictl
 * An optional _noexcept_ specifier
 * An optional _return type_ declaration of the form −> type
 * good tutorial at [https://www.youtube.com/watch?v=482weZjwVHY](https://www.youtube.com/watch?v=482weZjwVHY)
+
+
+
+### map
+Writing code to look up a name in a list of `(name,number)` pairs is quite tedious. **In addition, a linear search is inefficient for all but the shortest lists**. The standard library offers a search tree (_a redblack tree_) called **map**: 👊 👊
+
+![pointer](images/7_map.PNG)
+
+In other contexts, _**a map is known as an associative array or a dictionary**_ 🌺. **It is implemented as a balanced binary tree** 🌹
+
+**The standard-library map is a container of pairs of values optimized for lookup**. We can use the same initializer as for `vector` and `list`.
+```c++
+map<string,int> phone_book {
+  {"David Hume",123456},
+  {"Karl Popper",234567},
+  {"Ber trand Ar thur William Russell",345678}
+};
+```
+When indexed by a value of its first type (called the key), a map returns the corresponding value of
+the second type (called the value or the mapped type).
+
+
+```c++
+int get_number(const string& s)
+{
+return phone_book[s];
+}
+```
