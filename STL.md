@@ -288,6 +288,7 @@ the second type (called the value or the mapped type).
 ```c++
 int get_number(const string& s)
 {
-return phone_book[s];
+  return phone_book[s];
 }
 ```
+_**The cost of a map lookup is `O(log(n))` where n is the number of elements in the map.**_
