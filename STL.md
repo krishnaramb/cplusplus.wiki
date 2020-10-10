@@ -265,7 +265,7 @@ A lambda expression, sometimes also referred to as a lambda function or (strictl
 * good tutorial at [https://www.youtube.com/watch?v=482weZjwVHY](https://www.youtube.com/watch?v=482weZjwVHY)
 
 ### Priority_Queue
-* Refer to [THIS EXAMPLE](https://github.com/krishnaramb/cplusplus.wiki.git) for priority queue and how to use comparators.
+* Refer to [THIS EXAMPLE](https://github.com/krishnaramb/goog_prep/tree/master/coding_practice/heap/cplusplus_priority_queue_test) for priority queue and how to use comparators.
 * Refer [http://fusharblog.com/3-ways-to-define-comparison-functions-in-cpp/](http://fusharblog.com/3-ways-to-define-comparison-functions-in-cpp/) for different ways to create a comparator
 
 ### map
