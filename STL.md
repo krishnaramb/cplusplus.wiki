@@ -268,7 +268,7 @@ A lambda expression, sometimes also referred to as a lambda function or (strictl
 * Refer to [THIS EXAMPLE](https://github.com/krishnaramb/goog_prep/tree/master/coding_practice/heap/cplusplus_priority_queue_test) for priority queue and how to use comparators.
 * Refer [http://fusharblog.com/3-ways-to-define-comparison-functions-in-cpp/](http://fusharblog.com/3-ways-to-define-comparison-functions-in-cpp/) for different ways to create a comparator
 
-### map
+### Map
 Writing code to look up a name in a list of `(name,number)` pairs is quite tedious. **In addition, a linear search is inefficient for all but the shortest lists**. The standard library offers a search tree (_a redblack tree_) called **map**: 👊 👊
 
 ![pointer](images/7_map.PNG)
@@ -276,6 +276,9 @@ Writing code to look up a name in a list of `(name,number)` pairs is quite tedio
 In other contexts, _**a map is known as an associative array or a dictionary**_ 🌺. **It is implemented as a balanced binary tree** 🌹
 
 **The standard-library map is a container of pairs of values optimized for lookup**. We can use the same initializer as for `vector` and `list`.
+
+No two mapped values can have same key values.
+
 ```c++
 map<string,int> phone_book {
   {"David Hume",123456},
@@ -283,8 +286,7 @@ map<string,int> phone_book {
   {"Ber trand Ar thur William Russell",345678}
 };
 ```
-When indexed by a value of its first type (called the key), a map returns the corresponding value of
-the second type (called the value or the mapped type).
+When indexed by a value of its first type (called the **key**), a map returns the corresponding value of the second type (called the **value** or the **mapped type**).
 
 
 ```c++
@@ -293,4 +295,52 @@ int get_number(const string& s)
   return phone_book[s];
 }
 ```
-_**The cost of a map lookup is `O(log(n))` where n is the number of elements in the map.**_
+_**The cost of a map lookup is `O(log(n))` where n is the number of elements in the map.**_. _It is because the internal implementation of map is done using a balanced binary tree (Red-Black Tree)_ :punch: :punch:
+
+### Basic functions of map
+* `begin()` – Returns an iterator to the first element in the map
+* `end()` – Returns an iterator to the theoretical element that follows last element in the map
+* `size()` – Returns the number of elements in the map
+* `max_size()` – Returns the maximum number of elements that the map can hold
+* `empty()` – Returns whether the map is empty
+* `insert(keyvalue, mapvalue)` – Adds a new element to the map
+* `erase(iterator position)` – Removes the element at the position pointed by the iterator
+* `erase(const g)`– Removes the key value ‘g’ from the map
+* `clear()` – Removes all the elements from the ma
+* `find()` is used to search for the key-value pair and accepts the **“key”** in its argument to find it. This function **returns the pointer to the element if the element is found**:punch: :punch:, else **it returns the pointer pointing to the last position of map** i.e **“map.end()”** .
+
+### map vs unordered_map
+* When it comes to efficiency, there is a huge difference between maps and unordered maps.
+
+  |description| map             | unordered_map |  
+  |---|---|---|
+  |Ordering        | increasing  order<br> (by default)  | no ordering|
+  |Implementation  | Self balancing BST<br> like Red-Black Tree  | Hash Table|
+  search time     | log(n)              | O(1) -> Average <br>O(n) -> Worst Case
+  Insertion time  | log(n) + Rebalance  | Same as search
+  Deletion time   | log(n) + Rebalance  | Same as search
+  |   |  
+### **use std::map when** :punch: :punch:
+* You need ordered data.
+* You would have to print/access the data (in sorted order).
+* You need **predecessor/successor** of elements.
+
+### Use std::unordered_map when
+* You need to keep count of some data (Example – strings) and no ordering is required.
+* You need **single element access** i.e. **no traversal**
+
+### unordered_map vs unordered_set :
+In unordered_set, we have only key, no value, these are mainly used to see presence/absence in a set. For example, consider the problem of counting frequencies of individual words. We can’t use unordered_set (or set) as we can’t store counts.
+
+### Advantages of BST over Hash Table
+* Hash Table supports following operations in Θ(1) time.
+1) Search
+2) Insert
+3) Delete
+* The time complexity of above operations in a self-balancing Binary Search Tree (BST) (like Red-Black Tree, AVL Tree, Splay Tree, etc) is `O(Logn)`.
+
+* So Hash Table seems to beating BST in all common operations. When should we prefer BST over Hash Tables
+* Its because of the following reasons
+  - We can get all keys in sorted order by just doing In-order Traversal  BST. This is not a natural operation in Hash Tables and requires extra efforts.
+  - Doing order statistics, finding closest lower and greater elements, doing range queries are easy to do with BSTs. Like sorting, these operations are not a natural operation with Hash Tables
+  - BSTs are easy to implement compared to hashing, we can easily implement our own customized BST. To implement Hashing, we generally rely on libraries provided by programming languages.
