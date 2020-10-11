@@ -329,6 +329,9 @@ _**The cost of a map lookup is `O(log(n))` where n is the number of elements in 
 * You need to keep count of some data (Example – strings) and no ordering is required.
 * You need **single element access** i.e. **no traversal**
 
+### find() and count() function
+* **Count elements with a specific key** searches the container for elements whose key is `k` and returns the `number of elements found`. **Because unordered_map/map containers do not allow for duplicate keys, this means that the function actually returns `1` if an element with that key exists in the container, and zero otherwise**.
+
 ### unordered_map vs unordered_set :
 In unordered_set, we have only key, no value, these are mainly used to see presence/absence in a set. For example, consider the problem of counting frequencies of individual words. We can’t use unordered_set (or set) as we can’t store counts.
 
