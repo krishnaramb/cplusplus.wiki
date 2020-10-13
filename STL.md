@@ -179,7 +179,7 @@ using namespace std;
 
 int main()
 {
-    vector<int> vect{ 10, 20, 30 };
+    vector<int> vect{ 10, 20, 30 }; //initializer list
 
     for (int x : vect)
         cout << x << " ";
@@ -198,8 +198,9 @@ using namespace std;
 int main()
 {
     vector<int> vect1{ 10, 20, 30 };
-    vector<int> vect2(vect1.begin(), vect1.end());
-
+    vector<int> vect2(vect1.begin(), vect1.end());// note range is [ )
+    // whenever the range is mentioned, either in insert() or any others it
+    //  is [ ). i.e. the second value of the range is not inclusive
     for (int x : vect2)
         cout << x << " ";
 
