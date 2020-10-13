@@ -248,6 +248,50 @@ int main(){
 return 0;
 }
 ```
+### const vector and const iterators
+* For the function like below, you need to use the const_iterator
+
+```c++
+int main()
+  {
+  vector<int> vect{1,3,4,4};
+  vect[2] = 30; //vect[2] is the l-value
+  vector<int>::iterator iter1 = vect.begin();
+  *iter1 = 20; // you can change the value using iter1 variable
+
+  const vector<int> cvect{1,3,4,4};
+  // cvect[2] = 30; //Illegal: cvect[2] is r-value and not the modifiable l-value
+  // vector<int>::iterator iter = cvect.begin();  //Illegal: you can't assign read only
+                                              // memory pointer to read/write pointer
+
+  vector<int>::const_iterator iter; // you can have it uninitialized because variable itself
+                                    // is not const, only memory pointed by it is constant
+
+  iter = cvect.begin();
+  // *iter = 20; //Illegal: iter is constant and you can't change the value
+
+  // you can have const_iterator for non-const vector as well
+  vector<int>::const_iterator citer = vect.begin();
+  // now you can't change the value of vect using citer variable
+  // *citer = 20; //Illegal: citer points to read only memory
+
+  // vector<int>::iterator iter2 = vect.cbegin(); // Illegal: cbegin() returns read-only iterator
+  vector<int>::const_iterator iter2 = vect.cbegin(); // Illegal: cbegin() returns read-only iterator
+
+
+  // since cvect is already const, there is no difference if you did cbegin() or begin().
+  // In both case, it will give you read-only memory location pointer
+
+  // vector<int> iter3 = cvect.cbegin(); // Illegal even if cvect is not const
+
+}
+
+```
+you can't change the vector using constant iterator. I think you don't need to assign it while you create this iterator because the iter variable is not
+constant but the memory pointed by iter is read only.
+
+* Do you need to have cbegin() when you already have const vector??
+
 
 ### what is lambda function or lambda expression
 A lambda expression, sometimes also referred to as a lambda function or (strictly speaking incorrectly, but colloquially) as a lambda, is a simplified notation _**for defining and using an anonymous function object**_
