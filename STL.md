@@ -287,10 +287,55 @@ int main()
 }
 
 ```
-you can't change the vector using constant iterator. I think you don't need to assign it while you create this iterator because the iter variable is not
-constant but the memory pointed by iter is read only.
+Do you need to have cbegin() when you already have const vector??
 
-* Do you need to have cbegin() when you already have const vector??
+### How to insert element in vector at specific position
+Vector provides different overloaded version of member function insert() , to insert one or more elements in between existing elements.
+
+### Inserting a single element at specific position in vector
+```c++
+iterator insert (const_iterator pos, const value_type& val);
+```
+
+```c++
+std::vector<int> vecOfNums { 1, 4, 5, 22, 33, 2, 11, 89, 49 };
+// Create Iterator pointing to 4th Position
+auto itPos = vecOfNums.begin() + 4;
+// Insert element with value 9 at 4th Position in vector
+auto newIt = vecOfNums.insert(itPos, 9);
+//vector's content: 1 , 4 , 5 , 22 , 9 , 33 , 2 , 11 , 89 , 49
+```
+As in vector all elements are stored at continuous memory locations, so inserting an element in between will cause all the elements in right to shift or complete reallocation of all elements.
+
+### Inserting multiple elements or a range at specific position in vector
+Some times we encounter a situation where we want to insert multiple elements in vector at specific position. These multiple elements can from another vector , array or any other container.
+
+```c++
+iterator insert (const_iterator pos, InputIterator first, InputIterator last);
+```
+It inserts the elements in range from `[first, end)` before iterator position `pos` and returns the iterator pointing to position first newly added element.
+
+```c++
+std::vector<std::string> vec1 { "at" , "hello", "hi", "there", "where", "now", "is", "that" };
+std::vector<std::string> vec2 { "one" , "two", "two" };
+// Insert all the elements in vec2 at 3rd position in vec1
+auto iter = vec1.insert(vec1.begin() + 3, vec2.begin(), vec2.end());
+//content: at , hello , hi , one , two , two , there , where , now , is , that ,
+```
+### Inserting multiple elements using Initializer list
+```c++
+iterator insert (const_iterator position, initializer_list<value_type> list);
+```
+
+It copies all the elements in given initializer list before given iterator position `pos` and also returns the iterator of first of the newly added elements.
+Suppose we have vector of int i.e.
+
+```c++
+std::vector<int> vecOfInts { 1, 4, 5, 22, 33, 2, 11, 89, 49 };
+// Insert all elements from initialization_list to vector at 3rd position
+auto iter2 = vecOfInts.insert(vecOfInts.begin() + 3, {34,55,66,77});
+//contents: 1 , 4 , 5 , 34 , 55 , 66 , 77 , 22 , 33 , 2 , 11 , 89 , 49
+```
 
 
 ### what is lambda function or lambda expression
