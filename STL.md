@@ -337,8 +337,34 @@ std::vector<int> vecOfInts { 1, 4, 5, 22, 33, 2, 11, 89, 49 };
 auto iter2 = vecOfInts.insert(vecOfInts.begin() + 3, {34,55,66,77});
 //contents: 1 , 4 , 5 , 34 , 55 , 66 , 77 , 22 , 33 , 2 , 11 , 89 , 49
 ```
+### pair
+* pair is the struct defined in <utility> header
+* It stores two values. These values may or may not be same data type
+* The first element of the pair is referenced as "first" and the second element of pair is referred as "second".
+* Pair provides a way to store two heterogeneous objects as a single unit.
+* The array of objects allocated in a map or hash_map are of type ‘pair’ by default in which all the ‘first’ elements are unique keys associated with their ‘second’ value objects.
+```c++
+pair (data_type1, data_type2) Pair_name;
+```
 
+```c++
+int main()
+{
+    pair<int, int> pr1{1,3}; //initialization
 
+    pair<int, int> pr2(make_pair(3,4));
+
+    cout<<pr1.first<<"\t"<<pr1.second;
+    cout <<endl;
+    cout<<pr2.first<<"\t"<<pr2.second;
+    cout <<endl;
+
+}
+/*
+1       3
+3       4
+*/
+```
 ### what is lambda function or lambda expression
 A lambda expression, sometimes also referred to as a lambda function or (strictly speaking incorrectly, but colloquially) as a lambda, is a simplified notation _**for defining and using an anonymous function object**_
 
