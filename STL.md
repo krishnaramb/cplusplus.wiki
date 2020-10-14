@@ -337,12 +337,12 @@ std::vector<int> vecOfInts { 1, 4, 5, 22, 33, 2, 11, 89, 49 };
 auto iter2 = vecOfInts.insert(vecOfInts.begin() + 3, {34,55,66,77});
 //contents: 1 , 4 , 5 , 34 , 55 , 66 , 77 , 22 , 33 , 2 , 11 , 89 , 49
 ```
-### pair
-* pair is the struct defined in <utility> header
-* It stores two values. These values may or may not be same data type
-* The first element of the pair is referenced as "first" and the second element of pair is referred as "second".
+### Pair
+* pair is the `struct` defined in `<utility>` header
+* **It stores two values.** These values **may or may not be same data type**
+* The first element of the pair is referenced as "first" and the second element of pair is referred as "second". **`first` and `second` are the member variables of the pair `struct`.**
 * Pair provides a way to store two heterogeneous objects as a single unit.
-* The array of objects allocated in a map or hash_map are of type ‘pair’ by default in which all the ‘first’ elements are unique keys associated with their ‘second’ value objects.
+* The array of objects allocated in a `map` or `hash_map` are of type `pair` by default in which all the `first` elements are unique keys associated with their `second` value objects.
 ```c++
 pair (data_type1, data_type2) Pair_name;
 ```
