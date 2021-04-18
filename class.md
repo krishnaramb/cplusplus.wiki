@@ -86,10 +86,7 @@ public:
 
 ```
 ### Polymorphism
-_Polymorphism_ means “many shapes.” It refers to the ability of one object to have many
-types. If we have a function that expects a Vehicle object, we can safely pass it a Car
-object, because every Car is also a Vehicle. Likewise for references and pointers: anywhere
-you can use a `Vehicle *`, you can use a `Car *`.
+_Polymorphism_ means “many shapes.” It refers to the _**ability of one object to have many types**_.:revolving_hearts: :punch: If we have a function that expects a Vehicle object, we can safely pass it a Car object, because every Car is also a Vehicle. Likewise for references and pointers: anywhere you can use a `Vehicle *`, you can use a `Car *`.
 
 Q. what is output of the following code for function overriding?
 ```C++
