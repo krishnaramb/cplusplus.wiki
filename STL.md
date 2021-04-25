@@ -207,6 +207,41 @@ int main()
     return 0;
 }
 ```
+You cannot do
+```c++
+vector<string> name(5); //error in these 2 lines
+vector<int> val(5,0);
+```
+in a class outside of a method. It will throw out compilation error `expected identifier before numeric constant`.  
+You can initialize the data members at the point of declaration, _**but not with `()` brackets:**_   :rose:
+```c++
+class Foo {
+    vector<string> name = vector<string>(5);
+    vector<int> val{vector<int>(5,0)};
+};
+```
+Below code also thows out error due to the same reason
+
+```c++
+class Solution {
+private:
+    vector<vector<bool>> visited((300, vector<bool>(300, false));
+    int n;
+    int m;
+public:
+
+```
+
+Insead if we do the following,it works.
+```c++
+class Solution {
+private:
+    vector<vector<bool>> visited{(300, vector<bool>(300, false))};
+    int n;
+    int m;
+public:
+
+```
 
 ### How to initialize a 2D vector 👊 👊
 *  we can initialize 2D vector of N rows and M column, with a value 0 as below using a **constructor**🌹 💞
@@ -249,6 +284,8 @@ int main(){
 return 0;
 }
 ```
+
+
 ### const vector and const iterators
 * For the function like below, you need to use the const_iterator
 
