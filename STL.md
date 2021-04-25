@@ -207,12 +207,14 @@ int main()
     return 0;
 }
 ```
-You cannot do
+👊 **You cannot do**
 ```c++
 vector<string> name(5); //error in these 2 lines
 vector<int> val(5,0);
 ```
-in a class outside of a method. It will throw out compilation error `expected identifier before numeric constant`.  
+in a class outside of a method. It will throw out compilation error `expected identifier before numeric constant`.
+
+
 You can initialize the data members at the point of declaration, _**but not with `()` brackets:**_   :rose:
 ```c++
 class Foo {
@@ -220,7 +222,7 @@ class Foo {
     vector<int> val{vector<int>(5,0)};
 };
 ```
-Below code also thows out error due to the same reason
+👊 **Below code also throws out error due to the same reason**
 
 ```c++
 class Solution {
@@ -232,7 +234,7 @@ public:
 
 ```
 
-Insead if we do the following,it works.
+**Instead, if we do the following,it works.** 🌹
 ```c++
 class Solution {
 private:
