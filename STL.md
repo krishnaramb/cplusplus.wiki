@@ -207,12 +207,12 @@ int main()
     return 0;
 }
 ```
-👊 **You cannot do**
+👊 _**You cannot do**_
 ```c++
 vector<string> name(5); //error in these 2 lines
 vector<int> val(5,0);
 ```
-in a class outside of a method. It will throw out compilation error `expected identifier before numeric constant`.
+_**in a class outside of a method.**_ 👊 It will throw out compilation error `expected identifier before numeric constant`.
 
 
 You can initialize the data members at the point of declaration, _**but not with `()` brackets:**_   :rose:
