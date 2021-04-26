@@ -383,7 +383,7 @@ auto iter2 = vecOfInts.insert(vecOfInts.begin() + 3, {34,55,66,77});
 * Pair provides a way to store two heterogeneous objects as a single unit.
 * The array of objects allocated in a `map` or `hash_map` are of type `pair` by default in which all the `first` elements are unique keys associated with their `second` value objects.
 ```c++
-pair (data_type1, data_type2) Pair_name;
+pair <data_type1, data_type2> Pair_name;
 ```
 
 ```c++
