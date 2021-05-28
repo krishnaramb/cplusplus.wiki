@@ -376,6 +376,31 @@ std::vector<int> vecOfInts { 1, 4, 5, 22, 33, 2, 11, 89, 49 };
 auto iter2 = vecOfInts.insert(vecOfInts.begin() + 3, {34,55,66,77});
 //contents: 1 , 4 , 5 , 34 , 55 , 66 , 77 , 22 , 33 , 2 , 11 , 89 , 49
 ```
+### `lower_bound()` method
+The `lower_bound()` method in C++ is used to return an iterator pointing to the first element in the range [first, last) which has a value not less than `val`. **This means that the function returns the index of the next smallest number just greater than or equal to that number.** If there are multiple values that are equal to `val`, `lower_bound()` returns the index of the first such value.
+**The elements in the range shall already be sorted or at least partitioned with respect to val.**
+```c++
+  std::vector<int> v{ 10, 20, 30, 30, 30, 40, 50 };
+// std :: lower_bound
+ low1 = std::lower_bound(v.begin(), v.end(), 30);
+ low2 = std::lower_bound(v.begin(), v.end(), 35);
+ low3 = std::lower_bound(v.begin(), v.end(), 55);
+ // Printing the lower bounds
+std::cout
+    << "\nlower_bound for element 30 at position : "
+    << (low1 - v.begin());
+std::cout
+    << "\nlower_bound for element 35 at position : "
+    << (low2 - v.begin());
+std::cout
+    << "\nlower_bound for element 55 at position : "
+    << (low3 - v.begin());
+
+    // lower_bound for element 30 at position : 2
+    // lower_bound for element 35 at position : 5
+    // lower_bound for element 55 at position : 7
+```
+_**Time Complexity:**_  The number of comparisons performed is logarithmic. 🌹 🌺
 ### Pair
 * pair is the `struct` defined in `<utility>` header
 * **It stores two values.** These values **may or may not be same data type**
