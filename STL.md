@@ -401,6 +401,27 @@ std::cout
     // lower_bound for element 55 at position : 7
 ```
 _**Time Complexity:**_  The number of comparisons performed is logarithmic. 🌹 🌺
+
+###  std::vector::swap
+Exchanges the content of the container by the content of `x`, which is another vector object of the same type. Sizes may differ.
+
+After the call to this member function, the elements in this container are those which were in `x` before the call, and the elements of `x` are those which were in this. All iterators, references and pointers remain valid for the swapped objects.
+
+```c++
+std::vector<int> foo (3,100);   // three ints with a value of 100
+std::vector<int> bar (5,200);   // five ints with a value of 200
+
+foo.swap(bar);
+```
+
+### std::set::swap
+```c++
+int myints[]={12,75,10,32,20,25};
+std::set<int> first (myints,myints+3);     // 10,12,75
+std::set<int> second (myints+3,myints+6);  // 20,25,32
+
+first.swap(second);
+```
 ### Pair
 * pair is the `struct` defined in `<utility>` header
 * **It stores two values.** These values **may or may not be same data type**
@@ -429,6 +450,8 @@ int main()
 3       4
 */
 ```
+
+
 ### what is lambda function or lambda expression
 A lambda expression, sometimes also referred to as a lambda function or (strictly speaking incorrectly, but colloquially) as a lambda, is a simplified notation _**for defining and using an anonymous function object**_
 
