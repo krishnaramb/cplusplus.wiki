@@ -538,6 +538,26 @@ _**The cost of a map lookup is `O(log(n))` where n is the number of elements in 
 ### unordered_map vs unordered_set :
 In unordered_set, we have only key, no value, these are mainly used to see presence/absence in a set. For example, consider the problem of counting frequencies of individual words. We can’t use unordered_set (or set) as we can’t store counts.
 
+### how to retrieve all key-values from map
+* Using Iterator
+  ```c++
+  std::map<int, int> m;
+  std::vector<int> key, value;
+  for(std::map<int,int>::iterator it = m.begin(); it != m.end(); ++it) {
+    key.push_back(it->first);
+    value.push_back(it->second);
+    std::cout << "Key: " << it->first << std::endl();
+    std::cout << "Value: " << it->second << std::endl();
+  }
+```
+* Using for-each statement
+  ```c++
+  std::map<int,int> mapints;
+  std::vector<int> vints;
+  for(auto const& imap: mapints)
+      vints.push_back(imap.first);
+  ```
+
 ### Advantages of BST over Hash Table
 * Hash Table supports following operations in Θ(1) time.
 1) Search
