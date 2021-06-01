@@ -422,6 +422,18 @@ std::set<int> second (myints+3,myints+6);  // 20,25,32
 
 first.swap(second);
 ```
+
+### how can you insert elements in the front of a vector
+* one good way is to use the insert method
+```c++
+vector<int> vect{1,2,3};
+vector<int>v;
+
+for(auto x: vect)
+  v.insert(v.begin(), x); // x can come from map or from anyother source
+
+```
+
 ### Pair
 * pair is the `struct` defined in `<utility>` header
 * **It stores two values.** These values **may or may not be same data type**
