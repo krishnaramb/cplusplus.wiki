@@ -388,6 +388,64 @@ std::vector<int> vecOfInts { 1, 4, 5, 22, 33, 2, 11, 89, 49 };
 auto iter2 = vecOfInts.insert(vecOfInts.begin() + 3, {34,55,66,77});
 //contents: 1 , 4 , 5 , 34 , 55 , 66 , 77 , 22 , 33 , 2 , 11 , 89 , 49
 ```
+### `lower_bound()` method
+The `lower_bound()` method in C++ is used to return an iterator pointing to the first element in the range [first, last) which has a value not less than `val`. **This means that the function returns the index of the next smallest number just greater than or equal to that number.** If there are multiple values that are equal to `val`, `lower_bound()` returns the index of the first such value.
+**The elements in the range shall already be sorted or at least partitioned with respect to val.**
+```c++
+  std::vector<int> v{ 10, 20, 30, 30, 30, 40, 50 };
+// std :: lower_bound
+ low1 = std::lower_bound(v.begin(), v.end(), 30);
+ low2 = std::lower_bound(v.begin(), v.end(), 35);
+ low3 = std::lower_bound(v.begin(), v.end(), 55);
+ // Printing the lower bounds
+std::cout
+    << "\nlower_bound for element 30 at position : "
+    << (low1 - v.begin());
+std::cout
+    << "\nlower_bound for element 35 at position : "
+    << (low2 - v.begin());
+std::cout
+    << "\nlower_bound for element 55 at position : "
+    << (low3 - v.begin());
+
+    // lower_bound for element 30 at position : 2
+    // lower_bound for element 35 at position : 5
+    // lower_bound for element 55 at position : 7
+```
+_**Time Complexity:**_  The number of comparisons performed is logarithmic. 🌹 🌺
+
+###  std::vector::swap
+Exchanges the content of the container by the content of `x`, which is another vector object of the same type. Sizes may differ.
+
+After the call to this member function, the elements in this container are those which were in `x` before the call, and the elements of `x` are those which were in this. All iterators, references and pointers remain valid for the swapped objects.
+
+```c++
+std::vector<int> foo (3,100);   // three ints with a value of 100
+std::vector<int> bar (5,200);   // five ints with a value of 200
+
+foo.swap(bar);
+```
+
+### std::set::swap
+```c++
+int myints[]={12,75,10,32,20,25};
+std::set<int> first (myints,myints+3);     // 10,12,75
+std::set<int> second (myints+3,myints+6);  // 20,25,32
+
+first.swap(second);
+```
+
+### how can you insert elements in the front of a vector
+* one good way is to use the insert method
+```c++
+vector<int> vect{1,2,3};
+vector<int>v;
+
+for(auto x: vect)
+  v.insert(v.begin(), x); // x can come from map or from anyother source
+
+```
+
 ### Pair
 * pair is the `struct` defined in `<utility>` header
 * **It stores two values.** These values **may or may not be same data type**
@@ -416,6 +474,8 @@ int main()
 3       4
 */
 ```
+
+
 ### what is lambda function or lambda expression
 A lambda expression, sometimes also referred to as a lambda function or (strictly speaking incorrectly, but colloquially) as a lambda, is a simplified notation _**for defining and using an anonymous function object**_
 
@@ -501,6 +561,38 @@ _**The cost of a map lookup is `O(log(n))` where n is the number of elements in 
 
 ### unordered_map vs unordered_set :
 In unordered_set, we have only key, no value, these are mainly used to see presence/absence in a set. For example, consider the problem of counting frequencies of individual words. We can’t use unordered_set (or set) as we can’t store counts.
+
+### how to retrieve all key-values from map
+* Using Iterator
+  ```c++
+  std::map<int, int> m;
+  std::vector<int> key, value;
+  for(std::map<int,int>::iterator it = m.begin(); it != m.end(); ++it) {
+    key.push_back(it->first);
+    value.push_back(it->second);
+    std::cout << "Key: " << it->first << std::endl();
+    std::cout << "Value: " << it->second << std::endl();
+  }
+```
+* Using for-each statement
+  ```c++
+  std::map<int,int> mapints;
+  std::vector<int> vints;
+  for(auto const& imap: mapints)
+      vints.push_back(imap.first);
+  ```
+###  insert vs emplace vs operator[] in c++ map [ref](https://stackoverflow.com/questions/17172080/insert-vs-emplace-vs-operator-in-c-map)
+
+### std::map<Key,T,Compare,Allocator>::emplace
+Inserts a new element into the container _**constructed in-place**_ with the given args **if there is no element with the key in the container**
+
+### C++ equivalent to Java Map getOrDefault?
+* std::unordered_map::operator[]
+  - `mapped_type& operator[] ( const key_type& k );`
+    - If `k` matches the key of an element in the container, the function returns a reference to its mapped value.
+    - **If `k` does not match the key of any element in the container, the function inserts a new element with that key and returns a reference to its mapped value**.  👊 🔥 Notice that this always increases the container size by one, even _**if no mapped value is assigned to the element (the element is constructed using its default constructor)**_ 🌺 🍀
+    - this is very important operator if you want to create a default values if key doesn't exist and use the existing values if key exists.
+### set vs multiset
 
 ### Advantages of BST over Hash Table
 * Hash Table supports following operations in Θ(1) time.
