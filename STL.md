@@ -569,6 +569,18 @@ In unordered_set, we have only key, no value, these are mainly used to see prese
   for(auto const& imap: mapints)
       vints.push_back(imap.first);
   ```
+###  insert vs emplace vs operator[] in c++ map [ref](https://stackoverflow.com/questions/17172080/insert-vs-emplace-vs-operator-in-c-map)
+
+### std::map<Key,T,Compare,Allocator>::emplace
+Inserts a new element into the container _**constructed in-place**_ with the given args **if there is no element with the key in the container**
+
+### C++ equivalent to Java Map getOrDefault?
+* std::unordered_map::operator[]
+  - `mapped_type& operator[] ( const key_type& k );`
+    - If `k` matches the key of an element in the container, the function returns a reference to its mapped value.
+    - **If `k` does not match the key of any element in the container, the function inserts a new element with that key and returns a reference to its mapped value**.  👊 🔥 Notice that this always increases the container size by one, even _**if no mapped value is assigned to the element (the element is constructed using its default constructor)**_ 🌺 🍀
+    - this is very important operator if you want to create a default values if key doesn't exist and use the existing values if key exists.
+### set vs multiset
 
 ### Advantages of BST over Hash Table
 * Hash Table supports following operations in Θ(1) time.
