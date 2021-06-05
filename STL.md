@@ -347,6 +347,18 @@ auto newIt = vecOfNums.insert(itPos, 9);
 ```
 As in vector all elements are stored at continuous memory locations, so inserting an element in between will cause all the elements in right to shift or complete reallocation of all elements.
 
+### swaping two Vectors
+`void swap (vector& x);`   Swap content  
+Exchanges the content of the container by the content of `x`, which is another vector object of the same type. Sizes may differ.
+After the call to this member function, the elements in this container are those which were in `x` before the call, and the elements of `x` are those which were in `this`. All iterators, references and pointers remain valid for the swapped objects.
+
+```C++
+std::vector<int> foo (3,100);   // three ints with a value of 100
+std::vector<int> bar (5,200);   // five ints with a value of 200
+
+foo.swap(bar);
+```
+
 ### Inserting multiple elements or a range at specific position in vector
 Some times we encounter a situation where we want to insert multiple elements in vector at specific position. These multiple elements can from another vector , array or any other container.
 
