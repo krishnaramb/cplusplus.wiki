@@ -597,12 +597,35 @@ int main()
 int main()
 {
     int i = 10, j = 11;
-    auto helloworld = [=](int a, int b){ //capture all as ready only 
+    auto helloworld = [=](int a, int b){ //capture all as ready only
         ++i; //illegal
         return a + b + i + j;
     cout<<helloworld(2, 6)<<endl;
     cout<<i<<" "<<j<<endl;
     return 0;
+}
+```
+
+
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+
+int main()
+{
+    int i = 10, j = 11;
+    auto helloworld = [&](int a, int b){ //capture all by reference
+        ++i; //illegal
+        return a + b + i + j;
+    };
+    cout<<helloworld(2, 6)<<endl;
+    cout<<i<<" "<<j<<endl;
+    return 0;
+    /*
+    30
+    11 11
+    */
 }
 ```
 ### Priority_Queue
