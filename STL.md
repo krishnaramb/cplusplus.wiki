@@ -491,6 +491,120 @@ A lambda expression, sometimes also referred to as a lambda function or (strictl
 * An optional _return type_ declaration of the form −> type
 * good tutorial at [https://www.youtube.com/watch?v=482weZjwVHY](https://www.youtube.com/watch?v=482weZjwVHY)
 
+#### syntax
+```c++
+auto someVar [](int a, int b)->int{
+  //body of the function
+};
+```
+
+* `auto someVar`: We want to create a variable called `someVar`, and its type is up to the compiler, `auto`.
+* _**`someVar` will be something like a function pointer**_ 👊
+
+* `[]`: _**Capture list**_: **the local variables we want to be able to use within the body of the function**. By default, we can't use any outside variables inside the body of a lambda. But that's exactly what the capture list is for! We can capture specific variables by supplying their names in a common separated list:
+
+`[myVriable, someotherVar];`
+But this will just copy the values, like a paramter passed by value. If you want to pass a variable by reference, you supply a `&` besides its name.
+
+`[&myVriable, &someotherVar];`
+
+* `(int a, int b)`: parameter list for the lambda functions
+* `->`: Optional return type is obvious.
+
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+
+int main()
+{
+    auto helloworld = [](int a, int b){
+        return a + b;
+        };
+    cout<<helloworld(2, 6)<<endl;
+    return 0;
+
+}
+```
+
+```c++
+int main()
+{
+    int i = 10, j = 11;
+    auto helloworld = [](int a, int b){
+        return a + b + i; //an enclosing-function local variable cannot be referenced in a lambda body unless it is in the capture list
+        };
+    cout<<helloworld(2, 6)<<endl;
+    return 0;
+
+}
+```
+
+
+```c++
+int main()
+{
+    int i = 10, j = 11;
+    auto helloworld = [i, j](int a, int b){
+        return a + b + i + j; //an enclosing-function local variable cannot be referenced in a lambda body unless it is in the capture list
+        };
+    cout<<helloworld(2, 6)<<endl;
+    cout<<i<<" "<<j<<endl;
+    return 0;
+
+    /*
+    29
+    10 11
+    */
+}
+```
+```c++
+int main()
+{
+    int i = 10, j = 11;
+    auto helloworld = [i, j](int a, int b){ //capture list are read only variable
+        ++i; //illegal
+        return a + b + i + j; //an enclosing-function local variable cannot be referenced in a lambda body unless it is in the capture list
+        };
+    cout<<helloworld(2, 6)<<endl;
+    cout<<i<<" "<<j<<endl;
+    return 0;
+
+}
+```
+
+
+```c++
+int main()
+{
+    int i = 10, j = 11;
+    auto helloworld = [&i, &j](int a, int b){
+        ++i;
+        return a + b + i + j; //an enclosing-function local variable cannot be referenced in a lambda body unless it is in the capture list
+        };
+    cout<<helloworld(2, 6)<<endl;
+    cout<<i<<" "<<j<<endl;
+    return 0;
+
+    /*
+    30
+    11 11
+    */
+}
+```
+
+```c++
+int main()
+{
+    int i = 10, j = 11;
+    auto helloworld = [=](int a, int b){ //capture all as ready only 
+        ++i; //illegal
+        return a + b + i + j;
+    cout<<helloworld(2, 6)<<endl;
+    cout<<i<<" "<<j<<endl;
+    return 0;
+}
+```
 ### Priority_Queue
 * Refer to [THIS EXAMPLE](https://github.com/krishnaramb/goog_prep/tree/master/coding_practice/heap/cplusplus_priority_queue_test) for priority queue and how to use comparators.
 * Refer [http://fusharblog.com/3-ways-to-define-comparison-functions-in-cpp/](http://fusharblog.com/3-ways-to-define-comparison-functions-in-cpp/) for different ways to create a comparator
