@@ -245,6 +245,18 @@ public:
 
 ```
 
+### How to split a vector into two equal halfs (needed for Merge Sort)
+
+```
+    std::vector<int> v = { 1, 2, 3, 4, 5 };
+
+    std::vector<int> left(v.begin(), v.begin() + v.size() / 2);
+    std::vector<int> right(v.begin() + v.size() / 2, v.end());
+
+    print(left);
+    print(right);
+```
+Note, that range is `[)`
 ### How to initialize a 2D vector 👊 👊
 *  we can initialize 2D vector of N rows and M column, with a value 0 as below using a **constructor**🌹 💞
 ```c++
