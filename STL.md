@@ -247,7 +247,7 @@ public:
 
 ### How to split a vector into two equal halfs (needed for Merge Sort)
 
-```
+```c++
     std::vector<int> v = { 1, 2, 3, 4, 5 };
 
     std::vector<int> left(v.begin(), v.begin() + v.size() / 2);
